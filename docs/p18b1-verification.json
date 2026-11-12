@@ -1,0 +1,251 @@
+{
+  "phase": "P18-B1",
+  "date": "2026-11-10T06:28:10.212070+00:00",
+  "caseCount": 2,
+  "successfulSearches": 2,
+  "scope": {
+    "activeDocumentCount": 5,
+    "activeChunkCount": 37,
+    "databaseFingerprint": "d81159bc12b076330d1a904ebfa4d85c9508a2e3fb738c6b522840331f8cf851",
+    "scopeFingerprint": "708e8bf2a3134ae94a7d79561a388fd1ae0d7c663f0ad6ac20b4b0b764168e02"
+  },
+  "requestCounts": {
+    "modelRequests": 2,
+    "generationRequests": 0,
+    "rerankRequests": 0
+  },
+  "searchPostAttempts": 2,
+  "automaticRetries": 0,
+  "primaryTargetHitAt3": 1.0,
+  "primaryTargetMRRAt3": 1.0,
+  "metricDenominator": "Two preselected positive retrieval cases; failures counted as zero. No negative cases or generation quality assessed.",
+  "results": [
+    {
+      "caseId": "profile-phone-rebind",
+      "question": "普通资料编辑页能直接修改手机号吗？如需换绑，要做哪些验证？",
+      "httpStatus": 200,
+      "source": ".artifacts/quality/p18b1/profile-phone-rebind-response.json",
+      "sourceSha256": "0bb99241c188a0739178c9dd6cc9f5392ea34519f5848964d6c13f273a20ef93",
+      "newHumanVerdict": null,
+      "success": true,
+      "clientElapsedMs": 3615,
+      "primaryTargetRank": 1,
+      "hitAt3": true,
+      "reciprocalRank": 1.0,
+      "requiredEvidenceGroupRanks": [
+        1,
+        3
+      ],
+      "allRequiredGroupsAt3": true,
+      "requiredGroupRecallAt3": 1.0,
+      "rankedEvidence": [
+        {
+          "rank": 1,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            17,
+            20
+          ],
+          "similarity": 0.6702895366123478
+        },
+        {
+          "rank": 2,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            3,
+            5
+          ],
+          "similarity": 0.5709745856568661
+        },
+        {
+          "rank": 3,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            7,
+            9
+          ],
+          "similarity": 0.5539015372453422
+        }
+      ],
+      "executionConfig": {
+        "topK": 3,
+        "retrieval": "exact-cosine",
+        "embedding": {
+          "requestedModel": "doubao-embedding-vision",
+          "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+          "dimensions": 1024,
+          "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+        },
+        "generation": null,
+        "promptVersion": null,
+        "systemPromptSha256": null,
+        "contextBudgetChars": 6000,
+        "rerank": {
+          "requested": false,
+          "status": "disabled",
+          "maxRequests": 0,
+          "configuration": null
+        }
+      },
+      "actualEmbeddingModel": "doubao-embedding-vision-251215",
+      "actualDimensions": 1024,
+      "embeddingDiagnostic": {
+        "startedAt": "2026-11-10T06:27:46.829083+00:00",
+        "elapsedMs": 626,
+        "outcome": "success",
+        "httpStatus": 200,
+        "providerCode": null,
+        "requestId": "0217942920670338bdd423d62f122d9a8ca392648b1c570a6a30f",
+        "logId": null,
+        "requestFingerprint": "900a3b76df1207bb1120e1960ee5598e934910cd095d80a9311580c645245bfa",
+        "model": "doubao-embedding-vision",
+        "dimensions": 1024,
+        "automaticRetries": 0,
+        "actualModel": "doubao-embedding-vision-251215"
+      },
+      "modelRequests": 1,
+      "generationRequests": 0,
+      "rerankRequests": 0,
+      "serverElapsedMs": 3569
+    },
+    {
+      "caseId": "profile-avatar-failure",
+      "question": "头像上传失败时会覆盖掉原有头像吗？",
+      "httpStatus": 200,
+      "source": ".artifacts/quality/p18b1/profile-avatar-failure-response.json",
+      "sourceSha256": "b1c61b6fc469189b6ba2c8be3e34851bf2c6a0e9469782debe288e86d4ca4217",
+      "newHumanVerdict": null,
+      "success": true,
+      "clientElapsedMs": 3245,
+      "primaryTargetRank": 1,
+      "hitAt3": true,
+      "reciprocalRank": 1.0,
+      "requiredEvidenceGroupRanks": [
+        1
+      ],
+      "allRequiredGroupsAt3": true,
+      "requiredGroupRecallAt3": 1.0,
+      "rankedEvidence": [
+        {
+          "rank": 1,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "268f6e61c7fd350f4988d8e99a9da68bcdcf6ef854603d1b8a54bf1d0d4da6cc",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            27,
+            31
+          ],
+          "similarity": 0.5034963339725567
+        },
+        {
+          "rank": 2,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            22,
+            25
+          ],
+          "similarity": 0.37311744166854643
+        },
+        {
+          "rank": 3,
+          "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+          "chunkId": "2c3397e8105f3a8e0833f92fa5392421d2fa7e5df320010095a006cc3ed492b2",
+          "versionId": "e64e441f-5fbe-4953-b101-b03daec87232",
+          "sourceName": "找回密码规范.md",
+          "lines": [
+            26,
+            31
+          ],
+          "similarity": 0.3659106972366344
+        }
+      ],
+      "executionConfig": {
+        "topK": 3,
+        "retrieval": "exact-cosine",
+        "embedding": {
+          "requestedModel": "doubao-embedding-vision",
+          "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+          "dimensions": 1024,
+          "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+        },
+        "generation": null,
+        "promptVersion": null,
+        "systemPromptSha256": null,
+        "contextBudgetChars": 6000,
+        "rerank": {
+          "requested": false,
+          "status": "disabled",
+          "maxRequests": 0,
+          "configuration": null
+        }
+      },
+      "actualEmbeddingModel": "doubao-embedding-vision-251215",
+      "actualDimensions": 1024,
+      "embeddingDiagnostic": {
+        "startedAt": "2026-11-10T06:27:50.617847+00:00",
+        "elapsedMs": 274,
+        "outcome": "success",
+        "httpStatus": 200,
+        "providerCode": null,
+        "requestId": "021794292070807c2eb6daa98a94139fa98701b99e0cb3c8785da",
+        "logId": null,
+        "requestFingerprint": "cbadae9e46f4e3a327745050c6c424bd61196583809f5830daa7079a72cc4059",
+        "model": "doubao-embedding-vision",
+        "dimensions": 1024,
+        "automaticRetries": 0,
+        "actualModel": "doubao-embedding-vision-251215"
+      },
+      "modelRequests": 1,
+      "generationRequests": 0,
+      "rerankRequests": 0,
+      "serverElapsedMs": 3213
+    }
+  ],
+  "newHumanVerdicts": 0,
+  "generationQualityAssessed": false,
+  "strategyImprovementClaim": false,
+  "screenshotsOrRecordings": 0,
+  "planFile": ".artifacts/quality/p18b1/plan.json",
+  "planSha256": "013f6b388af7c3c224bc2a9b713ef52a174bc11801d82d3ab6fc50c05309802c",
+  "limitations": [
+    "Only two positive cases at Top-K=3 under current five-standard scope.",
+    "Current-scope expectations audited by assistant; new user acceptance pending.",
+    "No hybrid comparison, no generation, no rerank, no no-answer or cross-standard validation."
+  ],
+  "dataProtection": {
+    "report": ".artifacts/maintenance/p18b1-data-protection.json",
+    "databaseFingerprint": true,
+    "tableCounts": true,
+    "files": true,
+    "envHash": true
+  },
+  "authorization": {
+    "file": ".artifacts/quality/p18b1/authorization.json",
+    "userAnswer": "同意发送这两题",
+    "destinationBaseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+    "budget": {
+      "embedding": 2,
+      "generation": 0,
+      "rerank": 0
+    },
+    "initialApprovalRejectionResolved": true
+  },
+  "allRequiredEvidenceGroupsAt3": true,
+  "nextStep": "P18-B2: optional same-question hybrid retrieval comparison under the same scope; prepare a separate maximum 2-Embedding budget before executing.",
+  "diagnosticEventsMatched": 2,
+  "documentLinksChecked": 97,
+  "rawResponseHashesVerified": true
+}

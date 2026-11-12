@@ -1,0 +1,30 @@
+{
+  "phase": "P12-B2",
+  "pythonTestsPassed": 130,
+  "modelRequests": 0,
+  "transactionFixtureChecks": [
+    "new",
+    "publish-v2",
+    "old-excluded",
+    "disable",
+    "repeat-disable",
+    "stale-rejected",
+    "restore",
+    "repeat-restore",
+    "all-disabled-then-restore"
+  ],
+  "allFixtureWritesRolledBack": true,
+  "allOriginalDatabaseRowsUnchanged": true,
+  "manualBrowserAcceptance": "pending user",
+  "frontendTestsPassed": 9,
+  "jsSyntaxChecksPassed": true,
+  "liveReadOnlyChecks": {
+    "newApiLoaded": true,
+    "catalogPanelServed": true,
+    "scriptMatchesLocal": true,
+    "currentPointerVisible": true,
+    "currentDocuments": 5,
+    "activeDocuments": 5,
+    "modelRequests": 0
+  }
+}

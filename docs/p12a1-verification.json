@@ -1,0 +1,22 @@
+{
+  "phase": "P12-A1",
+  "automatedChecksPassed": 108,
+  "migration": {
+    "migration": "001_document_registry",
+    "applied": true
+  },
+  "repeatedMigrationApplied": false,
+  "createdCount": 2,
+  "repeatedRegistrationCreatedCount": 0,
+  "stableIdentities": true,
+  "documents": 2,
+  "versions": 2,
+  "chunks": 13,
+  "vectorDataUnchanged": true,
+  "previousFilesUnchanged": true,
+  "crossDocumentPointerRejected": true,
+  "modelRequests": 0,
+  "retrievalUsesRegistry": false,
+  "nextStep": "P12-A2: switch runtime catalog/ingestion to registered versions and remove mandatory fixed snapshot",
+  "metadataManifestValidation": true
+}

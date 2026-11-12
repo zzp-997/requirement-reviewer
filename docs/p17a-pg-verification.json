@@ -1,0 +1,16 @@
+{
+  "checks": {
+    "storage_uninitialized": true,
+    "empty": true,
+    "free_preview_and_post_block": true,
+    "attention": true,
+    "ready": true,
+    "all_disabled": true,
+    "disabled_retains_actual_profile": true
+  },
+  "temporarySessionClosed": true,
+  "sqlStatementsThroughTemporaryCursor": 165,
+  "realModelRequests": 0,
+  "productionWrites": 0,
+  "scope": "temporary pgvector tables and temporary upload files only"
+}

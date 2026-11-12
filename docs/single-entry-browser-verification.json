@@ -1,0 +1,22 @@
+{
+  "phase": "F01.2 single frontend entry",
+  "date": "2026-11-10",
+  "frontend": "http://127.0.0.1:5173",
+  "oldRootRedirectsToFrontend": true,
+  "backendNoLongerServesBuildAssets": true,
+  "backendNoLongerServesFavicon": true,
+  "frontendSwaggerAndOpenApiWork": true,
+  "realBrowserFinalOrigin": "http://127.0.0.1:5173",
+  "allBrowserApiRequestsThroughFrontend": true,
+  "browserApiGetRequests": 12,
+  "originalHumanPassCasesOpened": [
+    "supported",
+    "conflict",
+    "uncovered",
+    "missing_condition"
+  ],
+  "originalSourceDialogWorks": true,
+  "runtimeErrors": [],
+  "realModelRequests": 0,
+  "realRecordsWritten": 0
+}

@@ -1,0 +1,62 @@
+{
+  "phase": "P17-A",
+  "date": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "status": "implemented_and_developer_verified",
+  "scope": "Read-only first-use guidance and free first-document plan. First publication remains blocked.",
+  "checks": {
+    "pythonRegression": { "passed": 222, "newOnboardingChecks": 12, "log": ".artifacts/logs/p17a-python-tests.log" },
+    "frontendLogic": { "passed": 8 },
+    "isolatedEdgeScenarios": { "passed": 21, "newGuidanceScenarios": 7, "retries": 0, "log": ".artifacts/logs/p17a-browser-verified.log" },
+    "frontendFormatting": "passed",
+    "frontendBuild": "passed",
+    "realPostgresTemporaryTables": "docs/p17a-pg-verification.json",
+    "realFrontendReadOnly": "docs/p17a-live-verification.json",
+    "dataProtection": ".artifacts/maintenance/p17a-data-protection.json"
+  },
+  "behavior": {
+    "states": ["database_unavailable", "storage_uninitialized", "empty", "all_disabled", "ready", "attention"],
+    "setupEndpoint": "/api/rag/setup",
+    "setupTransaction": "REPEATABLE READ, READ ONLY",
+    "setupCacheControl": "no-store",
+    "automaticInitializationOrMigration": false,
+    "automaticRetries": false,
+    "forcedTutorialModal": false,
+    "normalGuideCollapsedInitially": true,
+    "firstPlanActualModel": null,
+    "firstPlanExecutionAvailable": false,
+    "firstPublishPostRejectedBeforeModelCalls": true,
+    "allDisabledRetainsRegisteredEmbeddingProfile": true,
+    "frontend": "http://127.0.0.1:5173"
+  },
+  "realData": {
+    "documents": 5,
+    "versions": 8,
+    "vectors": 58,
+    "activeDocuments": 1,
+    "databaseFingerprint": "674ab239a97bc69df06639181563e516d17f326bad11f5fe57e3b3bb8928c0e9",
+    "databaseUnchanged": true,
+    "originalFilesAndRecordsUnchanged": true,
+    "serverEnvUnchanged": true,
+    "originalHumanPassRecordsRead": 4,
+    "newHumanVerdictsWritten": 0
+  },
+  "realRequests": { "embedding": 0, "generation": 0, "rerank": 0, "liveBrowserApiGet": 14 },
+  "rerankEnabled": false,
+  "screenshots": [
+    ".artifacts/frontend/p17a-live-desktop.png",
+    ".artifacts/frontend/p17a-live-mobile.png",
+    ".artifacts/frontend/p17a-mobile-guide.png"
+  ],
+  "verificationCorrections": [
+    "Initial PG fixture adapter omitted executemany rewriting. A foreign-key violation rejected the batch, its transaction rolled back, and production fingerprints were immediately confirmed unchanged. Added batch rewriting and PostgreSQL read-only transactions for fixture DML; final 165-statement temporary-table run passed.",
+    "An added browser assertion initially matched both the operation selector and submit button. The live mobile probe also waited for desktop-only hidden header text. Corrected test locators; final isolated 21-scenario run and live GET-only probe passed. Earlier failure logs are retained."
+  ],
+  "limitations": [
+    "P17-B first-document publication and failure/restart recovery not implemented in this step.",
+    "Real empty-library and disabled-library cases use isolated temporary tables; the user's actual library was neither emptied nor disabled.",
+    "No new cloud model quality evaluation or user visual approval inferred.",
+    "390px desktop Edge emulation, not a physical phone or iOS Safari test."
+  ],
+  "nextStep": "P17-B isolated first-document publication and failure recovery; not started"
+}

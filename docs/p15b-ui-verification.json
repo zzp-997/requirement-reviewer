@@ -1,0 +1,27 @@
+{
+  "phase": "P15-B UI",
+  "date": "2026-11-09",
+  "frontendTestsPassed": 29,
+  "targetedWebTestsPassed": 8,
+  "realModelRequests": 0,
+  "fixtureOnly": true,
+  "allBrowserRequestsGet": true,
+  "additionalMockGenerationRequests": 0,
+  "conflictsFirst": true,
+  "undeterminedSummaryClear": true,
+  "executionFailureDistinct": true,
+  "manualReviewJumpWorks": true,
+  "mobileSummaryWithinViewport": true,
+  "screenshots": [
+    "p15b-ui-conflict.png",
+    "p15b-ui-undetermined.png",
+    "p15b-ui-mobile.png"
+  ],
+  "runtimeErrors": [],
+  "userVisualAcceptance": "pending",
+  "liveService": {
+    "newSummaryAndManualLabelsLoaded": true,
+    "scriptContentVersionLoaded": true,
+    "stylesheetContentVersionLoaded": true
+  }
+}

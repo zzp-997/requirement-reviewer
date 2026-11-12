@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-12",
+  "status": "passed",
+  "checks": [
+    "Empty input blocks next step and future navigation",
+    "Editing keeps focus and input has full workspace width",
+    "Free preview advances and focuses the next stage",
+    "Retrieval needs explicit confirmation; cancel has zero calls",
+    "Confirmed retrieval preserves original hash and budget, then advances",
+    "Generation range prepares on next, without generating; cancel is safe",
+    "Confirmed generation runs once and opens conclusion step",
+    "Back/forward visits reuse saved data with zero repeated model actions",
+    "Human verdict saves original result hash and offers next review",
+    "Returning to input preserves text; editing invalidates later navigation",
+    "Unknown execution status exposes read-only recovery, never auto retry",
+    "Restored draft revalidates for free before confirming retrieval",
+    "Missing evidence uses explicit local-save wording and zero generation budget",
+    "Mobile layout has no horizontal overflow and footer action remains reachable"
+  ],
+  "checkCount": 14,
+  "fixture": "isolated real React components with stubbed service methods",
+  "runtimeErrors": 0,
+  "realNonGetRequests": 0,
+  "realModelRequests": 0,
+  "screenshots": 0,
+  "recordings": 0,
+  "limitations": [
+    "Visual acceptance pending user",
+    "No real model or production mutation performed"
+  ],
+  "build": "passed",
+  "format": "passed",
+  "buildWarnings": [
+    "Existing single JS chunk exceeds 500kB; loading performance not measured"
+  ],
+  "temporaryVerificationItemsRemoved": [
+    "frontend/review-flow-check.html",
+    "frontend/review-flow-check.jsx",
+    ".artifacts/maintenance/review-flow-check.mjs",
+    ".artifacts/maintenance/review-flow-browser",
+    ".artifacts/maintenance/review-flow-browser-31712",
+    ".artifacts/maintenance/review-flow-browser-39180"
+  ],
+  "documentationLinksChecked": 8
+}

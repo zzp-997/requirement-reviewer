@@ -1,0 +1,38 @@
+{
+  "automatedChecksPassed": 95,
+  "caseCount": 9,
+  "sourceCount": 2,
+  "newCases": 4,
+  "oldManualRecordsPreserved": 5,
+  "protectedFilesUnchanged": true,
+  "newEmbeddingRequests": 3,
+  "newGenerationRequests": 3,
+  "automaticRetries": 0,
+  "importedNicknameNewRequests": 0,
+  "readOnlyReplayNewRequests": 0,
+  "newCompletedRuns": 3,
+  "newFailedRuns": 1,
+  "newPendingManualReviews": 3,
+  "failedCase": "profile-unknown-email-limit",
+  "failureReason": "insufficient_true_with_nonempty_citations",
+  "rawFailure": ".artifacts/generation/4d35ebfed246435a9356aff288476ee1.json",
+  "baselineManifest": ".artifacts/evaluation/p11a-baseline.json",
+  "knowledgeChunkCount": 13,
+  "promptAndRetrievalUnchanged": true,
+  "offlineGuardrailFixtures": 4,
+  "limitations": [
+    "new successful answers await user review",
+    "email baseline is failed; not retried",
+    "offline fixtures do not prove actual prompt-injection resistance",
+    "historical runs have no reconstructed execution configuration",
+    "source validation isolation is evaluation-only; snapshot failure can still block retrieval"
+  ],
+  "browser": {
+    "groupedCasesVerified": true,
+    "successfulRunReplayVerified": true,
+    "failedRunReplayVerified": true,
+    "referenceOpensCorrectDocument": true,
+    "manualChecksLeftUnchecked": true,
+    "screenshot": "docs/p11a-preview.png"
+  }
+}

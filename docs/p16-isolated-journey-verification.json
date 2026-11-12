@@ -1,0 +1,22 @@
+{
+  "phase": "P16 isolated PostgreSQL journey",
+  "realModelRequests": 0,
+  "cloudTransport": "MockTransport only",
+  "database": "actual local PostgreSQL + pgvector, session-local temporary tables",
+  "checks": {
+    "upload_preview_free_and_repeat_ingestion_free": true,
+    "publish_v2_keeps_v1_and_blocks_old_review_without_model": true,
+    "qa_reads_published_version_with_pgvector_and_bound_citation": true,
+    "failed_publication_keeps_pointer_and_retry_reuses_vectors": true,
+    "disable_restore_preserves_pointer_and_history_is_readable": true,
+    "fresh_app_replays_review_and_manual_record_without_regeneration": true
+  },
+  "mockEmbeddingRequests": 6,
+  "mockGenerationRequests": 2,
+  "sqlStatementsThroughTemporaryCursor": 311,
+  "temporaryTablesRemovedOnDisconnect": true,
+  "productionDatabaseFingerprintUnchanged": true,
+  "productionRecordFilesUnchanged": true,
+  "newUserManualPassesWritten": 0,
+  "semanticQualityClaim": "none; real four-case user acceptance is separate"
+}

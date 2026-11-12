@@ -1,0 +1,25 @@
+{
+  "phase": "P14-A",
+  "date": "2026-11-08",
+  "userPreference": "cloud API; reduce local compute load",
+  "implementationTarget": {"provider": "jina", "model": "jina-reranker-v3.5", "endpoint": "https://api.jina.ai/v1/rerank"},
+  "pythonTestsPassed": 159,
+  "frontendRegressionTestsPassed": 13,
+  "newPythonDependencies": 0,
+  "realModelRequests": 0,
+  "realRerankRequests": 0,
+  "preview": {
+    "input": ".artifacts/evaluation/p13b-comparison/hybrid-paraphrase.json",
+    "candidateCount": 7,
+    "topN": 3,
+    "inputUtf8Bytes": 1382,
+    "planHash": "8227e768a64f7219ecef421160161e7a4784578720bbbd2cd6abd97c4f064092",
+    "enabled": false,
+    "keyConfigured": false,
+    "rerankRequests": 0
+  },
+  "verifiedOffline": ["single batch can change ordering", "original chunk identity and source lines preserved", "duplicate/invalid indexes rejected", "nonfinite or unordered scores rejected", "model/count/usage checked", "disabled/missing key/bad confirmation rejected before network", "HTTP/timeout errors sanitized with one attempt", "stale candidates rejected", "existing output not overwritten"],
+  "configurationChange": "Appended only missing RERANK_* values to local .env, disabled with empty key; existing values preserved.",
+  "officialSources": ["https://api.jina.ai/openapi.json", "https://jina.ai/reranker/", "https://www.volcengine.com/activity/agentplan"],
+  "limitations": ["No dedicated Jina key configured", "Local direct fetch of public Jina schema timed out; cloud reachability not verified", "Authenticated model access and exact account price not verified", "Official schema and model facts were read through web; no numeric fee fabricated", "ArkCLI auth-status failed while preparing its dedicated state directory; no login/config migration performed by agent", "Not wired into question-answer pipeline; P14-B remains unimplemented", "No real rerank quality or browser acceptance claim"]
+}

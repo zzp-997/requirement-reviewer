@@ -1,0 +1,24 @@
+{
+  "stage": "F04",
+  "date": "2026-11-11",
+  "checks": [
+    "Actual application renders without runtime errors",
+    "Navigation leaves one active workspace and makes outgoing views inert",
+    "Long dropdown options remain one line and truncate with full title",
+    "Selected value remains one line with full accessible text",
+    "Escape closes dropdown and returns keyboard focus",
+    "Accordion closes after exit and retains mounted input",
+    "Rapid accordion reversal is not hidden by stale exit completion",
+    "Keyboard accordion toggle completes immediately",
+    "Loading button follows explicit state and prevents repeat activation",
+    "Reduced motion removes displacement and limits feedback to 100ms",
+    "Narrow viewport keeps dropdown within screen",
+    "Mobile navigation drawer opens and Escape dismisses it"
+  ],
+  "passed": 12,
+  "runtimeErrors": [],
+  "nonGetAttempts": [],
+  "modelRequests": 0,
+  "screenshots": 0,
+  "recording": 0
+}

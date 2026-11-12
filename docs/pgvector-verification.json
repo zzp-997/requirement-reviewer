@@ -1,0 +1,24 @@
+{
+  "postgresVersion": "16.15",
+  "pgvectorVersion": "0.8.6",
+  "chunkCount": 6,
+  "dimensions": 1024,
+  "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+  "query": "验证码多久失效？",
+  "topHeading": [
+    "找回密码规范",
+    "3. 验证码规则"
+  ],
+  "topSimilarity": 0.6189015264772378,
+  "rankingMatchesMemory": true,
+  "sourceUnchanged": true,
+  "snapshotUnchanged": true,
+  "modelRequests": 0,
+  "earlierChecks": [
+    "repeat import kept 6 rows",
+    "query succeeded in new process after pg:stop and pg:start"
+  ],
+  "dbeaver": "profile visible in DBeaver; first-time JDBC download and password entry pending user",
+  "automatedChecksPassed": 25,
+  "credentialsAbsentFromCodeDocsSnapshotAndProfile": true
+}

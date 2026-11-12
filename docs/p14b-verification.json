@@ -1,0 +1,30 @@
+{
+  "phase": "P14-B",
+  "pythonTestsPassed": 167,
+  "frontendTestsPassed": 15,
+  "realModelRequests": 0,
+  "realRerankRequests": 0,
+  "serverRerankEnabled": false,
+  "configurationReady": false,
+  "cachedQueryVectorReuse": true,
+  "defaultHybridStillWorks": true,
+  "rerankOffConfigRecorded": true,
+  "missingModelExplicitRequestRejectedBeforeEmbedding": true,
+  "originalDatabaseRowsUnchanged": true,
+  "liveRerankQuality": "not tested; no model/key configured",
+  "manualBrowserAcceptance": "pending user",
+  "liveReadOnlyAndZeroBudgetChecks": {
+    "statusConfigurationReady": false,
+    "defaultSelected": false,
+    "checkboxServedDisabled": true,
+    "scriptMatchesLocal": true,
+    "schemaDefaultOff": true,
+    "zeroBudgetRejectStatus": 409,
+    "zeroBudgetAttemptCounts": {
+      "modelRequests": 0,
+      "rerankRequests": 0,
+      "generationRequests": 0
+    }
+  },
+  "validationNote": "Initial full run had one existing clock-dependent baseline test failure; isolated fixture now assigns a strictly later timestamp. Full 167-test run then passed. No production evaluation history changed."
+}

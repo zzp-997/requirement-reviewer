@@ -1,0 +1,25 @@
+{
+  "stage": "F04.2",
+  "date": "2026-11-11",
+  "passed": 14,
+  "checks": [
+    "Desktop trigger is 14px/36px with no duplicate native title",
+    "Truncated selected value opens a complete Tooltip on hover",
+    "Options are 14px/32px and retain Radix open/checked state",
+    "Short text suppresses Tooltip and keyboard selection still works",
+    "Keyboard focus on a truncated option reveals full text",
+    "Escape dismisses tooltip/menu and returns focus",
+    "Coarse pointer retains at least 44px touch target",
+    "Global scrollbar uses a thin consistent style",
+    "Ink backdrop is decorative and paper texture loads locally",
+    "Interface uses consistent Lucide vectors and 1.5px strokes",
+    "Guide presents four selectable steps with actions and completion criteria",
+    "Guide switches steps and routes the selected review branch without execution",
+    "Guide publish shortcut preserves the current update target",
+    "Guide stays within narrow viewport and Escape closes it"
+  ],
+  "runtimeErrors": [],
+  "nonGetAttempts": [],
+  "screenshots": 0,
+  "modelRequests": 0
+}

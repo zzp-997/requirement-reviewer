@@ -1,0 +1,24 @@
+{
+  "date": "2026-11-12",
+  "status": "passed",
+  "checks": [
+    "Unit header, source text, conclusion, finding and citation labels are contained with their content",
+    "Repeated unit/finding references render once; distinct version reference is retained",
+    "Missing-evidence and supported branches retain correct labels and citation availability"
+  ],
+  "checkCount": 3,
+  "method": "isolated server-rendered React fixture",
+  "realApiRequests": 0,
+  "realModelRequests": 0,
+  "screenshots": 0,
+  "recordings": 0,
+  "temporaryTestSourceFilesCreated": 0,
+  "limitations": [
+    "Visual acceptance pending user",
+    "No new assessment or human verdict saved"
+  ],
+  "build": "passed",
+  "format": "passed",
+  "buildWarning": "Existing single JS chunk exceeds 500kB; loading performance not measured",
+  "documentationFileLinksChecked": 11
+}

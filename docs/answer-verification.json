@@ -1,0 +1,29 @@
+{
+  "automatedChecksPassed": 54,
+  "liveBrowser": {
+    "question": "验证码多久失效？",
+    "answer": "验证码有效期为1分钟[1]；验证码一次性使用，校验成功后立即失效[1]。",
+    "embeddingRequests": 1,
+    "generationRequests": 1,
+    "actualModel": "deepseek-v4-1-flash-261017",
+    "elapsedMs": 2760,
+    "embeddingTokens": 31,
+    "generationTotalTokens": 1019,
+    "contextSerializedChars": 1654,
+    "topSimilarity": 0.624396528082943,
+    "sourceHighlightLines": [
+      13,
+      17
+    ],
+    "jsonExportVerified": true,
+    "automaticRetries": 0
+  },
+  "responsive": {
+    "desktopNoOverflow": true,
+    "mobileNoOverflow": true
+  },
+  "sourceUnchanged": true,
+  "referenceIdsValid": true,
+  "semanticSupportAutomaticallyVerified": false,
+  "liveQualityCoverage": "one answerable question only; insufficient/conflict quality not evaluated with live calls"
+}

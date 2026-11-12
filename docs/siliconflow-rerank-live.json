@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-12",
+  "provider": "siliconflow",
+  "requestedModel": "BAAI/bge-reranker-v2-m3",
+  "endpoint": "https://api.siliconflow.cn/v1/rerank",
+  "question": "昵称多久可以修改一次？",
+  "candidateCount": 3,
+  "planHash": "fe915829c07d14f0405b0cd787e6af45a0a14a7e37d63de89a1553b2cb399e0f",
+  "scopeFingerprint": "279afa90cfbbf622760070a17f0b191ed3135c72e0406c2375abb9e2d95c9b61",
+  "status": "passed",
+  "embeddingRequests": 0,
+  "generationRequests": 0,
+  "rerankRequests": 1,
+  "automaticRetries": 0,
+  "rerank": {
+    "provider": "siliconflow",
+    "requestedModel": "BAAI/bge-reranker-v2-m3",
+    "actualModel": null,
+    "totalTokens": null,
+    "usage": {
+      "tokens": {
+        "input_tokens": 149,
+        "output_tokens": 0,
+        "image_tokens": 0
+      },
+      "billed_units": {
+        "input_tokens": 149,
+        "output_tokens": 0,
+        "image_tokens": 0,
+        "search_units": 0,
+        "classifications": 0
+      }
+    },
+    "requestId": "01a1cd6f073d7d4692cf94902bf0e7c2",
+    "traceId": "ti_thko5cvuvqsd4wcf8g",
+    "elapsedMs": 151.189,
+    "inputCount": 3,
+    "topN": 3,
+    "planHash": "fe915829c07d14f0405b0cd787e6af45a0a14a7e37d63de89a1553b2cb399e0f",
+    "automaticRetries": 0
+  },
+  "rankedSources": [
+    {
+      "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+      "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+      "metadata": {
+        "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+        "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+        "versionNumber": 1,
+        "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+        "headingPath": [
+          "个人资料编辑规范",
+          "5. 频率限制"
+        ],
+        "startLine": 22,
+        "endLine": 25
+      },
+      "textSha256": "d7782b6380f75cca50575b45a1d247576aa7b45e37cbf66fe9bc0535a44f4690",
+      "rerankRank": 1,
+      "rerankScore": 0.9817257523536682,
+      "rerankInputIndex": 0
+    },
+    {
+      "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+      "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+      "metadata": {
+        "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+        "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+        "versionNumber": 1,
+        "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+        "headingPath": [
+          "个人资料编辑规范",
+          "1. 业务目标"
+        ],
+        "startLine": 3,
+        "endLine": 5
+      },
+      "textSha256": "d2f928ad5e988faff8f9d50fd50a736548bf193ac90d0e26f6c7724a71743826",
+      "rerankRank": 2,
+      "rerankScore": 0.0034691784530878067,
+      "rerankInputIndex": 1
+    },
+    {
+      "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+      "chunkId": "176d6727ede5e8ac67b2a4f412d39e779f3d1deaa3a1d90d9b7ef6533aedffeb",
+      "metadata": {
+        "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+        "versionId": "e64e441f-5fbe-4953-b101-b03daec87232",
+        "versionNumber": 4,
+        "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+        "headingPath": [
+          "找回密码规范",
+          "7. 禁止规则"
+        ],
+        "startLine": 38,
+        "endLine": 41
+      },
+      "textSha256": "de00d61685138da1ec51d35f9cb4ccf39b4a9cd07879afcba2537cf15251c623",
+      "rerankRank": 3,
+      "rerankScore": 0.00327394250780344,
+      "rerankInputIndex": 2
+    }
+  ],
+  "limitations": [
+    "Single rerank availability check, not a quality benchmark",
+    "Candidates selected locally with BM25; live query embedding not run"
+  ]
+}

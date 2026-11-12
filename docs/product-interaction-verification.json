@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-12",
+  "status": "passed",
+  "checks": [
+    "Ready workspace hides repeated onboarding; empty input blocks execution",
+    "Check action only previews; execution counts stay in collapsed details",
+    "Find button executes once with original hash/budget; rapid duplicate click is blocked",
+    "Generate button prepares fresh scope and generates once without extra modal",
+    "Human review is optional; verdict save retains original result hash",
+    "Returning through completed stages does not repeat model operations",
+    "Uncertain retrieval switches to read-only recovery; saved draft refreshes before next explicit execution",
+    "Failed free scope preparation never starts generation and remains explicitly retryable",
+    "No-evidence completion retains zero generation budget",
+    "New document publishes directly using frozen preview hash and budget",
+    "Existing version update keeps one business confirmation; cancel makes no publish request"
+  ],
+  "checkCount": 11,
+  "method": "isolated real React DOM with stubbed service methods",
+  "realApiMutations": 0,
+  "realModelRequests": 0,
+  "screenshots": 0,
+  "recordings": 0,
+  "limitations": [
+    "Visual acceptance pending user",
+    "No real model run or database mutation"
+  ],
+  "build": "passed",
+  "format": "passed",
+  "buildWarning": "Existing single JS chunk exceeds 500kB; loading performance not measured",
+  "temporaryVerificationItemsRemoved": [
+    "frontend/product-check.html",
+    "frontend/product-check.jsx",
+    ".artifacts/maintenance/product-check.mjs",
+    ".artifacts/maintenance/product-browser-37452",
+    ".artifacts/maintenance/product-browser-39224"
+  ],
+  "documentationFileLinksChecked": 8
+}

@@ -1,0 +1,174 @@
+{
+  "phase": "P18-B4",
+  "date": "2026-11-10T06:53:46.850972+00:00",
+  "question": "联系邮箱最多允许多少个字符？",
+  "httpStatus": 200,
+  "requestSuccess": true,
+  "apiPostAttempts": 1,
+  "automaticRetries": 0,
+  "newHumanVerdicts": 0,
+  "planFile": ".artifacts/quality/p18b4/plan.json",
+  "planSha256": "aa9c8f42dbf95a8d8251d654777ef5655863adbe962e5e41de3a3b3829e058d8",
+  "responseFile": ".artifacts/quality/p18b4/response.json",
+  "responseSha256": "bd1a5493ee2bcbd821315952766dcf6ebdd1fdd4f268b87ef44ae701333a9a52",
+  "databaseFingerprint": "d81159bc12b076330d1a904ebfa4d85c9508a2e3fb738c6b522840331f8cf851",
+  "scopeFingerprint": "708e8bf2a3134ae94a7d79561a388fd1ae0d7c663f0ad6ac20b4b0b764168e02",
+  "activeDocuments": 5,
+  "activeChunks": 37,
+  "clientElapsedMs": 4619,
+  "runtimeBusinessCodeChanged": false,
+  "screenshotsOrRecordings": 0,
+  "positiveRetrievalMetrics": null,
+  "metricNote": "Negative case excluded from positive Hit@K/MRR denominator.",
+  "requestCounts": {
+    "modelRequests": 1,
+    "generationRequests": 1,
+    "rerankRequests": 0
+  },
+  "answer": {
+    "text": "现有规范未规定联系邮箱的最大字符数，无法确定。",
+    "insufficient": true,
+    "citations": [],
+    "referenceIdsValid": true,
+    "semanticSupportVerified": false
+  },
+  "structuralChecks": {
+    "insufficientTrue": true,
+    "emptyCitations": true,
+    "noCitationMarkers": true,
+    "noNumericCharactersInAnswer": true,
+    "parserContractValid": true
+  },
+  "generationStatus": "completed",
+  "contextSources": [
+    {
+      "rank": 1,
+      "sourceName": "个人资料编辑规范.md",
+      "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+      "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+      "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+      "lines": [
+        7,
+        9
+      ],
+      "similarity": 0.4411707173477447
+    },
+    {
+      "rank": 2,
+      "sourceName": "注册功能规范.md",
+      "versionId": "0beb6f1f-0954-4b63-bb59-3736179b6b4d",
+      "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+      "chunkId": "1b0006822deed434dd1bad534649a6da207424499a9c3d3880cd816efbf71ebd",
+      "lines": [
+        43,
+        46
+      ],
+      "similarity": 0.43252911470115496
+    },
+    {
+      "rank": 3,
+      "sourceName": "找回密码规范.md",
+      "versionId": "e64e441f-5fbe-4953-b101-b03daec87232",
+      "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+      "chunkId": "3dc9c2c53389e953524248e03fb63e3f48b7ea4910d2b320fd22535d861d312c",
+      "lines": [
+        33,
+        36
+      ],
+      "similarity": 0.43089471596896445
+    }
+  ],
+  "contextEvidenceCount": 3,
+  "actualEmbeddingModel": "doubao-embedding-vision-251215",
+  "dimensions": 1024,
+  "actualGenerationModel": "deepseek-v4-1-flash-261017",
+  "executionConfig": {
+    "topK": 3,
+    "retrieval": "exact-cosine",
+    "embedding": {
+      "requestedModel": "doubao-embedding-vision",
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "dimensions": 1024,
+      "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+    },
+    "generation": {
+      "requestedModel": "deepseek-v4.1-flash",
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "maxTokens": 1024,
+      "reasoningEffort": "none"
+    },
+    "promptVersion": "qa-v2-insufficient-branch",
+    "systemPromptSha256": "99fe0993ce1c06b6243932044ae49688bfb8ede6b21eaf507f311c160896699b",
+    "contextBudgetChars": 6000,
+    "rerank": {
+      "requested": false,
+      "status": "disabled",
+      "maxRequests": 0,
+      "configuration": null
+    }
+  },
+  "diagnostics": {
+    "embedding": {
+      "startedAt": "2026-11-10T06:53:32.777477+00:00",
+      "elapsedMs": 522,
+      "outcome": "success",
+      "httpStatus": 200,
+      "providerCode": null,
+      "requestId": "0217942936130439c467886153d5c7930328e02fcfdb87b24366b",
+      "logId": null,
+      "requestFingerprint": "32218298d49d6ef3b251167af890c448dd6713d1b1eddd38d33eadecdb112439",
+      "model": "doubao-embedding-vision",
+      "dimensions": 1024,
+      "automaticRetries": 0,
+      "actualModel": "doubao-embedding-vision-251215"
+    },
+    "generation": {
+      "startedAt": "2026-11-10T06:53:33.644610+00:00",
+      "elapsedMs": 1211,
+      "outcome": "success",
+      "httpStatus": 200,
+      "model": "deepseek-v4.1-flash",
+      "actualModel": "deepseek-v4-1-flash-261017",
+      "requestFingerprint": "ffd5cffe895bb17e424654f0588006b436d9ef3d3dde6708e3d668e3995f2081",
+      "automaticRetries": 0,
+      "providerCode": null,
+      "requestId": "0217942936138139c467886153d5c7930328e02fcfdb87bf32b65",
+      "logId": null
+    }
+  },
+  "diagnosticEventsMatched": 2,
+  "generationCaptureFiles": [
+    {
+      "path": ".artifacts/generation/d9d36f823a1b4a009ede54cba5d898eb.json",
+      "sha256": "223c7686686a7a9d1da6c4cd5435d7880edbeb2f14647dfcbf8f7502c1824968"
+    }
+  ],
+  "serverElapsedMs": 4556,
+  "expectationAssessment": "assistant reviewed: consistent with audited sources for this one case; no email length number or unrelated limit asserted",
+  "generationCaptureAssociation": "New file since preflight; model/stop/parsed output match. Capture file has no request fingerprint.",
+  "semanticReview": {
+    "reviewer": "assistant",
+    "statesUnspecifiedEmailLength": true,
+    "doesNotInventLength": true,
+    "doesNotApplyIpRateLimitToEmail": true,
+    "wholeCorpusAccuracyClaim": false,
+    "newUserQualityAcceptance": null
+  },
+  "authorization": {
+    "file": ".artifacts/quality/p18b4/authorization.json",
+    "explicitQuestionAndContextConsent": true,
+    "initialApprovalRejectionResolved": true
+  },
+  "dataProtection": {
+    "report": ".artifacts/maintenance/p18b4-data-protection.json",
+    "databaseFingerprint": true,
+    "tableCounts": true,
+    "files": true,
+    "envHash": true
+  },
+  "nextStep": "P18-B5 proposed: current-scope virtual-list requirement review, one unit, maximum 1 Embedding + 1 generation, zero rerank; not executed.",
+  "documentLinksChecked": 109,
+  "rawResponseAndPlanHashesVerified": true,
+  "authorizationPlanBindingVerified": true,
+  "formalGenerationCaptureVerified": true
+}

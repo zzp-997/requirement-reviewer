@@ -1,0 +1,19 @@
+{
+  "phase": "P17-B",
+  "date": "2026-11-10",
+  "checks": {
+    "atomic_vectors_document_v1_pointer_rollback_and_zero_call_recovery": true,
+    "restart_repeat_confirmation_no_extra_embedding_or_version": true,
+    "empty_upload_publish_pgvector_qa_review_with_bound_v1_evidence": true,
+    "source_and_review_history_reads_remain_free": true,
+    "partial_cache_restart_model_change_rejection_and_duplicate_upload": true,
+    "first_publication_race_blocks_stale_scope_then_reuses_cached_vectors": true
+  },
+  "temporarySessionsClosed": 3,
+  "sqlStatementsThroughTemporaryCursor": 541,
+  "mockEmbeddingRequests": 10,
+  "mockGenerationRequests": 2,
+  "realModelRequests": 0,
+  "productionWrites": 0,
+  "scope": "actual API and pgvector temporary tables; temporary uploads/reviews/cache; models via MockTransport"
+}

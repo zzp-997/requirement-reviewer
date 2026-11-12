@@ -1,0 +1,23 @@
+{
+  "phase": "P12-B1",
+  "automatedChecksPassed": 124,
+  "modelRequests": 0,
+  "documents": 2,
+  "versions": 2,
+  "chunks": 13,
+  "transactionOnlyChecks": {
+    "publishedV2UnderSameDocument": true,
+    "oldVersionExcludedFromRecall": true,
+    "oldVersionRemainsReadableInRegistry": true,
+    "staleConfirmationRejected": true,
+    "repeatPublicationIdempotent": true,
+    "oldPublicationCannotRollBack": true,
+    "oldCaseBlocked": true
+  },
+  "allExperimentWritesRolledBack": true,
+  "realDocumentsAndVectorsUnchanged": true,
+  "previousManualRecordsUnchanged": true,
+  "existingSameContentApiNoOpVerified": true,
+  "manualNewContentPublication": "pending user; no real norm updated by assistant",
+  "nextStep": "P12-B2 disable/restore UI; user may first verify new-version flow manually"
+}

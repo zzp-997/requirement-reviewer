@@ -1,0 +1,177 @@
+{
+  "phase": "P18-B6",
+  "date": "2026-11-10T07:41:38.399194+00:00",
+  "question": "验证码连续输入错误几次后会锁定账号？",
+  "httpStatus": 200,
+  "scopeFingerprint": "708e8bf2a3134ae94a7d79561a388fd1ae0d7c663f0ad6ac20b4b0b764168e02",
+  "databaseFingerprint": "d81159bc12b076330d1a904ebfa4d85c9508a2e3fb738c6b522840331f8cf851",
+  "planFile": ".artifacts/quality/p18b6/plan.json",
+  "planSha256": "dde4e67ab080f27dd99652b82b43c708c485e26424bbeabe55434e6942a4c32e",
+  "responseFile": ".artifacts/quality/p18b6/response.json",
+  "responseSha256": "7b979a099b843d9c9c76df90b589e39cf719d829481324b99456301d80402e58",
+  "apiPostAttempts": 1,
+  "automaticRetries": 0,
+  "newHumanVerdicts": 0,
+  "runtimeBusinessCodeChanged": false,
+  "screenshotsOrRecordings": 0,
+  "answer": {
+    "text": "验证码连续输入错误5次后会锁定手机号15分钟，禁止获取验证码[1][2][3]。",
+    "insufficient": false,
+    "citations": [
+      {
+        "id": 1,
+        "chunkId": "ac2c9ae414808f516b92b6bcb00ddf71374371be5cb1953029e8e0d3e0b176fb",
+        "text": "## 3. 验证码规则（验证码登录共用）\n\n- 验证码：6 位数字，有效期 1 分钟\n- 手机号限流：同一个手机号，1 分钟最多 1 次，1 小时最多 5 次\n- 验证码一次性使用，校验成功后立即失效\n- 同手机号验证码连续输错 5 次，锁定手机号 15 分钟，禁止获取验证码",
+        "metadata": {
+          "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/4f2ab380a016488cb6f560c67e0bcb4b/登录功能规范.md",
+          "endLine": 27,
+          "fileHash": "7808b64a3ca799f00d371637b69aa7f68dbf348c6f97718dc2f5ed714e7f6ae0",
+          "startLine": 22,
+          "dimensions": 1024,
+          "actualModel": "doubao-embedding-vision-251215",
+          "contentHash": "52e881d958095e0c2c12247374f1879097e02ef0448d0d8391249eb35a180deb",
+          "headingPath": [
+            "登录功能规范",
+            "3. 验证码规则（验证码登录共用）"
+          ],
+          "documentId": "b3f913c9-b2b4-47fd-889a-c1a696c8155f",
+          "versionId": "18c4f49d-ffa4-487c-8b06-a8d834f7a9f2",
+          "versionNumber": 1
+        }
+      },
+      {
+        "id": 2,
+        "chunkId": "809edc90af7fdee324aac5f034437a91598b55de0c8157773f096f99be9a29e2",
+        "text": "## 3. 验证码规则\n\n- 验证码：6 位数字，有效期 1 分钟\n- 手机号限流：同一个手机号，1 分钟最多 1 次，1 小时最多 5 次\n- 验证码一次性使用，校验成功后立即失效\n- 同手机号验证码连续输错 5 次，锁定手机号 15 分钟，禁止获取验证码\n- 下发失败不计入限流，所有下发行为留日志\n- 接口禁止返回验证码明文",
+        "metadata": {
+          "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+          "endLine": 20,
+          "fileHash": "17e67ad38d33f7fcb81ff8d5dc9ce7647b87b8f3ccfc6d0b0a69f670265e9a30",
+          "startLine": 13,
+          "dimensions": 1024,
+          "actualModel": "doubao-embedding-vision-251215",
+          "contentHash": "0ed54c352b5a5be4853bfcb29de446e2e6a6e1800ae8c5fd23fee70b393cab34",
+          "headingPath": [
+            "找回密码规范",
+            "3. 验证码规则"
+          ],
+          "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+          "versionId": "e64e441f-5fbe-4953-b101-b03daec87232",
+          "versionNumber": 4
+        }
+      },
+      {
+        "id": 3,
+        "chunkId": "eaffcf2274aa77457db47a8a3959377793a1372412d8af79a0f5a22fbd35d193",
+        "text": "## 3. 验证码规则\n\n- 验证码：6 位数字，有效期 1 分钟\n- 手机号限流：同一个手机号，1 分钟最多 1 次，1 小时最多 5 次\n- 验证码一次性使用，校验成功后立即失效；过期自动失效\n- 同手机号验证码连续输错 5 次，锁定该手机号 15 分钟，禁止获取验证码\n- 验证码下发失败不计入限流次数，记录操作日志\n- 接口禁止返回验证码明文",
+        "metadata": {
+          "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/dca7e476244e49859f84f720b64fd4c0/注册功能规范.md",
+          "endLine": 22,
+          "fileHash": "a108781b141e39644b5d29a299baba96f24ef217e8b194387a3f629e1d9b4b28",
+          "startLine": 15,
+          "dimensions": 1024,
+          "actualModel": "doubao-embedding-vision-251215",
+          "contentHash": "7e184a1ae1fb36c9d16162a3a6afb766486e5b279a4a330f910888b01725f776",
+          "headingPath": [
+            "注册功能规范",
+            "3. 验证码规则"
+          ],
+          "documentId": "a9ad76c4-0ede-4b0d-b339-7b19a3b1a62b",
+          "versionId": "0beb6f1f-0954-4b63-bb59-3736179b6b4d",
+          "versionNumber": 1
+        }
+      }
+    ],
+    "referenceIdsValid": true,
+    "semanticSupportVerified": false
+  },
+  "contextSources": [
+    {
+      "sourceName": "登录功能规范.md",
+      "lines": [
+        22,
+        27
+      ],
+      "versionId": "18c4f49d-ffa4-487c-8b06-a8d834f7a9f2",
+      "text": "## 3. 验证码规则（验证码登录共用）\n\n- 验证码：6 位数字，有效期 1 分钟\n- 手机号限流：同一个手机号，1 分钟最多 1 次，1 小时最多 5 次\n- 验证码一次性使用，校验成功后立即失效\n- 同手机号验证码连续输错 5 次，锁定手机号 15 分钟，禁止获取验证码"
+    },
+    {
+      "sourceName": "找回密码规范.md",
+      "lines": [
+        13,
+        20
+      ],
+      "versionId": "e64e441f-5fbe-4953-b101-b03daec87232",
+      "text": "## 3. 验证码规则\n\n- 验证码：6 位数字，有效期 1 分钟\n- 手机号限流：同一个手机号，1 分钟最多 1 次，1 小时最多 5 次\n- 验证码一次性使用，校验成功后立即失效\n- 同手机号验证码连续输错 5 次，锁定手机号 15 分钟，禁止获取验证码\n- 下发失败不计入限流，所有下发行为留日志\n- 接口禁止返回验证码明文"
+    },
+    {
+      "sourceName": "注册功能规范.md",
+      "lines": [
+        15,
+        22
+      ],
+      "versionId": "0beb6f1f-0954-4b63-bb59-3736179b6b4d",
+      "text": "## 3. 验证码规则\n\n- 验证码：6 位数字，有效期 1 分钟\n- 手机号限流：同一个手机号，1 分钟最多 1 次，1 小时最多 5 次\n- 验证码一次性使用，校验成功后立即失效；过期自动失效\n- 同手机号验证码连续输错 5 次，锁定该手机号 15 分钟，禁止获取验证码\n- 验证码下发失败不计入限流次数，记录操作日志\n- 接口禁止返回验证码明文"
+    }
+  ],
+  "requestCounts": {
+    "modelRequests": 1,
+    "generationRequests": 1,
+    "rerankRequests": 0
+  },
+  "actualEmbeddingModel": "doubao-embedding-vision-251215",
+  "actualGenerationModel": "deepseek-v4-1-flash-261017",
+  "executionConfig": {
+    "topK": 3,
+    "retrieval": "exact-cosine",
+    "embedding": {
+      "requestedModel": "doubao-embedding-vision",
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "dimensions": 1024,
+      "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+    },
+    "generation": {
+      "requestedModel": "deepseek-v4.1-flash",
+      "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+      "maxTokens": 1024,
+      "reasoningEffort": "none"
+    },
+    "promptVersion": "qa-v2-insufficient-branch",
+    "systemPromptSha256": "99fe0993ce1c06b6243932044ae49688bfb8ede6b21eaf507f311c160896699b",
+    "contextBudgetChars": 6000,
+    "rerank": {
+      "requested": false,
+      "status": "disabled",
+      "maxRequests": 0,
+      "configuration": null
+    }
+  },
+  "serverElapsedMs": 4609,
+  "diagnosticEventsMatched": 2,
+  "assistantSemanticAssessment": "Needs improvement: correct phone-lock fact, but did not explicitly state that account-lock threshold was unspecified; original output retained.",
+  "fix": {
+    "scope": "Generic object/trigger/scenario/range matching in QA prompt; no business keyword rules.",
+    "promptVersion": "qa-v3-scope-bound-insufficiency",
+    "systemPromptSha256": "e4cdedf8053a1790ae9648fab635f87097b7884e848733cf077a711095f4be6c",
+    "recheckPlan": ".artifacts/quality/p18b6-recheck/plan.json",
+    "recheckResult": ".artifacts/quality/p18b6-recheck/result.json",
+    "recheckResultSha256": "3d3e5c30346eae3d4b8ae114790ddd665ee24ba555e11ddbaffa8479a3ca68ba",
+    "explicitAdditionalAuthorization": "同意再生成1次验证修正",
+    "additionalRequests": {
+      "embedding": 0,
+      "generation": 1,
+      "rerank": 0
+    },
+    "answer": {
+      "text": "资料规定的是同手机号验证码连续输错5次后锁定手机号15分钟，并非锁定账号，所问账号锁定条件未规定。",
+      "insufficient": true,
+      "citations": [],
+      "referenceIdsValid": true,
+      "semanticSupportVerified": false
+    },
+    "assistantReview": "New output explicitly distinguishes phone lock from the unspecified account condition; matches this one-case expectation.",
+    "actualGenerationModel": "deepseek-v4-1-flash-261017",
+    "automaticRetries": 0,
+    "newUserQualityVerdict": null
+  }
+}

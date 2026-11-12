@@ -1,0 +1,15 @@
+{
+  "phase": "P17-B",
+  "date": "2026-11-10",
+  "frontend": "http://127.0.0.1:5173",
+  "readyAfterRestart": true,
+  "activeDocuments": 5,
+  "documents": 5,
+  "versions": 8,
+  "originalHumanPassRecordsRead": 4,
+  "originalSourceReadable": true,
+  "apiGetRequests": 9,
+  "apiPostRequests": 0,
+  "realModelRequests": 0,
+  "screenshotsOrRecordings": 0
+}

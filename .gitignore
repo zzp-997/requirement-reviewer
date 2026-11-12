@@ -1,0 +1,15 @@
+.venv/
+.archive/
+__pycache__/
+*.pyc
+.env
+.env.*
+.vercel/
+!.env.example
+*.log
+.artifacts/
+.tools/
+node_modules/
+frontend/dist/
+frontend/playwright-report/
+frontend/test-results/

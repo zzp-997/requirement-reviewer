@@ -1,0 +1,110 @@
+{
+  "phase": "F02",
+  "date": "2026-11-10",
+  "checks": {
+    "modalSettlesAtFinalState": true,
+    "escapeRestoresFocus": true,
+    "originalHumanPassRecords": 4,
+    "mobileNoOverflowAndDrawerNavigates": true
+  },
+  "browserApiGetRequests": 11,
+  "realModelRequests": 0,
+  "realRecordWrites": 0,
+  "runtimeErrors": [],
+  "modalFrameSamples": [
+    {
+      "time": 962.6999999284744,
+      "opacity": 0.786672,
+      "scale": 0.9936
+    },
+    {
+      "time": 972.7999999523163,
+      "opacity": 0.846084,
+      "scale": 0.995382
+    },
+    {
+      "time": 983.5,
+      "opacity": 0.890028,
+      "scale": 0.996701
+    },
+    {
+      "time": 992.7999999523163,
+      "opacity": 0.921452,
+      "scale": 0.997644
+    },
+    {
+      "time": 1002.6999999284744,
+      "opacity": 0.944594,
+      "scale": 0.998338
+    },
+    {
+      "time": 1012.7999999523163,
+      "opacity": 0.961399,
+      "scale": 0.998842
+    },
+    {
+      "time": 1024,
+      "opacity": 0.973651,
+      "scale": 0.99921
+    },
+    {
+      "time": 1032.8999999761581,
+      "opacity": 0.982342,
+      "scale": 0.99947
+    },
+    {
+      "time": 1043,
+      "opacity": 0.988454,
+      "scale": 0.999654
+    },
+    {
+      "time": 1052.8999999761581,
+      "opacity": 0.9928,
+      "scale": 0.999784
+    },
+    {
+      "time": 1062.6999999284744,
+      "opacity": 0.995694,
+      "scale": 0.999871
+    },
+    {
+      "time": 1073,
+      "opacity": 0.997614,
+      "scale": 0.999928
+    },
+    {
+      "time": 1082.8999999761581,
+      "opacity": 0.998808,
+      "scale": 0.999964
+    },
+    {
+      "time": 1092.7999999523163,
+      "opacity": 0.999493,
+      "scale": 0.999985
+    },
+    {
+      "time": 1103.1999999284744,
+      "opacity": 0.999837,
+      "scale": 0.999995
+    },
+    {
+      "time": 1112.6999999284744,
+      "opacity": 0.999972,
+      "scale": 0.999999
+    },
+    {
+      "time": 1122.6999999284744,
+      "opacity": 1,
+      "scale": 1
+    },
+    {
+      "time": 1133.6999999284744,
+      "opacity": 1,
+      "scale": 1
+    }
+  ],
+  "limitations": [
+    "Frame samples demonstrate transition completion, not a guaranteed frame rate on real devices.",
+    "Headless Edge desktop and 390px emulation; user visual approval remains pending."
+  ]
+}

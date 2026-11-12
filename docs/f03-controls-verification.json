@@ -1,0 +1,17 @@
+{
+  "checks": [
+    "Accordion exposes expanded state and keyboard opens it",
+    "Select supports Arrow/Enter selection and numeric values",
+    "Collapsed content stays mounted and retains selection",
+    "Escape closes Select and restores trigger focus",
+    "Fieldset disabled prevents opening Select",
+    "Empty option is selectable after choosing an update target",
+    "Accordion preserves editable form input when collapsed",
+    "Mobile dropdown fits viewport; portal retains font"
+  ],
+  "passed": 8,
+  "errors": [],
+  "writeRequests": 0,
+  "modelRequests": 0,
+  "screenshots": 0
+}

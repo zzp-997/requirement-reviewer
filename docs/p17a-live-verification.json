@@ -1,0 +1,23 @@
+{
+  "phase": "P17-A",
+  "date": "2026-11-10",
+  "setup": {
+    "state": "ready",
+    "ready": true,
+    "message": "知识库可用。可直接提问或评审需求。",
+    "documentCount": 5,
+    "versionCount": 8,
+    "activeDocumentCount": 1,
+    "modelRequests": 0,
+    "generationRequests": 0,
+    "rerankRequests": 0
+  },
+  "guideActionsReachUploadAndReviewsAndQa": true,
+  "originalHumanPassRecordsOpened": 4,
+  "originalSourceDialogWorks": true,
+  "desktopAnd390pxNoOverflow": true,
+  "browserApiGetRequests": 14,
+  "realModelRequests": 0,
+  "realRecordWrites": 0,
+  "runtimeErrors": []
+}

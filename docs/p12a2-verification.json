@@ -1,0 +1,22 @@
+{
+  "phase": "P12-A2",
+  "automatedChecksPassed": 115,
+  "documentCount": 2,
+  "chunks": 13,
+  "retrievalUsesRegistry": true,
+  "oldSnapshotLoaderBlockedDuringRead": true,
+  "cachedQueryVectorSearchVerified": true,
+  "activeScopeVerifiedInRolledBackTransaction": true,
+  "registryStateUnchangedAfterVerification": true,
+  "registeredUploadRecoveredWithoutStateFiles": true,
+  "duplicateIngestionModelRequests": 0,
+  "sourceEndpointVerified": true,
+  "vectorAndPreviousRecordsUnchanged": true,
+  "modelRequests": 0,
+  "manualRealQuestionVerification": "pending user; optional one question",
+  "limitations": [
+    "no empty-registry first-document bootstrap yet; migrate existing sets first",
+    "version update/disable/restore UI belongs to P12-B",
+    "raw source unavailable prevents full source view but not retrieval of stored chunks"
+  ]
+}

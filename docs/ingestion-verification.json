@@ -1,0 +1,40 @@
+{
+  "automatedChecksPassed": 86,
+  "uploadedFile": "个人资料编辑规范.md",
+  "uploadedChunks": 7,
+  "documentCount": 2,
+  "databaseChunkCount": 13,
+  "dimensions": 1024,
+  "ingestionEmbeddingRequests": 7,
+  "questionEmbeddingRequests": 1,
+  "generationRequests": 1,
+  "automaticRetries": 0,
+  "repeatIngestionRequests": 0,
+  "repeatDatabaseCountUnchanged": true,
+  "rawFileHashUnchanged": true,
+  "oldKnowledgeChunks": 6,
+  "question": "昵称多久可以修改一次？",
+  "answer": "昵称修改冷却为30天仅允许修改1次[1]。",
+  "citationSource": "个人资料编辑规范.md",
+  "citationLines": [
+    22,
+    25
+  ],
+  "similarity": 0.7128632708687607,
+  "browser": {
+    "confirmationButtonVerified": true,
+    "sourceDialogVerified": true,
+    "highlightedLinesVerified": [
+      22,
+      23,
+      24,
+      25
+    ],
+    "exportJsonVerified": true
+  },
+  "limitations": [
+    "single-process local server",
+    "document replacement/deletion not implemented",
+    "no rerank or hybrid retrieval"
+  ]
+}

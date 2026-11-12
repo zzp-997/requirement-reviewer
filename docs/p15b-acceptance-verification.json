@@ -1,0 +1,159 @@
+{
+  "phase": "P15 four-case acceptance",
+  "date": "2026-11-09",
+  "caseCount": 4,
+  "savedHumanPassCount": 4,
+  "cases": [
+    {
+      "category": "supported",
+      "planId": "2af5b2fd94aa45199888b81d5b2afe46",
+      "input": "昵称修改冷却为30天，30天内仅允许修改1次。",
+      "unitStatuses": [
+        "supported"
+      ],
+      "findingTypes": [],
+      "humanVerdict": "pass",
+      "humanSavedAt": "2026-11-09T06:43:46.091230+00:00",
+      "resultHash": "05dc12b906d188a8a6f8066f3f093ab518f35c36596282b0acebc6dd2881f279",
+      "resultAndHumanHashMatch": true,
+      "requirementOffsetsAndReferenceScopeValid": true,
+      "originalSourceLinesMatch": true,
+      "versionsCurrentlyActive": true,
+      "references": [
+        {
+          "evidenceId": "E001",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceLines": [
+            22,
+            25
+          ]
+        }
+      ],
+      "storedEmbeddingRequests": 1,
+      "storedGenerationRequests": 1
+    },
+    {
+      "category": "conflict",
+      "planId": "3d74dc890e8b4f8d8ab3282086390b4f",
+      "input": "用户修改昵称后，\n\n第二天可以再次修改昵称。",
+      "unitStatuses": [
+        "supported",
+        "issues"
+      ],
+      "findingTypes": [
+        "conflict"
+      ],
+      "humanVerdict": "pass",
+      "humanSavedAt": "2026-11-09T05:38:49.500441+00:00",
+      "resultHash": "ede298113ca4e99315716768501b2b871006057979e90a4944668f5c1c64aed2",
+      "resultAndHumanHashMatch": true,
+      "requirementOffsetsAndReferenceScopeValid": true,
+      "originalSourceLinesMatch": true,
+      "versionsCurrentlyActive": true,
+      "references": [
+        {
+          "evidenceId": "E001",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceLines": [
+            22,
+            25
+          ]
+        },
+        {
+          "evidenceId": "E003",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceLines": [
+            7,
+            9
+          ]
+        }
+      ],
+      "storedEmbeddingRequests": 2,
+      "storedGenerationRequests": 1
+    },
+    {
+      "category": "uncovered",
+      "planId": "b9a82ea63ed4405682c190d442c4a8db",
+      "input": "虚拟列表可以用什么方案",
+      "unitStatuses": [
+        "undetermined"
+      ],
+      "findingTypes": [
+        "needs_confirmation"
+      ],
+      "humanVerdict": "pass",
+      "humanSavedAt": "2026-11-09T05:42:53.430323+00:00",
+      "resultHash": "136470550e61ee2678ef6ac12578cfdf9d51959432dc6ab694861714c82529f0",
+      "resultAndHumanHashMatch": true,
+      "requirementOffsetsAndReferenceScopeValid": true,
+      "originalSourceLinesMatch": true,
+      "versionsCurrentlyActive": true,
+      "references": [
+        {
+          "evidenceId": "E001",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceLines": [
+            3,
+            5
+          ]
+        },
+        {
+          "evidenceId": "E002",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceLines": [
+            7,
+            9
+          ]
+        },
+        {
+          "evidenceId": "E003",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceLines": [
+            17,
+            20
+          ]
+        }
+      ],
+      "storedEmbeddingRequests": 1,
+      "storedGenerationRequests": 1
+    },
+    {
+      "category": "missing_condition",
+      "planId": "2d598f40359a4198997742768937d4e8",
+      "input": "手机号换绑功能：用户填写新手机号后提交换绑申请，校验条件待补充。",
+      "unitStatuses": [
+        "issues"
+      ],
+      "findingTypes": [
+        "missing_condition"
+      ],
+      "humanVerdict": "pass",
+      "humanSavedAt": "2026-11-09T06:57:39.826230+00:00",
+      "resultHash": "b600d3af7446bc2d89ceeba2db8d44643507258e9494cd467a95ac520ae5923f",
+      "resultAndHumanHashMatch": true,
+      "requirementOffsetsAndReferenceScopeValid": true,
+      "originalSourceLinesMatch": true,
+      "versionsCurrentlyActive": true,
+      "references": [
+        {
+          "evidenceId": "E001",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceLines": [
+            17,
+            20
+          ]
+        }
+      ],
+      "storedEmbeddingRequests": 1,
+      "storedGenerationRequests": 1
+    }
+  ],
+  "userStoredEmbeddingRequestsForTheseCases": 5,
+  "userStoredGenerationRequestsForTheseCases": 4,
+  "assistantNewModelRequestsThisCheck": 0,
+  "allChecksReadOnly": true,
+  "originalRecordFilesUnchanged": true,
+  "automaticTestsThisCheck": "not rerun; documentation/evidence only",
+  "scope": "Four small examples against current profile v1; does not establish full-corpus accuracy or live rerank quality.",
+  "nextPhase": "P16 not started"
+}

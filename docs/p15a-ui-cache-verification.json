@@ -1,0 +1,18 @@
+{
+  "title": "为需求，准备规范证据。",
+  "formVisible": true,
+  "previewVisible": true,
+  "previewInViewport": true,
+  "previewText": "预览检查单元 · 不调用模型",
+  "qaHidden": true,
+  "scripts": [
+    "http://127.0.0.1:8000/assets/app.js?v=af474a6207fde87a",
+    "http://127.0.0.1:8000/assets/uploads.js?v=a901777392442d1d",
+    "http://127.0.0.1:8000/assets/lifecycle.js?v=3c5874663d6b776a",
+    "http://127.0.0.1:8000/assets/bm25.js?v=1bb88c665d1e6ff3",
+    "http://127.0.0.1:8000/assets/reviews.js?v=90fbfe9c568cabf9"
+  ],
+  "allBrowserRequestsGet": true,
+  "realModelRequests": 0,
+  "screenshot": ".artifacts/maintenance/p15a-workspace-fixed.png"
+}

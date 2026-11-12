@@ -1,0 +1,32 @@
+{
+  "automatedChecksPassed": 37,
+  "javascriptSyntaxChecked": true,
+  "liveBrowser": {
+    "origin": "http://127.0.0.1:8000",
+    "statusReady": true,
+    "chunkCount": 6,
+    "documentAndChunksVerified": true,
+    "loadingAndErrorRecoveryVerified": true,
+    "embeddingRequestsAttempted": 1,
+    "upstreamHttpStatus": 500,
+    "automaticRetries": 0,
+    "successfulLiveRetrieval": false
+  },
+  "successUiValidation": {
+    "mode": "mocked Embedding with saved vector + real PostgreSQL on temporary port 8001",
+    "actualModelApiRequests": 0,
+    "hitCount": 3,
+    "topSimilarity": 0.6189015264772378,
+    "sourceHighlightLines": [
+      13,
+      17
+    ],
+    "jsonExportVerified": true,
+    "temporaryServerStopped": true
+  },
+  "responsive": {
+    "desktopTwoColumnsVerified": true,
+    "mobileNoHorizontalOverflow": true
+  },
+  "generationRequests": 0
+}

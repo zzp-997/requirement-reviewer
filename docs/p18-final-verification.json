@@ -1,0 +1,191 @@
+{
+  "phase": "P18 current local technical scope and handover closeout",
+  "date": "2026-11-10",
+  "planVersion": "plan-v1.40",
+  "status": "local_technical_scope_complete_manual_and_conditional_items_listed",
+  "coreDevelopmentComplete": true,
+  "technicalHandoverComplete": true,
+  "allHumanAcceptanceComplete": false,
+  "fullCorpusQualityEstablished": false,
+  "productionReadinessClaim": false,
+  "scope": {
+    "singleProcessLocalService": true,
+    "inputFormats": [
+      "UTF-8 Markdown",
+      "UTF-8 TXT"
+    ],
+    "frontend": "http://127.0.0.1:5173",
+    "activeDocuments": 5,
+    "activeChunks": 37,
+    "documentVersions": 8,
+    "storedVectorCount": 58,
+    "dimensions": 1024,
+    "databaseFingerprint": "d81159bc12b076330d1a904ebfa4d85c9508a2e3fb738c6b522840331f8cf851"
+  },
+  "changes": {
+    "qaPromptVersion": "qa-v3-scope-bound-insufficiency",
+    "qaPromptSha256": "e4cdedf8053a1790ae9648fab635f87097b7884e848733cf077a711095f4be6c",
+    "genericScopeMatchingAdded": true,
+    "businessKeywordRulesAdded": false,
+    "historicalPromptsRetained": [
+      "v1",
+      "v2"
+    ],
+    "apiContractChanged": false,
+    "originalCatalogOrHumanRecordsRewritten": false
+  },
+  "boundary": {
+    "initialRealAnswer": "验证码连续输入错误5次后会锁定手机号15分钟，禁止获取验证码[1][2][3]。",
+    "initialAssistantVerdict": "needs_improvement_scope_not_acknowledged",
+    "recheckAnswer": {
+      "text": "资料规定的是同手机号验证码连续输错5次后锁定手机号15分钟，并非锁定账号，所问账号锁定条件未规定。",
+      "insufficient": true,
+      "citations": [],
+      "referenceIdsValid": true,
+      "semanticSupportVerified": false
+    },
+    "recheckAssistantVerdict": "matches_this_case_expectation",
+    "reusedExactSavedQuestionAndContext": true,
+    "newUserQualityVerdict": null,
+    "originalFailurePreserved": true,
+    "recheck": {
+      "path": ".artifacts/quality/p18b6-recheck/result.json",
+      "sha256": "3d3e5c30346eae3d4b8ae114790ddd665ee24ba555e11ddbaffa8479a3ca68ba"
+    }
+  },
+  "realModelUsageThisCloseout": {
+    "embeddingRequests": 1,
+    "generationRequests": 2,
+    "rerankRequests": 0,
+    "additionalGenerationExplicitlyAuthorized": true,
+    "automaticRetries": 0
+  },
+  "realModelUsageAllP18Batches": {
+    "modelRequests": 7,
+    "generationRequests": 4,
+    "rerankRequests": 0
+  },
+  "validation": {
+    "pythonOfflineTestsThisRun": 236,
+    "pythonResult": "passed",
+    "newTestFilesAdded": 0,
+    "readOnlyBaselineStatus": "passed_with_notes",
+    "readOnlyBaselineErrors": [],
+    "readOnlyBaselineNotes": [
+      {
+        "section": "local-cache",
+        "id": "not-registered",
+        "message": "存在未关联当前数据库的本地历史快照；仅保留并报告，不当成生效规范或脏数据删除。"
+      },
+      {
+        "section": "qa",
+        "id": "4e5782c23bbd4addafbbca810ac37498",
+        "message": "历史失败已保留，没有重新执行。"
+      }
+    ],
+    "runtimeApiGetRequestsAfterRestart": 12,
+    "frontendStatus": 200,
+    "originalHumanPassesVerified": 4,
+    "virtualListExistingUserPass": {
+      "planId": "0c78e974035c49e796a1602357ec1412",
+      "resultHash": "c65efe5e470ddb16ef91c20568da8a3dfaabb58d023dbbe34e55393cc525a377",
+      "review": {
+        "resultHash": "c65efe5e470ddb16ef91c20568da8a3dfaabb58d023dbbe34e55393cc525a377",
+        "verdict": "pass",
+        "notes": "",
+        "savedAt": "2026-11-10T07:34:53.581149+00:00"
+      },
+      "readOnlyObservation": true,
+      "agentAddedHumanVerdict": false
+    },
+    "agentAddedHumanVerdicts": 0,
+    "oldPasswordCasesRemainBlocked": [
+      "code-validity",
+      "password-rules",
+      "frozen-account",
+      "other-sessions",
+      "unknown-attempts"
+    ],
+    "screenshotsOrRecordings": 0,
+    "dataProtection": {
+      "databaseFingerprint": true,
+      "tableCounts": true,
+      "files": true,
+      "envHash": true
+    }
+  },
+  "qualityLimits": [
+    "Only selected cases, not full-corpus accuracy.",
+    "Earlier QA examples used v2; v3 real verification covers only the final boundary example.",
+    "Two-case hybrid comparison did not establish general superiority; vector default retained.",
+    "Historical human judgments stay bound to their original result/scope."
+  ],
+  "remaining": [
+    {
+      "item": "User visual, other result semantics and lifecycle interaction confirmation",
+      "status": "manual_pending",
+      "blockingLocalTrial": false
+    },
+    {
+      "item": "Real independent rerank model/effect validation",
+      "status": "model_unavailable_default_disabled",
+      "blockingLocalTrial": false
+    },
+    {
+      "item": "Broader real business/cross-standard coverage and production extensions",
+      "status": "follow_real_use_or_new_requirement",
+      "blockingLocalTrial": false
+    }
+  ],
+  "nextDefaultDevelopmentStep": null,
+  "nextUse": "Daily local trial; report concrete failures for targeted fixes.",
+  "evidence": [
+    {
+      "path": "docs/p18b1-verification.json",
+      "sha256": "1ce5cb045593889a2794e908ffb71f5355edc20a59e8b0a27e860bafec5ebe7f"
+    },
+    {
+      "path": "docs/p18b2-verification.json",
+      "sha256": "85d14ad1c891560ca6459913cc74da99725a80b781ce4424ae8ddda548094d85"
+    },
+    {
+      "path": "docs/p18b3-verification.json",
+      "sha256": "5b2a5dd58a50d67e0a6ae0315c62b7a1d833a7491ba9806f8b99a405653615b5"
+    },
+    {
+      "path": "docs/p18b4-verification.json",
+      "sha256": "d62dcab28caee6b081546603ec412343423739a32a00c78b95a23d1a302c9262"
+    },
+    {
+      "path": "docs/p18b5-verification.json",
+      "sha256": "ad5f660dcbafb52f9081407ea1e308fc188b6c08ee90bb794e031ddd0ae229de"
+    },
+    {
+      "path": "docs/p18b6-verification.json",
+      "sha256": "488c0ed0a0fa1938924ec084bbf68c935cfec8c5bb57a624f12197ff512733b0"
+    },
+    {
+      "path": ".artifacts/acceptance/p18-final-after-prompt-20261110.json",
+      "sha256": "ce5e508f301f0907693d6ffd0c79150fd8fa75a4f4a732aa043bb88dcd693023"
+    },
+    {
+      "path": ".artifacts/maintenance/p18final-runtime-after-prompt.json",
+      "sha256": "33b79571645537359a88b73ca59b31953d0693e89b5c85e895a72afe9e6a8a22"
+    },
+    {
+      "path": ".artifacts/maintenance/p18final-data-protection.json",
+      "sha256": "9e4a0a80bf89e638428e6a61ba14f26cba515828dbae8512b920a986fba65ece"
+    },
+    {
+      "path": ".artifacts/logs/p18-final-python.log",
+      "sha256": "30dfe07fb25f0110bbc70dea567d986399a0cb7c77d0af387413d89dc3dd1516"
+    }
+  ],
+  "handover": "docs/本机版交付与验收.md",
+  "handoverValidation": {
+    "documentLinksChecked": 140,
+    "evidenceHashesVerified": 10,
+    "currentEntryPointsSynchronized": true,
+    "newTestFilesAdded": 0
+  }
+}

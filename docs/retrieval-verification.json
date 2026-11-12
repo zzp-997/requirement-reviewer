@@ -1,0 +1,26 @@
+{
+  "automatedChecksPassed": 31,
+  "databaseIntegration": {
+    "embedding": "mock response with saved query vector; no model API request",
+    "database": "real local PostgreSQL + pgvector",
+    "question": "验证码多久失效？",
+    "topHeading": [
+      "找回密码规范",
+      "3. 验证码规则"
+    ],
+    "topSimilarity": 0.6189015264772378,
+    "chunkCount": 6,
+    "actualModelMismatchRejected": true,
+    "sourceUnchanged": true,
+    "snapshotUnchanged": true
+  },
+  "newQuestionLiveAttempt": {
+    "question": "密码至少需要几位？",
+    "embeddingRequestsAttempted": 1,
+    "httpStatus": 500,
+    "automaticRetries": 0,
+    "retrievalCompleted": false,
+    "resultFileCreated": false
+  },
+  "generationRequests": 0
+}

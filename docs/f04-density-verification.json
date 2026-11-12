@@ -1,0 +1,26 @@
+{
+  "stage": "F04.1",
+  "date": "2026-11-11",
+  "passed": 7,
+  "checks": [
+    "Desktop trigger is 14px/36px with no duplicate native title",
+    "Truncated selected value opens a complete Tooltip on hover",
+    "Options are 14px/32px and retain Radix open/checked state",
+    "Short text suppresses Tooltip and keyboard selection still works",
+    "Keyboard focus on a truncated option reveals full text",
+    "Escape dismisses tooltip/menu and returns focus",
+    "Coarse pointer retains at least 44px touch target"
+  ],
+  "dimensions": {
+    "font": "14px",
+    "height": 36,
+    "state": "closed",
+    "title": null
+  },
+  "firstEscape": "closed",
+  "coarsePointerHeight": 44,
+  "runtimeErrors": [],
+  "nonGetAttempts": [],
+  "screenshots": 0,
+  "modelRequests": 0
+}

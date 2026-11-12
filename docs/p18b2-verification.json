@@ -1,0 +1,998 @@
+{
+  "phase": "P18-B2",
+  "date": "2026-11-10T06:36:49.300145+00:00",
+  "caseCount": 2,
+  "successfulSearches": 2,
+  "requestCounts": {
+    "modelRequests": 2,
+    "generationRequests": 0,
+    "rerankRequests": 0
+  },
+  "automaticRetries": 0,
+  "results": [
+    {
+      "caseId": "profile-phone-rebind",
+      "question": "普通资料编辑页能直接修改手机号吗？如需换绑，要做哪些验证？",
+      "httpStatus": 200,
+      "responseFile": ".artifacts/quality/p18b2/profile-phone-rebind-response.json",
+      "responseSha256": "17afeee457fdc671a2c80ecec8a97bcf4531e844aa7c1cb3c4e71d902a55e709",
+      "vectorResult": {
+        "path": ".artifacts/quality/p18b1/profile-phone-rebind-response.json",
+        "sha256": "0bb99241c188a0739178c9dd6cc9f5392ea34519f5848964d6c13f273a20ef93"
+      },
+      "newHumanVerdict": null,
+      "success": true,
+      "controlledConfigurationMatches": {
+        "topK": true,
+        "embedding": true,
+        "generation": true,
+        "promptVersion": true,
+        "systemPromptSha256": true,
+        "contextBudgetChars": true,
+        "rerank": true,
+        "actualEmbeddingModel": true,
+        "dimensions": true,
+        "embeddingRequestFingerprint": true
+      },
+      "vectorRequiredGroupRanks": [
+        1,
+        3
+      ],
+      "hybridRequiredGroupRanks": [
+        1,
+        2
+      ],
+      "primaryTargetRank": 1,
+      "allRequiredGroupsAt3": true,
+      "vectorTop3SameAsHybridVectorBranch": true,
+      "sameFinalTop3Order": false,
+      "rankedEvidence": [
+        {
+          "rank": 1,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            17,
+            20
+          ],
+          "vectorRank": 1,
+          "bm25Rank": 2,
+          "rrfScore": 0.03252247488101534
+        },
+        {
+          "rank": 2,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            7,
+            9
+          ],
+          "vectorRank": 3,
+          "bm25Rank": 1,
+          "rrfScore": 0.032266458495966696
+        },
+        {
+          "rank": 3,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            3,
+            5
+          ],
+          "vectorRank": 2,
+          "bm25Rank": 5,
+          "rrfScore": 0.0315136476426799
+        }
+      ],
+      "candidateCounts": {
+        "vector": 10,
+        "bm25": 10,
+        "fused": 15
+      },
+      "requestCounts": {
+        "modelRequests": 1,
+        "generationRequests": 0,
+        "rerankRequests": 0
+      },
+      "actualEmbeddingModel": "doubao-embedding-vision-251215",
+      "dimensions": 1024,
+      "serverElapsedMs": 3842,
+      "executionConfig": {
+        "topK": 3,
+        "retrieval": "hybrid-rrf",
+        "embedding": {
+          "requestedModel": "doubao-embedding-vision",
+          "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+          "dimensions": 1024,
+          "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+        },
+        "generation": null,
+        "promptVersion": null,
+        "systemPromptSha256": null,
+        "contextBudgetChars": 6000,
+        "hybrid": {
+          "mode": "hybrid-rrf",
+          "rrfK": 60,
+          "requestedCandidateK": 10,
+          "candidateK": 10,
+          "topK": 3,
+          "scopeFingerprint": "708e8bf2a3134ae94a7d79561a388fd1ae0d7c663f0ad6ac20b4b0b764168e02",
+          "bm25Configuration": {
+            "tokenizerVersion": "cjk-unigram-bigram-latin-number-v1",
+            "k1": 1.2,
+            "b": 0.75,
+            "retrieval": "bm25",
+            "queryTermFrequency": "unique",
+            "indexRefresh": "per-request"
+          },
+          "vectorCandidates": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+              "rank": 1,
+              "similarity": 0.6726456571174122
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "rank": 2,
+              "similarity": 0.5715409328362225
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "rank": 3,
+              "similarity": 0.5549223848838314
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "500032f38c173bc532f4d4444b373a3ae8bbcb298e37ff3f6600421ff3ef7bb8",
+              "rank": 4,
+              "similarity": 0.5444012654459075
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "176d6727ede5e8ac67b2a4f412d39e779f3d1deaa3a1d90d9b7ef6533aedffeb",
+              "rank": 5,
+              "similarity": 0.5362438915570145
+            },
+            {
+              "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+              "chunkId": "f646f93dda09f6c911313f9e6faf26d8dca41ac9abb6c5457191c2de45864813",
+              "rank": 6,
+              "similarity": 0.49152993098416986
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "3d17843e327e7e2d173a5fe3e26afc9f759388d172ad79b3e8c18aa3f31da55a",
+              "rank": 7,
+              "similarity": 0.4819645781669981
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "cda1c02e2902e83ab5548d87f1bc14b774aa7710e12e2dbf1d9045ee9e916cce",
+              "rank": 8,
+              "similarity": 0.4764105043540159
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "2c3397e8105f3a8e0833f92fa5392421d2fa7e5df320010095a006cc3ed492b2",
+              "rank": 9,
+              "similarity": 0.47484762942580816
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "06e2cba42e113b30969b0d074208c1a43005b72d59122bc0717a023390d0f0e1",
+              "rank": 10,
+              "similarity": 0.4716651392104092
+            }
+          ],
+          "bm25Candidates": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "rank": 1,
+              "bm25Score": 52.52898771069195
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+              "rank": 2,
+              "bm25Score": 33.18447351144748
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "268f6e61c7fd350f4988d8e99a9da68bcdcf6ef854603d1b8a54bf1d0d4da6cc",
+              "rank": 3,
+              "bm25Score": 28.641672138684076
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "176d6727ede5e8ac67b2a4f412d39e779f3d1deaa3a1d90d9b7ef6533aedffeb",
+              "rank": 4,
+              "bm25Score": 28.233892943137064
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "rank": 5,
+              "bm25Score": 19.910090923635714
+            },
+            {
+              "datasetId": "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+              "chunkId": "fb67644e01af1d212c200085543b6c7cce59157fc84bac217c8faf4926ea93af",
+              "rank": 6,
+              "bm25Score": 18.907232640351452
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "06e2cba42e113b30969b0d074208c1a43005b72d59122bc0717a023390d0f0e1",
+              "rank": 7,
+              "bm25Score": 13.738039419357987
+            },
+            {
+              "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+              "chunkId": "37a1fd14263daebd4cf3db10592a72408938bc696e420312bbffc523c51939b7",
+              "rank": 8,
+              "bm25Score": 11.208148562145242
+            },
+            {
+              "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+              "chunkId": "6343c6d4e401d896e964fdd3815dc56bd9e92181cfbb30e1d2a9749e946528f3",
+              "rank": 9,
+              "bm25Score": 9.799675431069259
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+              "rank": 10,
+              "bm25Score": 9.125508047775725
+            }
+          ],
+          "fusedCandidates": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+              "fusionRank": 1,
+              "vectorRank": 1,
+              "bm25Rank": 2,
+              "rrfScore": 0.03252247488101534,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "startLine": 17,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "fusionRank": 2,
+              "vectorRank": 3,
+              "bm25Rank": 1,
+              "rrfScore": 0.032266458495966696,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "startLine": 7,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "fusionRank": 3,
+              "vectorRank": 2,
+              "bm25Rank": 5,
+              "rrfScore": 0.0315136476426799,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "startLine": 3,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "176d6727ede5e8ac67b2a4f412d39e779f3d1deaa3a1d90d9b7ef6533aedffeb",
+              "fusionRank": 4,
+              "vectorRank": 5,
+              "bm25Rank": 4,
+              "rrfScore": 0.031009615384615385,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+              "startLine": 38,
+              "versionNumber": 4
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "06e2cba42e113b30969b0d074208c1a43005b72d59122bc0717a023390d0f0e1",
+              "fusionRank": 5,
+              "vectorRank": 10,
+              "bm25Rank": 7,
+              "rrfScore": 0.029211087420042643,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/dca7e476244e49859f84f720b64fd4c0/注册功能规范.md",
+              "startLine": 48,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "268f6e61c7fd350f4988d8e99a9da68bcdcf6ef854603d1b8a54bf1d0d4da6cc",
+              "fusionRank": 6,
+              "vectorRank": null,
+              "bm25Rank": 3,
+              "rrfScore": 0.015873015873015872,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "startLine": 27,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "500032f38c173bc532f4d4444b373a3ae8bbcb298e37ff3f6600421ff3ef7bb8",
+              "fusionRank": 7,
+              "vectorRank": 4,
+              "bm25Rank": null,
+              "rrfScore": 0.015625,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+              "startLine": 7,
+              "versionNumber": 4
+            },
+            {
+              "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+              "chunkId": "f646f93dda09f6c911313f9e6faf26d8dca41ac9abb6c5457191c2de45864813",
+              "fusionRank": 8,
+              "vectorRank": 6,
+              "bm25Rank": null,
+              "rrfScore": 0.015151515151515152,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/4f2ab380a016488cb6f560c67e0bcb4b/登录功能规范.md",
+              "startLine": 15,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+              "chunkId": "fb67644e01af1d212c200085543b6c7cce59157fc84bac217c8faf4926ea93af",
+              "fusionRank": 9,
+              "vectorRank": null,
+              "bm25Rank": 6,
+              "rrfScore": 0.015151515151515152,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/a5eb938a646741f7b2173e73bcff5715/退出登录规范.md",
+              "startLine": 22,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "3d17843e327e7e2d173a5fe3e26afc9f759388d172ad79b3e8c18aa3f31da55a",
+              "fusionRank": 10,
+              "vectorRank": 7,
+              "bm25Rank": null,
+              "rrfScore": 0.014925373134328358,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/dca7e476244e49859f84f720b64fd4c0/注册功能规范.md",
+              "startLine": 7,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+              "chunkId": "37a1fd14263daebd4cf3db10592a72408938bc696e420312bbffc523c51939b7",
+              "fusionRank": 11,
+              "vectorRank": null,
+              "bm25Rank": 8,
+              "rrfScore": 0.014705882352941176,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/4f2ab380a016488cb6f560c67e0bcb4b/登录功能规范.md",
+              "startLine": 33,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "cda1c02e2902e83ab5548d87f1bc14b774aa7710e12e2dbf1d9045ee9e916cce",
+              "fusionRank": 12,
+              "vectorRank": 8,
+              "bm25Rank": null,
+              "rrfScore": 0.014705882352941176,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/dca7e476244e49859f84f720b64fd4c0/注册功能规范.md",
+              "startLine": 36,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+              "chunkId": "6343c6d4e401d896e964fdd3815dc56bd9e92181cfbb30e1d2a9749e946528f3",
+              "fusionRank": 13,
+              "vectorRank": null,
+              "bm25Rank": 9,
+              "rrfScore": 0.014492753623188406,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/4f2ab380a016488cb6f560c67e0bcb4b/登录功能规范.md",
+              "startLine": 46,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "2c3397e8105f3a8e0833f92fa5392421d2fa7e5df320010095a006cc3ed492b2",
+              "fusionRank": 14,
+              "vectorRank": 9,
+              "bm25Rank": null,
+              "rrfScore": 0.014492753623188406,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+              "startLine": 26,
+              "versionNumber": 4
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+              "fusionRank": 15,
+              "vectorRank": null,
+              "bm25Rank": 10,
+              "rrfScore": 0.014285714285714285,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "startLine": 22,
+              "versionNumber": 1
+            }
+          ],
+          "queryTokens": [
+            "些",
+            "些验",
+            "修",
+            "修改",
+            "做",
+            "做哪",
+            "号",
+            "号吗",
+            "吗",
+            "哪",
+            "哪些",
+            "如",
+            "如需",
+            "手",
+            "手机",
+            "换",
+            "换绑",
+            "接",
+            "接修",
+            "改",
+            "改手",
+            "料",
+            "料编",
+            "普",
+            "普通",
+            "机",
+            "机号",
+            "直",
+            "直接",
+            "绑",
+            "编",
+            "编辑",
+            "能",
+            "能直",
+            "要",
+            "要做",
+            "证",
+            "资",
+            "资料",
+            "辑",
+            "辑页",
+            "通",
+            "通资",
+            "需",
+            "需换",
+            "页",
+            "页能",
+            "验",
+            "验证"
+          ]
+        },
+        "rerank": {
+          "requested": false,
+          "status": "disabled",
+          "maxRequests": 0,
+          "configuration": null
+        }
+      },
+      "embeddingDiagnostic": {
+        "startedAt": "2026-11-10T06:36:29.755972+00:00",
+        "elapsedMs": 222,
+        "outcome": "success",
+        "httpStatus": 200,
+        "providerCode": null,
+        "requestId": "021794292589949276b7ea097d56db2840fe05b4d1a7291e4635f",
+        "logId": null,
+        "requestFingerprint": "900a3b76df1207bb1120e1960ee5598e934910cd095d80a9311580c645245bfa",
+        "model": "doubao-embedding-vision",
+        "dimensions": 1024,
+        "automaticRetries": 0,
+        "actualModel": "doubao-embedding-vision-251215"
+      }
+    },
+    {
+      "caseId": "profile-avatar-failure",
+      "question": "头像上传失败时会覆盖掉原有头像吗？",
+      "httpStatus": 200,
+      "responseFile": ".artifacts/quality/p18b2/profile-avatar-failure-response.json",
+      "responseSha256": "4d9f9bfc59a604566e2fa81391898aec826d9635be784f0315a8ec6b3bd8a028",
+      "vectorResult": {
+        "path": ".artifacts/quality/p18b1/profile-avatar-failure-response.json",
+        "sha256": "b1c61b6fc469189b6ba2c8be3e34851bf2c6a0e9469782debe288e86d4ca4217"
+      },
+      "newHumanVerdict": null,
+      "success": true,
+      "controlledConfigurationMatches": {
+        "topK": true,
+        "embedding": true,
+        "generation": true,
+        "promptVersion": true,
+        "systemPromptSha256": true,
+        "contextBudgetChars": true,
+        "rerank": true,
+        "actualEmbeddingModel": true,
+        "dimensions": true,
+        "embeddingRequestFingerprint": true
+      },
+      "vectorRequiredGroupRanks": [
+        1
+      ],
+      "hybridRequiredGroupRanks": [
+        1
+      ],
+      "primaryTargetRank": 1,
+      "allRequiredGroupsAt3": true,
+      "vectorTop3SameAsHybridVectorBranch": true,
+      "sameFinalTop3Order": false,
+      "rankedEvidence": [
+        {
+          "rank": 1,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "268f6e61c7fd350f4988d8e99a9da68bcdcf6ef854603d1b8a54bf1d0d4da6cc",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            27,
+            31
+          ],
+          "vectorRank": 1,
+          "bm25Rank": 1,
+          "rrfScore": 0.03278688524590164
+        },
+        {
+          "rank": 2,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            22,
+            25
+          ],
+          "vectorRank": 2,
+          "bm25Rank": 2,
+          "rrfScore": 0.03225806451612903
+        },
+        {
+          "rank": 3,
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "sourceName": "个人资料编辑规范.md",
+          "lines": [
+            3,
+            5
+          ],
+          "vectorRank": 7,
+          "bm25Rank": 4,
+          "rrfScore": 0.03055037313432836
+        }
+      ],
+      "candidateCounts": {
+        "vector": 10,
+        "bm25": 10,
+        "fused": 15
+      },
+      "requestCounts": {
+        "modelRequests": 1,
+        "generationRequests": 0,
+        "rerankRequests": 0
+      },
+      "actualEmbeddingModel": "doubao-embedding-vision-251215",
+      "dimensions": 1024,
+      "serverElapsedMs": 3845,
+      "executionConfig": {
+        "topK": 3,
+        "retrieval": "hybrid-rrf",
+        "embedding": {
+          "requestedModel": "doubao-embedding-vision",
+          "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+          "dimensions": 1024,
+          "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+        },
+        "generation": null,
+        "promptVersion": null,
+        "systemPromptSha256": null,
+        "contextBudgetChars": 6000,
+        "hybrid": {
+          "mode": "hybrid-rrf",
+          "rrfK": 60,
+          "requestedCandidateK": 10,
+          "candidateK": 10,
+          "topK": 3,
+          "scopeFingerprint": "708e8bf2a3134ae94a7d79561a388fd1ae0d7c663f0ad6ac20b4b0b764168e02",
+          "bm25Configuration": {
+            "tokenizerVersion": "cjk-unigram-bigram-latin-number-v1",
+            "k1": 1.2,
+            "b": 0.75,
+            "retrieval": "bm25",
+            "queryTermFrequency": "unique",
+            "indexRefresh": "per-request"
+          },
+          "vectorCandidates": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "268f6e61c7fd350f4988d8e99a9da68bcdcf6ef854603d1b8a54bf1d0d4da6cc",
+              "rank": 1,
+              "similarity": 0.5013896043870769
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+              "rank": 2,
+              "similarity": 0.37684700861261
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "2c3397e8105f3a8e0833f92fa5392421d2fa7e5df320010095a006cc3ed492b2",
+              "rank": 3,
+              "similarity": 0.3674772416856814
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "d4ff47e568fcedfdb1fad04243093fd1acd0dfdcffc9c06f419317e6446aa20d",
+              "rank": 4,
+              "similarity": 0.3547915604433143
+            },
+            {
+              "datasetId": "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+              "chunkId": "fb67644e01af1d212c200085543b6c7cce59157fc84bac217c8faf4926ea93af",
+              "rank": 5,
+              "similarity": 0.3545128853214431
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "176d6727ede5e8ac67b2a4f412d39e779f3d1deaa3a1d90d9b7ef6533aedffeb",
+              "rank": 6,
+              "similarity": 0.340905949566332
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "rank": 7,
+              "similarity": 0.3371195624840302
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "06e2cba42e113b30969b0d074208c1a43005b72d59122bc0717a023390d0f0e1",
+              "rank": 8,
+              "similarity": 0.33130952194056706
+            },
+            {
+              "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+              "chunkId": "37a1fd14263daebd4cf3db10592a72408938bc696e420312bbffc523c51939b7",
+              "rank": 9,
+              "similarity": 0.3286274975195369
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "809edc90af7fdee324aac5f034437a91598b55de0c8157773f096f99be9a29e2",
+              "rank": 10,
+              "similarity": 0.32830414170348066
+            }
+          ],
+          "bm25Candidates": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "268f6e61c7fd350f4988d8e99a9da68bcdcf6ef854603d1b8a54bf1d0d4da6cc",
+              "rank": 1,
+              "bm25Score": 46.76827365509775
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+              "rank": 2,
+              "bm25Score": 11.113381385691762
+            },
+            {
+              "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+              "chunkId": "d09d0ede6105a0227753aac4297612efb4bf3aec5d1c36dddac71c1286b32f03",
+              "rank": 3,
+              "bm25Score": 7.1916333878470455
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "rank": 4,
+              "bm25Score": 6.921483700868725
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "809edc90af7fdee324aac5f034437a91598b55de0c8157773f096f99be9a29e2",
+              "rank": 5,
+              "bm25Score": 6.795894323874898
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "rank": 6,
+              "bm25Score": 6.720589944014432
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "eaffcf2274aa77457db47a8a3959377793a1372412d8af79a0f5a22fbd35d193",
+              "rank": 7,
+              "bm25Score": 6.428535075333154
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "d4ff47e568fcedfdb1fad04243093fd1acd0dfdcffc9c06f419317e6446aa20d",
+              "rank": 8,
+              "bm25Score": 5.509772345791578
+            },
+            {
+              "datasetId": "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+              "chunkId": "55d576fbe78a715f31fbe107c0e50c2d200172b062ff40d50e5dfd743b920957",
+              "rank": 9,
+              "bm25Score": 3.7312802610566203
+            },
+            {
+              "datasetId": "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+              "chunkId": "7c13b0a7d7fd54f1c56462921256342d978cf86ec78ce76060fbb16170069220",
+              "rank": 10,
+              "bm25Score": 3.6541285315115593
+            }
+          ],
+          "fusedCandidates": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "268f6e61c7fd350f4988d8e99a9da68bcdcf6ef854603d1b8a54bf1d0d4da6cc",
+              "fusionRank": 1,
+              "vectorRank": 1,
+              "bm25Rank": 1,
+              "rrfScore": 0.03278688524590164,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "startLine": 27,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+              "fusionRank": 2,
+              "vectorRank": 2,
+              "bm25Rank": 2,
+              "rrfScore": 0.03225806451612903,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "startLine": 22,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "fusionRank": 3,
+              "vectorRank": 7,
+              "bm25Rank": 4,
+              "rrfScore": 0.03055037313432836,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "startLine": 3,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "d4ff47e568fcedfdb1fad04243093fd1acd0dfdcffc9c06f419317e6446aa20d",
+              "fusionRank": 4,
+              "vectorRank": 4,
+              "bm25Rank": 8,
+              "rrfScore": 0.030330882352941176,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "startLine": 11,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "809edc90af7fdee324aac5f034437a91598b55de0c8157773f096f99be9a29e2",
+              "fusionRank": 5,
+              "vectorRank": 10,
+              "bm25Rank": 5,
+              "rrfScore": 0.02967032967032967,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+              "startLine": 13,
+              "versionNumber": 4
+            },
+            {
+              "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+              "chunkId": "d09d0ede6105a0227753aac4297612efb4bf3aec5d1c36dddac71c1286b32f03",
+              "fusionRank": 6,
+              "vectorRank": null,
+              "bm25Rank": 3,
+              "rrfScore": 0.015873015873015872,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/4f2ab380a016488cb6f560c67e0bcb4b/登录功能规范.md",
+              "startLine": 51,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "2c3397e8105f3a8e0833f92fa5392421d2fa7e5df320010095a006cc3ed492b2",
+              "fusionRank": 7,
+              "vectorRank": 3,
+              "bm25Rank": null,
+              "rrfScore": 0.015873015873015872,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+              "startLine": 26,
+              "versionNumber": 4
+            },
+            {
+              "datasetId": "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+              "chunkId": "fb67644e01af1d212c200085543b6c7cce59157fc84bac217c8faf4926ea93af",
+              "fusionRank": 8,
+              "vectorRank": 5,
+              "bm25Rank": null,
+              "rrfScore": 0.015384615384615385,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/a5eb938a646741f7b2173e73bcff5715/退出登录规范.md",
+              "startLine": 22,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "fusionRank": 9,
+              "vectorRank": null,
+              "bm25Rank": 6,
+              "rrfScore": 0.015151515151515152,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "startLine": 7,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+              "chunkId": "176d6727ede5e8ac67b2a4f412d39e779f3d1deaa3a1d90d9b7ef6533aedffeb",
+              "fusionRank": 10,
+              "vectorRank": 6,
+              "bm25Rank": null,
+              "rrfScore": 0.015151515151515152,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+              "startLine": 38,
+              "versionNumber": 4
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "eaffcf2274aa77457db47a8a3959377793a1372412d8af79a0f5a22fbd35d193",
+              "fusionRank": 11,
+              "vectorRank": null,
+              "bm25Rank": 7,
+              "rrfScore": 0.014925373134328358,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/dca7e476244e49859f84f720b64fd4c0/注册功能规范.md",
+              "startLine": 15,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+              "chunkId": "06e2cba42e113b30969b0d074208c1a43005b72d59122bc0717a023390d0f0e1",
+              "fusionRank": 12,
+              "vectorRank": 8,
+              "bm25Rank": null,
+              "rrfScore": 0.014705882352941176,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/dca7e476244e49859f84f720b64fd4c0/注册功能规范.md",
+              "startLine": 48,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+              "chunkId": "37a1fd14263daebd4cf3db10592a72408938bc696e420312bbffc523c51939b7",
+              "fusionRank": 13,
+              "vectorRank": 9,
+              "bm25Rank": null,
+              "rrfScore": 0.014492753623188406,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/4f2ab380a016488cb6f560c67e0bcb4b/登录功能规范.md",
+              "startLine": 33,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+              "chunkId": "55d576fbe78a715f31fbe107c0e50c2d200172b062ff40d50e5dfd743b920957",
+              "fusionRank": 14,
+              "vectorRank": null,
+              "bm25Rank": 9,
+              "rrfScore": 0.014492753623188406,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/a5eb938a646741f7b2173e73bcff5715/退出登录规范.md",
+              "startLine": 7,
+              "versionNumber": 1
+            },
+            {
+              "datasetId": "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+              "chunkId": "7c13b0a7d7fd54f1c56462921256342d978cf86ec78ce76060fbb16170069220",
+              "fusionRank": 15,
+              "vectorRank": null,
+              "bm25Rank": 10,
+              "rrfScore": 0.014285714285714285,
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/a5eb938a646741f7b2173e73bcff5715/退出登录规范.md",
+              "startLine": 3,
+              "versionNumber": 1
+            }
+          ],
+          "queryTokens": [
+            "上",
+            "上传",
+            "会",
+            "会覆",
+            "传",
+            "传失",
+            "像",
+            "像上",
+            "像吗",
+            "原",
+            "原有",
+            "吗",
+            "失",
+            "失败",
+            "头",
+            "头像",
+            "掉",
+            "掉原",
+            "时",
+            "时会",
+            "有",
+            "有头",
+            "盖",
+            "盖掉",
+            "覆",
+            "覆盖",
+            "败",
+            "败时"
+          ]
+        },
+        "rerank": {
+          "requested": false,
+          "status": "disabled",
+          "maxRequests": 0,
+          "configuration": null
+        }
+      },
+      "embeddingDiagnostic": {
+        "startedAt": "2026-11-10T06:36:33.615474+00:00",
+        "elapsedMs": 315,
+        "outcome": "success",
+        "httpStatus": 200,
+        "providerCode": null,
+        "requestId": "02179429259380523c5b6bc0dca724893eb7d2b1f969c7cc05a47",
+        "logId": null,
+        "requestFingerprint": "cbadae9e46f4e3a327745050c6c424bd61196583809f5830daa7079a72cc4059",
+        "model": "doubao-embedding-vision",
+        "dimensions": 1024,
+        "automaticRetries": 0,
+        "actualModel": "doubao-embedding-vision-251215"
+      }
+    }
+  ],
+  "returnedEvidenceReferencesChecked": 6,
+  "hybridPrimaryHitAt3": 1.0,
+  "hybridPrimaryMRRAt3": 1.0,
+  "metricDenominator": "Two preselected positive cases; no whole-corpus or generation quality conclusion.",
+  "databaseFingerprint": "d81159bc12b076330d1a904ebfa4d85c9508a2e3fb738c6b522840331f8cf851",
+  "scopeFingerprint": "708e8bf2a3134ae94a7d79561a388fd1ae0d7c663f0ad6ac20b4b0b764168e02",
+  "activeDocuments": 5,
+  "activeChunks": 37,
+  "planFile": ".artifacts/quality/p18b2/plan.json",
+  "planSha256": "bbc107edd9986d39b0c95b2fd0a0a77f55a659d56c39fc5f7e306946f1a8d81c",
+  "newHumanVerdicts": 0,
+  "screenshotsOrRecordings": 0,
+  "runtimeBusinessCodeChanged": false,
+  "limitations": [
+    "Two positive retrieval cases only; not general quality or strategy superiority.",
+    "Independent query Embedding calls; raw vectors not retained, so numerical identity is unverified.",
+    "No generation, negative-case quality, cross-standard expectation or live rerank test."
+  ],
+  "diagnosticEventsMatched": 2,
+  "dataProtection": {
+    "report": ".artifacts/maintenance/p18b2-data-protection.json",
+    "databaseFingerprint": true,
+    "tableCounts": true,
+    "files": true,
+    "envHash": true
+  },
+  "defaultRetrievalMode": "vector",
+  "hybridEnabledByDefault": false,
+  "wholeCorpusImprovementEstablished": false,
+  "nextStep": "P18-B3: audit no-supported-evidence expectations against all current active standards, zero-model preparation first.",
+  "documentLinksChecked": 101,
+  "rawResponseHashesVerified": true,
+  "reusedVectorResponseHashesVerified": true,
+  "fusionCandidatesFormulaChecked": 30,
+  "searchPostAttempts": 2
+}

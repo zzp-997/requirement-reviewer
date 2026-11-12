@@ -1,0 +1,28 @@
+{
+  "phase": "F01 real saved-data browser verification",
+  "framework": "Vite + React JavaScript + Tailwind CSS + Radix UI",
+  "existingHumanPassCasesOpened": [
+    "supported",
+    "conflict",
+    "uncovered",
+    "missing_condition"
+  ],
+  "selectedRecordRestoredOnReload": true,
+  "originalSourceDialogReadable": true,
+  "desktopViewport": [
+    1440,
+    1000
+  ],
+  "mobileViewport": [
+    390,
+    844
+  ],
+  "mobileOverflow": false,
+  "mobileNavigationWorks": true,
+  "apiRequests": 16,
+  "allApiRequestsGet": true,
+  "runtimeErrors": [],
+  "realModelRequests": 0,
+  "realRecordsWritten": 0,
+  "userVisualAcceptance": "not inferred; developer browser validation only"
+}

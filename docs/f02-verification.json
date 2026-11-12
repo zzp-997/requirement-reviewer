@@ -1,0 +1,76 @@
+{
+  "phase": "F02",
+  "date": "2026-11-10",
+  "status": "implemented_pending_user_visual_acceptance",
+  "finalDirection": "Chinese ink painting influence: cool grey paper, ink primary color, Songti headings, restrained static mountain SVG",
+  "frontend": "http://127.0.0.1:5173",
+  "stack": {
+    "language": "JavaScript and JSX, no TypeScript",
+    "components": "existing Radix UI and shared project components; no wholesale shadcn migration",
+    "animation": "motion 14.11.1 via motion/react"
+  },
+  "projectSkills": [
+    ".agents/skills/frontend-design/SKILL.md",
+    ".agents/skills/animation-vocabulary/SKILL.md",
+    ".agents/skills/review-animations/SKILL.md"
+  ],
+  "globalSkillsInstalled": false,
+  "finalChanges": [
+    "Ink primary color chosen explicitly by the user, replacing blue/grey-blue drafts",
+    "Songti title typography, square Chinese character brand, one static native SVG ink landscape",
+    "Removed recurring arrow icons from primary actions and yellow warning text",
+    "Animated left navigation background and explicit workspace activation transition, 18px / 240ms",
+    "Shared AnimatedTabs for question mode, catalog/upload, original/chunks/cleaned previews, source dialog and tools",
+    "Tab indicator transform at 240ms and content transition at 200ms; panels remain immediately interactive",
+    "Workspaces remain mounted to preserve state; no animation-driven model requests",
+    "Keyboard immediate response and reduced-motion preference support"
+  ],
+  "finalChecks": {
+    "frontendLogicTestsPassed": 8,
+    "frontendBuild": "passed",
+    "frontendFormatting": "passed",
+    "motionStaticReview": "docs/动画代码评审.md",
+    "finalBrowserVisualTest": "not run: user explicitly requested manual acceptance without more screenshots or recordings",
+    "userVisualAcceptance": "pending",
+    "pythonRegression": "not rerun; no backend business code changed"
+  },
+  "earlierDraftEvidence": {
+    "isolatedBrowserScenariosPassed": 27,
+    "liveGetRequestsPerSuccessfulProbe": 11,
+    "originalHumanPassCasesRead": 4,
+    "report": "docs/f02-live-verification.json",
+    "scope": "Before user feedback and final ink/navigation/Tab changes. Not proof of final visual acceptance.",
+    "logs": [
+      ".artifacts/logs/f02-browser-verified.log",
+      ".artifacts/logs/f02-live-final.log"
+    ]
+  },
+  "dataProtection": {
+    "initialCheckpointMatched": true,
+    "finalFingerprintMatchesStart": false,
+    "reason": "Separate document status POST requests were observed in the running service log after the GET-only verification checkpoint. Current document states were preserved, not reverted.",
+    "assistantLiveBrowserMutationRequests": 0,
+    "tableCountsMatchStart": true,
+    "documents": 5,
+    "versions": 8,
+    "vectors": 58,
+    "protectedOriginalFilesMatchStart": true,
+    "serverEnvMatchesStart": true,
+    "report": ".artifacts/maintenance/f02-data-protection.json"
+  },
+  "realModelRequests": { "embedding": 0, "generation": 0, "rerank": 0 },
+  "bundle": {
+    "finalJsKb": 469.09,
+    "finalJsGzipKb": 149.15,
+    "beforeMotionJsKb": 324.17,
+    "beforeMotionJsGzipKb": 100.72,
+    "measurement": "Vite build output; not runtime performance or device FPS"
+  },
+  "limitations": [
+    "Visual style and final animation feel are reserved for user acceptance",
+    "Earlier screenshots/recordings are superseded drafts, not the current ink design",
+    "System font fallbacks vary by device; no real phone/iOS acceptance claimed",
+    "No P17-B first-document publication or P18 quality work in this step"
+  ],
+  "nextStep": "Apply user F02 acceptance feedback, then resume unstarted P17-B"
+}

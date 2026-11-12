@@ -1,0 +1,57 @@
+{
+  "phase": "P16-A",
+  "date": "2026-11-09",
+  "baselineCompleted": true,
+  "overallAcceptancePassed": false,
+  "baselineStatus": "failed",
+  "activeScopeIntegrity": "passed",
+  "pythonTestsPassed": 210,
+  "frontendTestsPassed": 34,
+  "targetedAuditorTestsPassedAfterFinalRefinement": 9,
+  "cliExitCode": 2,
+  "databaseReadOnlyTransaction": true,
+  "databaseTableCounts": {
+    "documents": 5,
+    "document_versions": 8,
+    "active_document_versions": 5,
+    "embedding_sets": 8,
+    "document_chunks": 58
+  },
+  "activeVersions": 1,
+  "activeChunks": 7,
+  "allStoredVectorsFiniteNonzero1024": true,
+  "versionsMatchingCacheAtFloat32": 7,
+  "qaRecords": 13,
+  "qaReadyCaseIds": [
+    "profile-nickname-cooldown",
+    "profile-phone-rebind",
+    "profile-avatar-failure",
+    "profile-unknown-email-limit"
+  ],
+  "qaBlockedCaseIds": [
+    "code-validity",
+    "password-rules",
+    "frozen-account",
+    "other-sessions",
+    "unknown-attempts"
+  ],
+  "historicalSourceErrors": 1,
+  "historicalQaFormalCitationErrors": 5,
+  "reviewCasesIntact": 4,
+  "reviewSavedManualPasses": 4,
+  "originalDatabaseAndRecordsUnchanged": true,
+  "newModelRequests": 0,
+  "serverRerankEnabled": false,
+  "sourceDifference": {
+    "currentFile": "knowledge/找回密码规范.md",
+    "currentHash": "17e67ad38d33f7fcb81ff8d5dc9ce7647b87b8f3ccfc6d0b0a69f670265e9a30",
+    "currentLines": 47,
+    "expectedV1Hash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+    "verifiedV1Copy": ".artifacts/uploads/96cb351b936b44319e64a06a8eb483fd/找回密码规范.md",
+    "oldLines": 32,
+    "changesBeyondLineEndings": true,
+    "automaticRestorePerformed": false
+  },
+  "fullReport": ".artifacts/acceptance/p16a-final-baseline.json",
+  "nextStep": "Preserve current source byte-for-byte, restore verified historical source in a separate traceable step; keep current version pointers/statuses unchanged."
+}

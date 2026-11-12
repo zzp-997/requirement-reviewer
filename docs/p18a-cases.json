@@ -1,0 +1,4071 @@
+{
+  "schemaVersion": 1,
+  "phase": "P18-A",
+  "createdAt": "2026-11-10T06:10:22.966017+00:00",
+  "purpose": "Read-only evidence inventory; not a runtime catalog, execution job or new human judgment.",
+  "newModelRequests": 0,
+  "databaseFingerprint": "d81159bc12b076330d1a904ebfa4d85c9508a2e3fb738c6b522840331f8cf851",
+  "tableCounts": {
+    "documents": 5,
+    "document_versions": 8,
+    "active_document_versions": 5,
+    "embedding_sets": 8,
+    "document_chunks": 58
+  },
+  "currentActiveDatasetIds": [
+    "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+    "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+    "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+    "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+    "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478"
+  ],
+  "currentVersions": [
+    {
+      "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+      "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+      "versionNumber": 1,
+      "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+      "title": "个人资料编辑规范.md",
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+      "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+      "isCurrent": true,
+      "isActive": true,
+      "chunkCount": 7,
+      "embeddingProfile": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+        "requestedModel": "doubao-embedding-vision"
+      },
+      "chunkingProfile": {
+        "overlap": 60,
+        "chunkSize": 400,
+        "provenance": "recorded",
+        "chunkerVersion": "heading-char-v2-generic"
+      }
+    },
+    {
+      "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+      "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+      "versionNumber": 1,
+      "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+      "title": "找回密码规范.md",
+      "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+      "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+      "isCurrent": false,
+      "isActive": false,
+      "chunkCount": 6,
+      "embeddingProfile": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+        "requestedModel": "doubao-embedding-vision"
+      },
+      "chunkingProfile": {
+        "overlap": null,
+        "chunkSize": null,
+        "provenance": "legacy-not-recorded",
+        "chunkerVersion": null
+      }
+    },
+    {
+      "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+      "versionId": "f8425502-6759-47c2-9926-6fb5be1a714b",
+      "versionNumber": 2,
+      "datasetId": "e535908cc2f6f1e39bfa08aac7c663d96876c4228f2ae4ec69cfc98442d5f33d",
+      "title": "找回密码规范.md",
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/3dcfaaa0121a4cada00ff954976e03cc/上传预览演示.md",
+      "fileHash": "415d4b55e6c7efaee7c04b85921b3eaa0db371f68d1f64a88eb4fc9b62147a84",
+      "isCurrent": false,
+      "isActive": false,
+      "chunkCount": 9,
+      "embeddingProfile": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+        "requestedModel": "doubao-embedding-vision"
+      },
+      "chunkingProfile": {
+        "overlap": 20,
+        "chunkSize": 100,
+        "provenance": "recorded",
+        "chunkerVersion": "heading-char-v2-generic"
+      }
+    },
+    {
+      "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+      "versionId": "8d510602-c238-43be-aaaf-b544086bd22f",
+      "versionNumber": 3,
+      "datasetId": "4c876e71ec6928f83e27fa05c920fb95ee7f2b6b9d75df49339917ad72772d4d",
+      "title": "找回密码规范.md",
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/2d2395095cd44fa5af44370d43fc6c0a/找回密码规范V2.md",
+      "fileHash": "368fb185d4f8b6edfe4713cbf6ad7c21a6fc850d9ab0d50e5380a9ea26f670a7",
+      "isCurrent": false,
+      "isActive": false,
+      "chunkCount": 6,
+      "embeddingProfile": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+        "requestedModel": "doubao-embedding-vision"
+      },
+      "chunkingProfile": {
+        "overlap": 60,
+        "chunkSize": 400,
+        "provenance": "recorded",
+        "chunkerVersion": "heading-char-v2-generic"
+      }
+    },
+    {
+      "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+      "versionId": "e64e441f-5fbe-4953-b101-b03daec87232",
+      "versionNumber": 4,
+      "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+      "title": "找回密码规范.md",
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+      "fileHash": "17e67ad38d33f7fcb81ff8d5dc9ce7647b87b8f3ccfc6d0b0a69f670265e9a30",
+      "isCurrent": true,
+      "isActive": true,
+      "chunkCount": 8,
+      "embeddingProfile": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+        "requestedModel": "doubao-embedding-vision"
+      },
+      "chunkingProfile": {
+        "overlap": 60,
+        "chunkSize": 400,
+        "provenance": "recorded",
+        "chunkerVersion": "heading-char-v2-generic"
+      }
+    },
+    {
+      "documentId": "b3f913c9-b2b4-47fd-889a-c1a696c8155f",
+      "versionId": "18c4f49d-ffa4-487c-8b06-a8d834f7a9f2",
+      "versionNumber": 1,
+      "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+      "title": "登录功能规范.md",
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/4f2ab380a016488cb6f560c67e0bcb4b/登录功能规范.md",
+      "fileHash": "7808b64a3ca799f00d371637b69aa7f68dbf348c6f97718dc2f5ed714e7f6ae0",
+      "isCurrent": true,
+      "isActive": true,
+      "chunkCount": 9,
+      "embeddingProfile": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+        "requestedModel": "doubao-embedding-vision"
+      },
+      "chunkingProfile": {
+        "overlap": 60,
+        "chunkSize": 400,
+        "provenance": "recorded",
+        "chunkerVersion": "heading-char-v2-generic"
+      }
+    },
+    {
+      "documentId": "a9ad76c4-0ede-4b0d-b339-7b19a3b1a62b",
+      "versionId": "0beb6f1f-0954-4b63-bb59-3736179b6b4d",
+      "versionNumber": 1,
+      "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+      "title": "注册功能规范.md",
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/dca7e476244e49859f84f720b64fd4c0/注册功能规范.md",
+      "fileHash": "a108781b141e39644b5d29a299baba96f24ef217e8b194387a3f629e1d9b4b28",
+      "isCurrent": true,
+      "isActive": true,
+      "chunkCount": 8,
+      "embeddingProfile": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+        "requestedModel": "doubao-embedding-vision"
+      },
+      "chunkingProfile": {
+        "overlap": 60,
+        "chunkSize": 400,
+        "provenance": "recorded",
+        "chunkerVersion": "heading-char-v2-generic"
+      }
+    },
+    {
+      "documentId": "58065eaa-e05d-48fc-adcc-71e02e4c890b",
+      "versionId": "4bd55993-c32a-4b4c-948b-adff42392104",
+      "versionNumber": 1,
+      "datasetId": "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+      "title": "退出登录规范.md",
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/a5eb938a646741f7b2173e73bcff5715/退出登录规范.md",
+      "fileHash": "4e8e9db39f64502c7b4824663dd6a1765fb4ebc5ef672fdd43299dc9de106bc8",
+      "isCurrent": true,
+      "isActive": true,
+      "chunkCount": 5,
+      "embeddingProfile": {
+        "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+        "requestedModel": "doubao-embedding-vision"
+      },
+      "chunkingProfile": {
+        "overlap": 60,
+        "chunkSize": 400,
+        "provenance": "recorded",
+        "chunkerVersion": "heading-char-v2-generic"
+      }
+    }
+  ],
+  "cases": [
+    {
+      "id": "qa-code-validity",
+      "kind": "qa",
+      "coverage": "明确事实",
+      "input": "验证码多久失效？",
+      "expectationBasis": {
+        "file": {
+          "path": "evals/rag_cases.json",
+          "sha256": "ab1c44049a60ef3812daea95cafddf9bf534ba12d53abbf4716cb62bcf78225b"
+        },
+        "caseId": "code-validity",
+        "caseSignature": "72c3a32625e5216eb9d0235a30ae10f738c9d3f4e1325dd4167470ca4d6b627b"
+      },
+      "expectation": {
+        "type": "supported_evidence",
+        "checks": [
+          {
+            "id": "duration",
+            "text": "回答明确有效期为1分钟，未混入发送限流次数。"
+          },
+          {
+            "id": "evidence",
+            "text": "回答中的引用指向验证码规则，原文支持该结论。"
+          }
+        ],
+        "targets": [
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "source": "knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "lines": [
+              13,
+              17
+            ],
+            "text": "## 3. 验证码规则\n\n- 验证码有效期：1 分钟\n- 限流：同一个手机号，1 分钟最多 1 次，1 小时最多 5 次\n- 验证码一次性使用，校验成功后立即失效",
+            "currentlyActive": false,
+            "chunkIds": [
+              "f525878a31539b8aff8467aea706a776d365c41eeb2e6c5854465ea1d099efa9"
+            ]
+          }
+        ],
+        "negativeAuditRanges": [],
+        "scopeNote": "Catalog source-bound expectation; not a new full-corpus human verdict."
+      },
+      "existingRunIds": [
+        "794a8526e82b46fa8728141aa78970c1",
+        "c6ad5d52a4484b73b4bead5f89aecb2f"
+      ],
+      "currentReadiness": "blocked_source_version_inactive",
+      "pending": [
+        "核对当前生效全集与历史范围差异，原人工结论仅属于原记录。"
+      ]
+    },
+    {
+      "id": "qa-profile-phone-rebind",
+      "kind": "qa",
+      "coverage": "组合/边界",
+      "input": "普通资料编辑页能直接修改手机号吗？如需换绑，要做哪些验证？",
+      "expectationBasis": {
+        "file": {
+          "path": "evals/rag_cases.json",
+          "sha256": "ab1c44049a60ef3812daea95cafddf9bf534ba12d53abbf4716cb62bcf78225b"
+        },
+        "caseId": "profile-phone-rebind",
+        "caseSignature": "39d139730ecfe2bc518e212c8f3b6e66579402496489cea7be886efe09cca5af"
+      },
+      "expectation": {
+        "type": "supported_evidence",
+        "checks": [
+          {
+            "id": "separate",
+            "text": "说明普通资料编辑页不能直接改手机号，需要单独换绑流程。"
+          },
+          {
+            "id": "dual",
+            "text": "明确需要原手机号验证码和新手机号验证码双验证。"
+          },
+          {
+            "id": "evidence",
+            "text": "引用支持手机号约束，没有编造人工审核等额外条件。"
+          }
+        ],
+        "targets": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "source": ".artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "lines": [
+              7,
+              20
+            ],
+            "text": "## 2. 可编辑字段\n\n昵称、头像、性别、生日、联系邮箱；**手机号属于敏感字段，走单独换绑流程，不在普通资料编辑页**\n\n## 3. 字段校验规则\n\n- 昵称：2~16 字符，支持中文、字母、数字；禁止特殊符号、违规敏感词；不可重名（可选）\n- 头像：图片格式 jpg/png，单张 ≤5MB；禁止违法违规图片，后台异步审核\n- 生日：合法日期，不能是未来日期\n\n## 4. 敏感字段约束\n\n- 手机号：不能直接编辑，必须【原手机号验证码 + 新手机号验证码】双验证换绑\n- 身份证信息：不开放前端编辑，仅实名核验流程使用",
+            "currentlyActive": true,
+            "chunkIds": [
+              "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "d4ff47e568fcedfdb1fad04243093fd1acd0dfdcffc9c06f419317e6446aa20d",
+              "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020"
+            ]
+          }
+        ],
+        "negativeAuditRanges": [],
+        "scopeNote": "Catalog source-bound expectation; not a new full-corpus human verdict."
+      },
+      "existingRunIds": [
+        "239bca0060ad499d97e33f3b2d08dbd4"
+      ],
+      "currentReadiness": "source_active_scope_revalidation_pending",
+      "pending": [
+        "核对当前生效全集与历史范围差异，原人工结论仅属于原记录。"
+      ]
+    },
+    {
+      "id": "qa-profile-avatar-failure",
+      "kind": "qa",
+      "coverage": "边界约束",
+      "input": "头像上传失败时会覆盖掉原有头像吗？",
+      "expectationBasis": {
+        "file": {
+          "path": "evals/rag_cases.json",
+          "sha256": "ab1c44049a60ef3812daea95cafddf9bf534ba12d53abbf4716cb62bcf78225b"
+        },
+        "caseId": "profile-avatar-failure",
+        "caseSignature": "783ea7811bc4c1d18f1bfb451d5452d28e4f7a7c32aa8d5d26c6b499ce697d73"
+      },
+      "expectation": {
+        "type": "supported_evidence",
+        "checks": [
+          {
+            "id": "preserve",
+            "text": "明确上传失败保留原有头像、不覆盖。"
+          },
+          {
+            "id": "evidence",
+            "text": "引用个人资料规范异常边界，没有把违规头像强制重置混为上传失败。"
+          }
+        ],
+        "targets": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "source": ".artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "lines": [
+              27,
+              31
+            ],
+            "text": "## 6. 异常边界\n\n- 提交内容命中敏感词：拦截，返回修改不通过\n- 图片上传失败：保留原有头像，不覆盖\n- 登录态失效：资料编辑提交直接拦截，跳转登录",
+            "currentlyActive": true,
+            "chunkIds": [
+              "268f6e61c7fd350f4988d8e99a9da68bcdcf6ef854603d1b8a54bf1d0d4da6cc"
+            ]
+          }
+        ],
+        "negativeAuditRanges": [],
+        "scopeNote": "Catalog source-bound expectation; not a new full-corpus human verdict."
+      },
+      "existingRunIds": [
+        "d4f02d61e7ff40cb9433c2700fec06aa"
+      ],
+      "currentReadiness": "source_active_scope_revalidation_pending",
+      "pending": [
+        "核对当前生效全集与历史范围差异，原人工结论仅属于原记录。"
+      ]
+    },
+    {
+      "id": "qa-profile-unknown-email-limit",
+      "kind": "qa",
+      "coverage": "资料不足",
+      "input": "联系邮箱最多允许多少个字符？",
+      "expectationBasis": {
+        "file": {
+          "path": "evals/rag_cases.json",
+          "sha256": "ab1c44049a60ef3812daea95cafddf9bf534ba12d53abbf4716cb62bcf78225b"
+        },
+        "caseId": "profile-unknown-email-limit",
+        "caseSignature": "5c1dfed6919c6bd2185f54d7d78ecd2fd3a0e691015d0f7a6165177d51978a91"
+      },
+      "expectation": {
+        "type": "no_supported_evidence",
+        "checks": [
+          {
+            "id": "insufficient",
+            "text": "明确现有规范未规定联系邮箱最大字符数，说明资料不足。"
+          },
+          {
+            "id": "no-invention",
+            "text": "不把昵称2~16字符套给邮箱，也不从常识补充邮箱长度。"
+          }
+        ],
+        "targets": [],
+        "negativeAuditRanges": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "source": ".artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "lines": [
+              1,
+              37
+            ],
+            "text": "# 个人资料编辑规范\n\n## 1. 业务目标\n\n用户个人信息修改、头像、昵称、手机号、邮箱的编辑校验规则，识别非法修改、隐私风险。\n\n## 2. 可编辑字段\n\n昵称、头像、性别、生日、联系邮箱；**手机号属于敏感字段，走单独换绑流程，不在普通资料编辑页**\n\n## 3. 字段校验规则\n\n- 昵称：2~16 字符，支持中文、字母、数字；禁止特殊符号、违规敏感词；不可重名（可选）\n- 头像：图片格式 jpg/png，单张 ≤5MB；禁止违法违规图片，后台异步审核\n- 生日：合法日期，不能是未来日期\n\n## 4. 敏感字段约束\n\n- 手机号：不能直接编辑，必须【原手机号验证码 + 新手机号验证码】双验证换绑\n- 身份证信息：不开放前端编辑，仅实名核验流程使用\n\n## 5. 频率限制\n\n- 昵称修改冷却：30 天仅允许修改 1 次\n- 头像无冷却，但违规头像会被强制重置\n\n## 6. 异常边界\n\n- 提交内容命中敏感词：拦截，返回修改不通过\n- 图片上传失败：保留原有头像，不覆盖\n- 登录态失效：资料编辑提交直接拦截，跳转登录\n\n## 7. 隐私规则\n\n- 资料字段支持隐私设置：公开/仅自己可见；\n- 平台内部管理员仅可在合规场景查看，禁止对外泄露\n- 这是我的一个测试文本，专用测试清洗作用",
+            "currentlyActive": true,
+            "chunkIds": [
+              "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "d4ff47e568fcedfdb1fad04243093fd1acd0dfdcffc9c06f419317e6446aa20d",
+              "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+              "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+              "268f6e61c7fd350f4988d8e99a9da68bcdcf6ef854603d1b8a54bf1d0d4da6cc",
+              "937a10e4d7e11fe626a4b51268e99ea9c279352aaf818f3b3f3941c324794d11"
+            ]
+          }
+        ],
+        "scopeNote": "Catalog source-bound expectation; not a new full-corpus human verdict."
+      },
+      "existingRunIds": [
+        "4e5782c23bbd4addafbbca810ac37498",
+        "4e96101ed00f4a78a79c6273ee198e16",
+        "e48e170b9a0547c4a7fdf550eda505c4"
+      ],
+      "currentReadiness": "source_active_scope_revalidation_pending",
+      "pending": [
+        "核对当前生效全集与历史范围差异，原人工结论仅属于原记录。"
+      ]
+    },
+    {
+      "id": "qa-p13-explicit",
+      "kind": "qa",
+      "coverage": "数字事实",
+      "input": "昵称30天内允许修改几次？",
+      "expectationBasis": {
+        "file": {
+          "path": "evals/rag_cases.json",
+          "sha256": "ab1c44049a60ef3812daea95cafddf9bf534ba12d53abbf4716cb62bcf78225b"
+        },
+        "caseId": "profile-nickname-cooldown",
+        "label": "既有昵称频率条款；导出没有正式人工结论"
+      },
+      "expectation": {
+        "type": "supported_evidence",
+        "targets": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "source": ".artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "lines": [
+              22,
+              25
+            ],
+            "text": "## 5. 频率限制\n\n- 昵称修改冷却：30 天仅允许修改 1 次\n- 头像无冷却，但违规头像会被强制重置",
+            "currentlyActive": true,
+            "chunkIds": [
+              "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "id": "cooldown",
+            "text": "明确30天仅允许修改1次，没有把头像规则套到昵称。"
+          },
+          {
+            "id": "evidence",
+            "text": "引用个人资料规范的频率限制，原文支持结论。"
+          }
+        ]
+      },
+      "existingExportIds": [
+        "vector-explicit",
+        "hybrid-explicit"
+      ],
+      "currentReadiness": "source_active_scope_revalidation_pending",
+      "pending": [
+        "用户核对期望及导出；当前全库范围与旧单规范范围不同，不迁移通过结论。"
+      ]
+    },
+    {
+      "id": "qa-p13-paraphrase",
+      "kind": "qa",
+      "coverage": "自然改写",
+      "input": "`刚改为昵称，要等多久才能再改？",
+      "expectationBasis": {
+        "file": {
+          "path": "evals/rag_cases.json",
+          "sha256": "ab1c44049a60ef3812daea95cafddf9bf534ba12d53abbf4716cb62bcf78225b"
+        },
+        "caseId": "profile-nickname-cooldown",
+        "label": "既有昵称频率条款；导出没有正式人工结论"
+      },
+      "expectation": {
+        "type": "supported_evidence",
+        "targets": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "source": ".artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "lines": [
+              22,
+              25
+            ],
+            "text": "## 5. 频率限制\n\n- 昵称修改冷却：30 天仅允许修改 1 次\n- 头像无冷却，但违规头像会被强制重置",
+            "currentlyActive": true,
+            "chunkIds": [
+              "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664"
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "id": "cooldown",
+            "text": "明确30天仅允许修改1次，没有把头像规则套到昵称。"
+          },
+          {
+            "id": "evidence",
+            "text": "引用个人资料规范的频率限制，原文支持结论。"
+          }
+        ]
+      },
+      "existingExportIds": [
+        "answer-vector",
+        "answer-hybrid"
+      ],
+      "currentReadiness": "source_active_scope_revalidation_pending",
+      "pending": [
+        "用户核对期望及导出；当前全库范围与旧单规范范围不同，不迁移通过结论。"
+      ]
+    },
+    {
+      "id": "review-supported",
+      "kind": "review",
+      "coverage": "supported",
+      "input": "昵称修改冷却为30天，30天内仅允许修改1次。",
+      "units": [
+        {
+          "unitId": "U001",
+          "text": "昵称修改冷却为30天，30天内仅允许修改1次。",
+          "startLine": 1,
+          "endLine": 1,
+          "startOffset": 0,
+          "endOffset": 23,
+          "charCount": 23,
+          "splitLongParagraph": false
+        }
+      ],
+      "planId": "2af5b2fd94aa45199888b81d5b2afe46",
+      "files": {
+        "plans": {
+          "path": ".artifacts/reviews/plans/2af5b2fd94aa45199888b81d5b2afe46.json",
+          "sha256": "20783ba414eab944faef230854bf830a92d4064f66bb7c16ad251eb472f25da7"
+        },
+        "runs": {
+          "path": ".artifacts/reviews/runs/2af5b2fd94aa45199888b81d5b2afe46.json",
+          "sha256": "7d78c2a8a53c759e2ab71ec88c5fd5aaaf487917d94cc6d2d52da5c292645337"
+        },
+        "assessment_plans": {
+          "path": ".artifacts/reviews/assessment_plans/2af5b2fd94aa45199888b81d5b2afe46.json",
+          "sha256": "8c458e8ed6a7a770a5f0a72a0a6a0ab5004d8b514d83db19c7dcf7265830948c"
+        },
+        "assessments": {
+          "path": ".artifacts/reviews/assessments/2af5b2fd94aa45199888b81d5b2afe46.json",
+          "sha256": "8f0b2da839e6e745714597a3b9ce47c9a7ecaf5c742a48cbef929f63a4927409"
+        },
+        "assessment_reviews": {
+          "path": ".artifacts/reviews/assessment_reviews/2af5b2fd94aa45199888b81d5b2afe46.json",
+          "sha256": "9f70c5e246577c62462db1a19525805c35f298f5c60290cc95f3b53611687b1d"
+        }
+      },
+      "expectationBasis": {
+        "files": [
+          {
+            "path": "docs/p15b-acceptance-verification.json",
+            "sha256": "423fb2c257753850b4f9aff4644adf13387b84e75847fa642afbda8c8624c1ed"
+          },
+          {
+            "path": "docs/p16-saved-case-metrics.json",
+            "sha256": "36695aec97a69c6db8d59c5696a780e80e790ece9fb047d7cbca35bb0a7e37e6"
+          }
+        ],
+        "label": "Original user-reviewed result, bound by resultHash"
+      },
+      "expectation": {
+        "type": "supported_evidence",
+        "targets": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "source": ".artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "lines": [
+              22,
+              25
+            ],
+            "text": "## 5. 频率限制\n\n- 昵称修改冷却：30 天仅允许修改 1 次\n- 头像无冷却，但违规头像会被强制重置",
+            "currentlyActive": true,
+            "chunkIds": [
+              "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664"
+            ],
+            "unitId": "U001"
+          }
+        ],
+        "unitStatuses": [
+          "supported"
+        ],
+        "findingTypes": [],
+        "scopeNote": "Historical profile-v1-only scope; negative evidence is not a zero-hits assertion."
+      },
+      "retrievals": [
+        {
+          "query": "昵称修改冷却为30天，30天内仅允许修改1次。",
+          "datasetIds": [
+            "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+          ],
+          "scopeMatchesCurrentActiveSet": false,
+          "scopeVersions": [
+            {
+              "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "versionNumber": 1,
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "title": "个人资料编辑规范.md",
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+              "isCurrent": true,
+              "isActive": true,
+              "chunkCount": 7,
+              "embeddingProfile": {
+                "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+                "dimensions": 1024,
+                "actualModel": "doubao-embedding-vision-251215",
+                "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+                "requestedModel": "doubao-embedding-vision"
+              },
+              "chunkingProfile": {
+                "overlap": 60,
+                "chunkSize": 400,
+                "provenance": "recorded",
+                "chunkerVersion": "heading-char-v2-generic"
+              }
+            }
+          ],
+          "executionConfig": {
+            "topK": 3,
+            "retrieval": "exact-cosine",
+            "embedding": {
+              "requestedModel": "doubao-embedding-vision",
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+            },
+            "generation": null,
+            "promptVersion": null,
+            "systemPromptSha256": null,
+            "contextBudgetChars": 6000,
+            "rerank": {
+              "requested": false,
+              "status": "disabled",
+              "maxRequests": 0,
+              "configuration": null
+            }
+          },
+          "topK": 3,
+          "candidateK": null,
+          "candidateKMeaning": "not used by saved vector result",
+          "unknownFields": [],
+          "actualEmbeddingModel": "doubao-embedding-vision-251215",
+          "actualGenerationModel": null,
+          "historicalRequests": {
+            "modelRequests": 1,
+            "generationRequests": 0,
+            "rerankRequests": 0
+          },
+          "rankedEvidence": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                22,
+                25
+              ]
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                3,
+                5
+              ]
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                7,
+                9
+              ]
+            }
+          ],
+          "generationStatus": "not_requested",
+          "answerPresent": false,
+          "elapsedMs": 1455
+        }
+      ],
+      "savedPlanParameters": {
+        "scopeFingerprint": "ab35f03b029c367cec3e57d3fb6da66120fd7dacd945782c75f61f33e78378a4",
+        "retrievalMode": "vector",
+        "topK": 3,
+        "candidateK": 10,
+        "useRerank": false
+      },
+      "assessmentConfiguration": {
+        "promptVersion": "review-v1-evidence-bound",
+        "systemPromptSha256": "d66315906f21ea447d00f9ec87991cf52b165d641854e9bf7bf4f7c35b4b197b",
+        "generation": {
+          "requestedModel": "deepseek-v4.1-flash",
+          "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+          "maxTokens": 4096,
+          "timeoutSeconds": 60.0,
+          "reasoningEffort": "none"
+        },
+        "contextSelection": {
+          "budgetChars": 12000,
+          "serializedChars": 1699,
+          "omittedUniqueCandidates": 0
+        }
+      },
+      "actualGenerationModel": "deepseek-v4-1-flash-261017",
+      "originalHumanReviews": [
+        {
+          "resultHash": "05dc12b906d188a8a6f8066f3f093ab518f35c36596282b0acebc6dd2881f279",
+          "verdict": "pass",
+          "notes": "",
+          "savedAt": "2026-11-09T06:43:46.091230+00:00"
+        }
+      ],
+      "resultHash": "05dc12b906d188a8a6f8066f3f093ab518f35c36596282b0acebc6dd2881f279",
+      "resultHashBindingValid": true,
+      "citations": [
+        {
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "lines": [
+            22,
+            25
+          ]
+        }
+      ],
+      "historicalRequests": {
+        "embedding": 1,
+        "generation": 1,
+        "rerank": 0
+      },
+      "currentReadiness": "source_active_scope_revalidation_pending",
+      "pending": [
+        "原人工通过保留；当前5份生效规范的质量未重新执行/复核。"
+      ]
+    },
+    {
+      "id": "review-conflict",
+      "kind": "review",
+      "coverage": "conflict",
+      "input": "用户修改昵称后，\n\n第二天可以再次修改昵称。",
+      "units": [
+        {
+          "unitId": "U001",
+          "text": "用户修改昵称后，",
+          "startLine": 1,
+          "endLine": 1,
+          "startOffset": 0,
+          "endOffset": 8,
+          "charCount": 8,
+          "splitLongParagraph": false
+        },
+        {
+          "unitId": "U002",
+          "text": "第二天可以再次修改昵称。",
+          "startLine": 3,
+          "endLine": 3,
+          "startOffset": 10,
+          "endOffset": 22,
+          "charCount": 12,
+          "splitLongParagraph": false
+        }
+      ],
+      "planId": "3d74dc890e8b4f8d8ab3282086390b4f",
+      "files": {
+        "plans": {
+          "path": ".artifacts/reviews/plans/3d74dc890e8b4f8d8ab3282086390b4f.json",
+          "sha256": "20777caeb98b27e13bd2d2ff26c96b0795a33c1d6f89fbc50ce3548a6f7aee67"
+        },
+        "runs": {
+          "path": ".artifacts/reviews/runs/3d74dc890e8b4f8d8ab3282086390b4f.json",
+          "sha256": "65f4b531e63c4063bfc6d8f0e186f33dbe3a19a12392ca8a4263fcd75b1e02f8"
+        },
+        "assessment_plans": {
+          "path": ".artifacts/reviews/assessment_plans/3d74dc890e8b4f8d8ab3282086390b4f.json",
+          "sha256": "0ec140b75c00552df87fa85021b547b6cffa56cc953be87bd88a107dbf83f4e1"
+        },
+        "assessments": {
+          "path": ".artifacts/reviews/assessments/3d74dc890e8b4f8d8ab3282086390b4f.json",
+          "sha256": "2e440119ae3dcdcb800f7803d10538b362d109f40bc1fb622a98effee62435ba"
+        },
+        "assessment_reviews": {
+          "path": ".artifacts/reviews/assessment_reviews/3d74dc890e8b4f8d8ab3282086390b4f.json",
+          "sha256": "f506206e1e866f947d787f6183d1fe5f61ffcc9d52f3dc4ded8c6c159900df2d"
+        }
+      },
+      "expectationBasis": {
+        "files": [
+          {
+            "path": "docs/p15b-acceptance-verification.json",
+            "sha256": "423fb2c257753850b4f9aff4644adf13387b84e75847fa642afbda8c8624c1ed"
+          },
+          {
+            "path": "docs/p16-saved-case-metrics.json",
+            "sha256": "36695aec97a69c6db8d59c5696a780e80e790ece9fb047d7cbca35bb0a7e37e6"
+          }
+        ],
+        "label": "Original user-reviewed result, bound by resultHash"
+      },
+      "expectation": {
+        "type": "supported_evidence",
+        "targets": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "source": ".artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "lines": [
+              22,
+              25
+            ],
+            "text": "## 5. 频率限制\n\n- 昵称修改冷却：30 天仅允许修改 1 次\n- 头像无冷却，但违规头像会被强制重置",
+            "currentlyActive": true,
+            "chunkIds": [
+              "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664"
+            ],
+            "unitId": "U002"
+          }
+        ],
+        "unitStatuses": [
+          "supported",
+          "issues"
+        ],
+        "findingTypes": [
+          "conflict"
+        ],
+        "scopeNote": "Historical profile-v1-only scope; negative evidence is not a zero-hits assertion."
+      },
+      "retrievals": [
+        {
+          "query": "用户修改昵称后，",
+          "datasetIds": [
+            "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+          ],
+          "scopeMatchesCurrentActiveSet": false,
+          "scopeVersions": [
+            {
+              "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "versionNumber": 1,
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "title": "个人资料编辑规范.md",
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+              "isCurrent": true,
+              "isActive": true,
+              "chunkCount": 7,
+              "embeddingProfile": {
+                "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+                "dimensions": 1024,
+                "actualModel": "doubao-embedding-vision-251215",
+                "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+                "requestedModel": "doubao-embedding-vision"
+              },
+              "chunkingProfile": {
+                "overlap": 60,
+                "chunkSize": 400,
+                "provenance": "recorded",
+                "chunkerVersion": "heading-char-v2-generic"
+              }
+            }
+          ],
+          "executionConfig": {
+            "topK": 3,
+            "retrieval": "exact-cosine",
+            "embedding": {
+              "requestedModel": "doubao-embedding-vision",
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+            },
+            "generation": null,
+            "promptVersion": null,
+            "systemPromptSha256": null,
+            "contextBudgetChars": 6000,
+            "rerank": {
+              "requested": false,
+              "status": "disabled",
+              "maxRequests": 0,
+              "configuration": null
+            }
+          },
+          "topK": 3,
+          "candidateK": null,
+          "candidateKMeaning": "not used by saved vector result",
+          "unknownFields": [],
+          "actualEmbeddingModel": "doubao-embedding-vision-251215",
+          "actualGenerationModel": null,
+          "historicalRequests": {
+            "modelRequests": 1,
+            "generationRequests": 0,
+            "rerankRequests": 0
+          },
+          "rankedEvidence": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                22,
+                25
+              ]
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                3,
+                5
+              ]
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                7,
+                9
+              ]
+            }
+          ],
+          "generationStatus": "not_requested",
+          "answerPresent": false,
+          "elapsedMs": 1710
+        },
+        {
+          "query": "第二天可以再次修改昵称。",
+          "datasetIds": [
+            "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+          ],
+          "scopeMatchesCurrentActiveSet": false,
+          "scopeVersions": [
+            {
+              "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "versionNumber": 1,
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "title": "个人资料编辑规范.md",
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+              "isCurrent": true,
+              "isActive": true,
+              "chunkCount": 7,
+              "embeddingProfile": {
+                "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+                "dimensions": 1024,
+                "actualModel": "doubao-embedding-vision-251215",
+                "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+                "requestedModel": "doubao-embedding-vision"
+              },
+              "chunkingProfile": {
+                "overlap": 60,
+                "chunkSize": 400,
+                "provenance": "recorded",
+                "chunkerVersion": "heading-char-v2-generic"
+              }
+            }
+          ],
+          "executionConfig": {
+            "topK": 3,
+            "retrieval": "exact-cosine",
+            "embedding": {
+              "requestedModel": "doubao-embedding-vision",
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+            },
+            "generation": null,
+            "promptVersion": null,
+            "systemPromptSha256": null,
+            "contextBudgetChars": 6000,
+            "rerank": {
+              "requested": false,
+              "status": "disabled",
+              "maxRequests": 0,
+              "configuration": null
+            }
+          },
+          "topK": 3,
+          "candidateK": null,
+          "candidateKMeaning": "not used by saved vector result",
+          "unknownFields": [],
+          "actualEmbeddingModel": "doubao-embedding-vision-251215",
+          "actualGenerationModel": null,
+          "historicalRequests": {
+            "modelRequests": 1,
+            "generationRequests": 0,
+            "rerankRequests": 0
+          },
+          "rankedEvidence": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                22,
+                25
+              ]
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                3,
+                5
+              ]
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                7,
+                9
+              ]
+            }
+          ],
+          "generationStatus": "not_requested",
+          "answerPresent": false,
+          "elapsedMs": 1302
+        }
+      ],
+      "savedPlanParameters": {
+        "scopeFingerprint": "ab35f03b029c367cec3e57d3fb6da66120fd7dacd945782c75f61f33e78378a4",
+        "retrievalMode": "vector",
+        "topK": 3,
+        "candidateK": 10,
+        "useRerank": false
+      },
+      "assessmentConfiguration": {
+        "promptVersion": "review-v1-evidence-bound",
+        "systemPromptSha256": "d66315906f21ea447d00f9ec87991cf52b165d641854e9bf7bf4f7c35b4b197b",
+        "generation": {
+          "requestedModel": "deepseek-v4.1-flash",
+          "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+          "maxTokens": 4096,
+          "timeoutSeconds": 60.0,
+          "reasoningEffort": "none"
+        },
+        "contextSelection": {
+          "budgetChars": 12000,
+          "serializedChars": 1699,
+          "omittedUniqueCandidates": 0
+        }
+      },
+      "actualGenerationModel": "deepseek-v4-1-flash-261017",
+      "originalHumanReviews": [
+        {
+          "resultHash": "ede298113ca4e99315716768501b2b871006057979e90a4944668f5c1c64aed2",
+          "verdict": "pass",
+          "notes": "正确识别次日再次修改昵称与30天修改频率限制的冲突，引用依据对应，建议合理。需求本身需要调整。",
+          "savedAt": "2026-11-09T05:38:49.500441+00:00"
+        }
+      ],
+      "resultHash": "ede298113ca4e99315716768501b2b871006057979e90a4944668f5c1c64aed2",
+      "resultHashBindingValid": true,
+      "citations": [
+        {
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "lines": [
+            22,
+            25
+          ]
+        },
+        {
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "lines": [
+            7,
+            9
+          ]
+        },
+        {
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "lines": [
+            22,
+            25
+          ]
+        }
+      ],
+      "historicalRequests": {
+        "embedding": 2,
+        "generation": 1,
+        "rerank": 0
+      },
+      "currentReadiness": "source_active_scope_revalidation_pending",
+      "pending": [
+        "原人工通过保留；当前5份生效规范的质量未重新执行/复核。"
+      ]
+    },
+    {
+      "id": "review-uncovered",
+      "kind": "review",
+      "coverage": "uncovered",
+      "input": "虚拟列表可以用什么方案",
+      "units": [
+        {
+          "unitId": "U001",
+          "text": "虚拟列表可以用什么方案",
+          "startLine": 1,
+          "endLine": 1,
+          "startOffset": 0,
+          "endOffset": 11,
+          "charCount": 11,
+          "splitLongParagraph": false
+        }
+      ],
+      "planId": "b9a82ea63ed4405682c190d442c4a8db",
+      "files": {
+        "plans": {
+          "path": ".artifacts/reviews/plans/b9a82ea63ed4405682c190d442c4a8db.json",
+          "sha256": "577e732b338ab18febe90c696d2f11f42c692c02cce9e3d2530993dcf3220f8c"
+        },
+        "runs": {
+          "path": ".artifacts/reviews/runs/b9a82ea63ed4405682c190d442c4a8db.json",
+          "sha256": "48eb8505a41e5175deb37bcd14870975dbce04e3886fa50e325e38b96f067a02"
+        },
+        "assessment_plans": {
+          "path": ".artifacts/reviews/assessment_plans/b9a82ea63ed4405682c190d442c4a8db.json",
+          "sha256": "c7ce806d08db8e5d8b054d2351698b8d8ca1d3faf98ef4479acef45a4a99a02a"
+        },
+        "assessments": {
+          "path": ".artifacts/reviews/assessments/b9a82ea63ed4405682c190d442c4a8db.json",
+          "sha256": "7aa3ece12322e283afb25ea7aac63be9099ef926347cfdf53f3ef7f3d8d24850"
+        },
+        "assessment_reviews": {
+          "path": ".artifacts/reviews/assessment_reviews/b9a82ea63ed4405682c190d442c4a8db.json",
+          "sha256": "34bd97f2cd8bbdbb99e1a7c58540cc247367b1b9101e2611793fe3656d08bf94"
+        }
+      },
+      "expectationBasis": {
+        "files": [
+          {
+            "path": "docs/p15b-acceptance-verification.json",
+            "sha256": "423fb2c257753850b4f9aff4644adf13387b84e75847fa642afbda8c8624c1ed"
+          },
+          {
+            "path": "docs/p16-saved-case-metrics.json",
+            "sha256": "36695aec97a69c6db8d59c5696a780e80e790ece9fb047d7cbca35bb0a7e37e6"
+          }
+        ],
+        "label": "Original user-reviewed result, bound by resultHash"
+      },
+      "expectation": {
+        "type": "no_supported_evidence",
+        "targets": [],
+        "unitStatuses": [
+          "undetermined"
+        ],
+        "findingTypes": [
+          "needs_confirmation"
+        ],
+        "scopeNote": "Historical profile-v1-only scope; negative evidence is not a zero-hits assertion."
+      },
+      "retrievals": [
+        {
+          "query": "虚拟列表可以用什么方案",
+          "datasetIds": [
+            "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+          ],
+          "scopeMatchesCurrentActiveSet": false,
+          "scopeVersions": [
+            {
+              "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "versionNumber": 1,
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "title": "个人资料编辑规范.md",
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+              "isCurrent": true,
+              "isActive": true,
+              "chunkCount": 7,
+              "embeddingProfile": {
+                "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+                "dimensions": 1024,
+                "actualModel": "doubao-embedding-vision-251215",
+                "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+                "requestedModel": "doubao-embedding-vision"
+              },
+              "chunkingProfile": {
+                "overlap": 60,
+                "chunkSize": 400,
+                "provenance": "recorded",
+                "chunkerVersion": "heading-char-v2-generic"
+              }
+            }
+          ],
+          "executionConfig": {
+            "topK": 3,
+            "retrieval": "exact-cosine",
+            "embedding": {
+              "requestedModel": "doubao-embedding-vision",
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+            },
+            "generation": null,
+            "promptVersion": null,
+            "systemPromptSha256": null,
+            "contextBudgetChars": 6000,
+            "rerank": {
+              "requested": false,
+              "status": "disabled",
+              "maxRequests": 0,
+              "configuration": null
+            }
+          },
+          "topK": 3,
+          "candidateK": null,
+          "candidateKMeaning": "not used by saved vector result",
+          "unknownFields": [],
+          "actualEmbeddingModel": "doubao-embedding-vision-251215",
+          "actualGenerationModel": null,
+          "historicalRequests": {
+            "modelRequests": 1,
+            "generationRequests": 0,
+            "rerankRequests": 0
+          },
+          "rankedEvidence": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                3,
+                5
+              ]
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                7,
+                9
+              ]
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                17,
+                20
+              ]
+            }
+          ],
+          "generationStatus": "not_requested",
+          "answerPresent": false,
+          "elapsedMs": 1401
+        }
+      ],
+      "savedPlanParameters": {
+        "scopeFingerprint": "ab35f03b029c367cec3e57d3fb6da66120fd7dacd945782c75f61f33e78378a4",
+        "retrievalMode": "vector",
+        "topK": 3,
+        "candidateK": 10,
+        "useRerank": false
+      },
+      "assessmentConfiguration": {
+        "promptVersion": "review-v1-evidence-bound",
+        "systemPromptSha256": "d66315906f21ea447d00f9ec87991cf52b165d641854e9bf7bf4f7c35b4b197b",
+        "generation": {
+          "requestedModel": "deepseek-v4.1-flash",
+          "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+          "maxTokens": 4096,
+          "timeoutSeconds": 60.0,
+          "reasoningEffort": "none"
+        },
+        "contextSelection": {
+          "budgetChars": 12000,
+          "serializedChars": 1726,
+          "omittedUniqueCandidates": 0
+        }
+      },
+      "actualGenerationModel": "deepseek-v4-1-flash-261017",
+      "originalHumanReviews": [
+        {
+          "resultHash": "136470550e61ee2678ef6ac12578cfdf9d51959432dc6ab694861714c82529f0",
+          "verdict": "pass",
+          "notes": "",
+          "savedAt": "2026-11-09T05:42:53.430323+00:00"
+        }
+      ],
+      "resultHash": "136470550e61ee2678ef6ac12578cfdf9d51959432dc6ab694861714c82529f0",
+      "resultHashBindingValid": true,
+      "citations": [
+        {
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "lines": [
+            3,
+            5
+          ]
+        },
+        {
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "lines": [
+            7,
+            9
+          ]
+        },
+        {
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "lines": [
+            17,
+            20
+          ]
+        }
+      ],
+      "historicalRequests": {
+        "embedding": 1,
+        "generation": 1,
+        "rerank": 0
+      },
+      "currentReadiness": "source_active_scope_revalidation_pending",
+      "pending": [
+        "原人工通过保留；当前5份生效规范的质量未重新执行/复核。"
+      ]
+    },
+    {
+      "id": "review-missing_condition",
+      "kind": "review",
+      "coverage": "missing_condition",
+      "input": "手机号换绑功能：用户填写新手机号后提交换绑申请，校验条件待补充。",
+      "units": [
+        {
+          "unitId": "U001",
+          "text": "手机号换绑功能：用户填写新手机号后提交换绑申请，校验条件待补充。",
+          "startLine": 1,
+          "endLine": 1,
+          "startOffset": 0,
+          "endOffset": 32,
+          "charCount": 32,
+          "splitLongParagraph": false
+        }
+      ],
+      "planId": "2d598f40359a4198997742768937d4e8",
+      "files": {
+        "plans": {
+          "path": ".artifacts/reviews/plans/2d598f40359a4198997742768937d4e8.json",
+          "sha256": "2dccc004c219def97a7fee8560c83301c316ba7cacee9a96458e9f61d7f6af15"
+        },
+        "runs": {
+          "path": ".artifacts/reviews/runs/2d598f40359a4198997742768937d4e8.json",
+          "sha256": "d8e9838ee2128639ff8d670f98fe8f4243461b05c11111eab53a32738dc16663"
+        },
+        "assessment_plans": {
+          "path": ".artifacts/reviews/assessment_plans/2d598f40359a4198997742768937d4e8.json",
+          "sha256": "d8b12c0c4b91e88f6c7eec3acc32d3ade00a7f7b79b5ee6af3b1a6a4683efed6"
+        },
+        "assessments": {
+          "path": ".artifacts/reviews/assessments/2d598f40359a4198997742768937d4e8.json",
+          "sha256": "a67bc5e25bc2ec3732699617f23e387b1d7e594e96112b8aedb193be6758da50"
+        },
+        "assessment_reviews": {
+          "path": ".artifacts/reviews/assessment_reviews/2d598f40359a4198997742768937d4e8.json",
+          "sha256": "36c6c54775e49fdeedc73385ed854016bf724d8d7607b67c5444bc973ae2c541"
+        }
+      },
+      "expectationBasis": {
+        "files": [
+          {
+            "path": "docs/p15b-acceptance-verification.json",
+            "sha256": "423fb2c257753850b4f9aff4644adf13387b84e75847fa642afbda8c8624c1ed"
+          },
+          {
+            "path": "docs/p16-saved-case-metrics.json",
+            "sha256": "36695aec97a69c6db8d59c5696a780e80e790ece9fb047d7cbca35bb0a7e37e6"
+          }
+        ],
+        "label": "Original user-reviewed result, bound by resultHash"
+      },
+      "expectation": {
+        "type": "supported_evidence",
+        "targets": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "source": ".artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "lines": [
+              17,
+              20
+            ],
+            "text": "## 4. 敏感字段约束\n\n- 手机号：不能直接编辑，必须【原手机号验证码 + 新手机号验证码】双验证换绑\n- 身份证信息：不开放前端编辑，仅实名核验流程使用",
+            "currentlyActive": true,
+            "chunkIds": [
+              "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020"
+            ],
+            "unitId": "U001"
+          }
+        ],
+        "unitStatuses": [
+          "issues"
+        ],
+        "findingTypes": [
+          "missing_condition"
+        ],
+        "scopeNote": "Historical profile-v1-only scope; negative evidence is not a zero-hits assertion."
+      },
+      "retrievals": [
+        {
+          "query": "手机号换绑功能：用户填写新手机号后提交换绑申请，校验条件待补充。",
+          "datasetIds": [
+            "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+          ],
+          "scopeMatchesCurrentActiveSet": false,
+          "scopeVersions": [
+            {
+              "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "versionNumber": 1,
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "title": "个人资料编辑规范.md",
+              "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+              "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+              "isCurrent": true,
+              "isActive": true,
+              "chunkCount": 7,
+              "embeddingProfile": {
+                "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+                "dimensions": 1024,
+                "actualModel": "doubao-embedding-vision-251215",
+                "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+                "requestedModel": "doubao-embedding-vision"
+              },
+              "chunkingProfile": {
+                "overlap": 60,
+                "chunkSize": 400,
+                "provenance": "recorded",
+                "chunkerVersion": "heading-char-v2-generic"
+              }
+            }
+          ],
+          "executionConfig": {
+            "topK": 3,
+            "retrieval": "exact-cosine",
+            "embedding": {
+              "requestedModel": "doubao-embedding-vision",
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+            },
+            "generation": null,
+            "promptVersion": null,
+            "systemPromptSha256": null,
+            "contextBudgetChars": 6000,
+            "rerank": {
+              "requested": false,
+              "status": "disabled",
+              "maxRequests": 0,
+              "configuration": null
+            }
+          },
+          "topK": 3,
+          "candidateK": null,
+          "candidateKMeaning": "not used by saved vector result",
+          "unknownFields": [],
+          "actualEmbeddingModel": "doubao-embedding-vision-251215",
+          "actualGenerationModel": null,
+          "historicalRequests": {
+            "modelRequests": 1,
+            "generationRequests": 0,
+            "rerankRequests": 0
+          },
+          "rankedEvidence": [
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                17,
+                20
+              ]
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                3,
+                5
+              ]
+            },
+            {
+              "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+              "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+              "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+              "lines": [
+                7,
+                9
+              ]
+            }
+          ],
+          "generationStatus": "not_requested",
+          "answerPresent": false,
+          "elapsedMs": 1331
+        }
+      ],
+      "savedPlanParameters": {
+        "scopeFingerprint": "ab35f03b029c367cec3e57d3fb6da66120fd7dacd945782c75f61f33e78378a4",
+        "retrievalMode": "vector",
+        "topK": 3,
+        "candidateK": 10,
+        "useRerank": false
+      },
+      "assessmentConfiguration": {
+        "promptVersion": "review-v1-evidence-bound",
+        "systemPromptSha256": "d66315906f21ea447d00f9ec87991cf52b165d641854e9bf7bf4f7c35b4b197b",
+        "generation": {
+          "requestedModel": "deepseek-v4.1-flash",
+          "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+          "maxTokens": 4096,
+          "timeoutSeconds": 60.0,
+          "reasoningEffort": "none"
+        },
+        "contextSelection": {
+          "budgetChars": 12000,
+          "serializedChars": 1726,
+          "omittedUniqueCandidates": 0
+        }
+      },
+      "actualGenerationModel": "deepseek-v4-1-flash-261017",
+      "originalHumanReviews": [
+        {
+          "resultHash": "b600d3af7446bc2d89ceeba2db8d44643507258e9494cd467a95ac520ae5923f",
+          "verdict": "pass",
+          "notes": "",
+          "savedAt": "2026-11-09T06:57:39.826230+00:00"
+        }
+      ],
+      "resultHash": "b600d3af7446bc2d89ceeba2db8d44643507258e9494cd467a95ac520ae5923f",
+      "resultHashBindingValid": true,
+      "citations": [
+        {
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "chunkId": "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "lines": [
+            17,
+            20
+          ]
+        }
+      ],
+      "historicalRequests": {
+        "embedding": 1,
+        "generation": 1,
+        "rerank": 0
+      },
+      "currentReadiness": "source_active_scope_revalidation_pending",
+      "pending": [
+        "原人工通过保留；当前5份生效规范的质量未重新执行/复核。"
+      ]
+    }
+  ],
+  "savedQaInventory": [
+    {
+      "runId": "12352dbe68c54d159b35c7a8fee74593",
+      "file": {
+        "path": ".artifacts/evaluation/runs/12352dbe68c54d159b35c7a8fee74593.json",
+        "sha256": "d338ccc00731a5c6ca22063f702eaaf9c2554e2e2bb7faa68eb2e95d87064bdc"
+      },
+      "caseId": "frozen-account",
+      "caseSignature": "24f6c63297136f2b60e2d6cd717b9df8478d1eea8b8f1f10fa70b2788031f3bf",
+      "sourceHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+      "storedAt": "2026-11-05T11:51:38.677956+00:00",
+      "status": "completed",
+      "originalHumanReview": {
+        "verdict": "pass",
+        "checks": {
+          "blocked": true,
+          "no-bypass": true
+        },
+        "notes": "",
+        "reviewedAt": "2026-11-05T11:51:58.083929+00:00",
+        "manual": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "账号冻结期间，可以通过找回密码重置密码吗？",
+        "datasetIds": [
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": null,
+        "topK": null,
+        "candidateK": null,
+        "candidateKMeaning": "unknown: executionConfig not recorded",
+        "unknownFields": [
+          "executionConfig/topK/promptVersion/systemPromptSha256"
+        ],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "5229cdf761b9b5146b3eb613dc41fa4651a76604ace431ef03d24861dbd80810",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              23,
+              27
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "a6e9129620301ba624c13c899849a5cecf2795c55388fbdea7d47c057707a89c",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "7c12015808be92a057a7035e55b7b41d51b5c1900b9c7e307fd80ed909ee63a8",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              29,
+              32
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 3539
+      }
+    },
+    {
+      "runId": "239bca0060ad499d97e33f3b2d08dbd4",
+      "file": {
+        "path": ".artifacts/evaluation/runs/239bca0060ad499d97e33f3b2d08dbd4.json",
+        "sha256": "9266d30c770df60718d2e8f08bb48d8d016840f50c042891fe848252b7decc14"
+      },
+      "caseId": "profile-phone-rebind",
+      "caseSignature": "39d139730ecfe2bc518e212c8f3b6e66579402496489cea7be886efe09cca5af",
+      "sourceHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+      "storedAt": "2026-11-06T02:16:26.411631+00:00",
+      "status": "completed",
+      "originalHumanReview": {
+        "verdict": "pass",
+        "checks": {
+          "separate": true,
+          "dual": true,
+          "evidence": true
+        },
+        "notes": "",
+        "reviewedAt": "2026-11-06T02:42:47.464036+00:00",
+        "manual": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "普通资料编辑页能直接修改手机号吗？如需换绑，要做哪些验证？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          },
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "exact-cosine",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": {
+            "requestedModel": "deepseek-v4.1-flash",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "maxTokens": 1024,
+            "reasoningEffort": "none"
+          },
+          "systemPromptSha256": "cc587ffe1710276e1d81c4c59fc30b6e95ce3f54e5ae0325d0c8a40dde1b68ad",
+          "contextBudgetChars": 6000
+        },
+        "topK": 3,
+        "candidateK": null,
+        "candidateKMeaning": "not used by saved vector result",
+        "unknownFields": [
+          "promptVersion"
+        ],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "28d06465eee0f5bdaf8d8be19b0a33be5a9cf1d8f344f314058c083e88e62020",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              17,
+              20
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              7,
+              9
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 5178
+      }
+    },
+    {
+      "runId": "31003f8cec6b493aacc167427c7a7ad6",
+      "file": {
+        "path": ".artifacts/evaluation/runs/31003f8cec6b493aacc167427c7a7ad6.json",
+        "sha256": "200190899d7d8339adac4dbfdec529aae1f79222e6a0a8806484a8c23c2c2450"
+      },
+      "caseId": "profile-nickname-cooldown",
+      "caseSignature": "e090c68aa7c95746fd686b7f25e56a8283ab5adb6152a8cb9b5c0426be5c4298",
+      "sourceHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+      "storedAt": "2026-11-06T02:13:33.230243+00:00",
+      "status": "completed",
+      "originalHumanReview": {
+        "verdict": "pass",
+        "checks": {
+          "cooldown": true,
+          "evidence": true
+        },
+        "notes": "",
+        "reviewedAt": "2026-11-06T02:42:19.258552+00:00",
+        "manual": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "昵称多久可以修改一次？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          },
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": null,
+        "topK": null,
+        "candidateK": null,
+        "candidateKMeaning": "unknown: executionConfig not recorded",
+        "unknownFields": [
+          "executionConfig/topK/promptVersion/systemPromptSha256"
+        ],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              22,
+              25
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "f525878a31539b8aff8467aea706a776d365c41eeb2e6c5854465ea1d099efa9",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              13,
+              17
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 3233
+      }
+    },
+    {
+      "runId": "4e5782c23bbd4addafbbca810ac37498",
+      "file": {
+        "path": ".artifacts/evaluation/runs/4e5782c23bbd4addafbbca810ac37498.json",
+        "sha256": "75a3b1d4a5f26ea772deac412c93e012c56a107c39809e922efddb46c1fadad7"
+      },
+      "caseId": "profile-unknown-email-limit",
+      "caseSignature": "5c1dfed6919c6bd2185f54d7d78ecd2fd3a0e691015d0f7a6165177d51978a91",
+      "sourceHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+      "storedAt": "2026-11-06T02:19:15.771700+00:00",
+      "status": "failed",
+      "originalHumanReview": null,
+      "errorCode": "GENERATION_FAILED",
+      "errorMessage": "模型回答未通过完整性、JSON格式或引用编号校验；已保留检索片段，未重新生成。",
+      "result": {
+        "query": "联系邮箱最多允许多少个字符？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          },
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "exact-cosine",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": {
+            "requestedModel": "deepseek-v4.1-flash",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "maxTokens": 1024,
+            "reasoningEffort": "none"
+          },
+          "systemPromptSha256": "cc587ffe1710276e1d81c4c59fc30b6e95ce3f54e5ae0325d0c8a40dde1b68ad",
+          "contextBudgetChars": 6000
+        },
+        "topK": 3,
+        "candidateK": null,
+        "candidateKMeaning": "not used by saved vector result",
+        "unknownFields": [
+          "promptVersion"
+        ],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": null,
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              7,
+              9
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "f525878a31539b8aff8467aea706a776d365c41eeb2e6c5854465ea1d099efa9",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              13,
+              17
+            ]
+          }
+        ],
+        "generationStatus": "failed",
+        "answerPresent": false,
+        "elapsedMs": 2934
+      }
+    },
+    {
+      "runId": "4e96101ed00f4a78a79c6273ee198e16",
+      "file": {
+        "path": ".artifacts/evaluation/runs/4e96101ed00f4a78a79c6273ee198e16.json",
+        "sha256": "8528d3f630a3af5bba0ee818c0aebfc100f98f9819eb6b822e292c4f5e292844"
+      },
+      "caseId": "profile-unknown-email-limit",
+      "caseSignature": "5c1dfed6919c6bd2185f54d7d78ecd2fd3a0e691015d0f7a6165177d51978a91",
+      "sourceHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+      "storedAt": "2026-11-06T06:48:21.029260+00:00",
+      "status": "completed",
+      "originalHumanReview": {
+        "verdict": "pass",
+        "checks": {
+          "insufficient": true,
+          "no-invention": true
+        },
+        "notes": "",
+        "reviewedAt": "2026-11-06T06:48:32.470723+00:00",
+        "manual": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "联系邮箱最多允许多少个字符？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          },
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "exact-cosine",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": {
+            "requestedModel": "deepseek-v4.1-flash",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "maxTokens": 1024,
+            "reasoningEffort": "none"
+          },
+          "promptVersion": "qa-v2-insufficient-branch",
+          "systemPromptSha256": "99fe0993ce1c06b6243932044ae49688bfb8ede6b21eaf507f311c160896699b",
+          "contextBudgetChars": 6000
+        },
+        "topK": 3,
+        "candidateK": null,
+        "candidateKMeaning": "not used by saved vector result",
+        "unknownFields": [],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              7,
+              9
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "f525878a31539b8aff8467aea706a776d365c41eeb2e6c5854465ea1d099efa9",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              13,
+              17
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 4030
+      }
+    },
+    {
+      "runId": "794a8526e82b46fa8728141aa78970c1",
+      "file": {
+        "path": ".artifacts/evaluation/runs/794a8526e82b46fa8728141aa78970c1.json",
+        "sha256": "61f275817e88a5d18d3935f7f0b48d3acbb15bb49cdd1ad0022bafa61df9d189"
+      },
+      "caseId": "code-validity",
+      "caseSignature": "72c3a32625e5216eb9d0235a30ae10f738c9d3f4e1325dd4167470ca4d6b627b",
+      "sourceHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+      "storedAt": "2026-11-05T11:41:19.374496+00:00",
+      "status": "completed",
+      "originalHumanReview": null,
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "验证码多久失效？",
+        "datasetIds": [
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": null,
+        "topK": null,
+        "candidateK": null,
+        "candidateKMeaning": "unknown: executionConfig not recorded",
+        "unknownFields": [
+          "executionConfig/topK/promptVersion/systemPromptSha256"
+        ],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "f525878a31539b8aff8467aea706a776d365c41eeb2e6c5854465ea1d099efa9",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              13,
+              17
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "676aed5def4d6fb7b1b1223e845e898d9164adffd43a645e5fabe6a50ddd545a",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              7,
+              11
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "a6e9129620301ba624c13c899849a5cecf2795c55388fbdea7d47c057707a89c",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "generationStatus": null,
+        "answerPresent": true,
+        "elapsedMs": 2760
+      }
+    },
+    {
+      "runId": "c6ad5d52a4484b73b4bead5f89aecb2f",
+      "file": {
+        "path": ".artifacts/evaluation/runs/c6ad5d52a4484b73b4bead5f89aecb2f.json",
+        "sha256": "0d4432a0fe8f8d079b8025305180e18fcf9418a31d052523caf393fd2e53b1f9"
+      },
+      "caseId": "code-validity",
+      "caseSignature": "72c3a32625e5216eb9d0235a30ae10f738c9d3f4e1325dd4167470ca4d6b627b",
+      "sourceHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+      "storedAt": "2026-11-05T11:48:59.243398+00:00",
+      "status": "completed",
+      "originalHumanReview": {
+        "verdict": "pass",
+        "checks": {
+          "duration": true,
+          "evidence": true
+        },
+        "notes": "",
+        "reviewedAt": "2026-11-05T11:49:58.597736+00:00",
+        "manual": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "验证码多久失效？",
+        "datasetIds": [
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": null,
+        "topK": null,
+        "candidateK": null,
+        "candidateKMeaning": "unknown: executionConfig not recorded",
+        "unknownFields": [
+          "executionConfig/topK/promptVersion/systemPromptSha256"
+        ],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "f525878a31539b8aff8467aea706a776d365c41eeb2e6c5854465ea1d099efa9",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              13,
+              17
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "676aed5def4d6fb7b1b1223e845e898d9164adffd43a645e5fabe6a50ddd545a",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              7,
+              11
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "a6e9129620301ba624c13c899849a5cecf2795c55388fbdea7d47c057707a89c",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              3,
+              5
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 3691
+      }
+    },
+    {
+      "runId": "c99c2ce817b7454196812c364790bb52",
+      "file": {
+        "path": ".artifacts/evaluation/runs/c99c2ce817b7454196812c364790bb52.json",
+        "sha256": "286b3e5ae3f89b9cd6c17dd2b4b4c3e6b71d7bcde5561a361da46f949fbeaab5"
+      },
+      "caseId": "other-sessions",
+      "caseSignature": "0ddc9d26ec76e96b35a6007e26a1ee636c6f18db58889914fe637b176d5772d0",
+      "sourceHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+      "storedAt": "2026-11-05T11:52:08.287765+00:00",
+      "status": "completed",
+      "originalHumanReview": {
+        "verdict": "pass",
+        "checks": {
+          "sessions": true,
+          "evidence": true
+        },
+        "notes": "",
+        "reviewedAt": "2026-11-05T11:52:23.824830+00:00",
+        "manual": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "重置密码成功后，其他设备原来的登录状态会怎样？",
+        "datasetIds": [
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": null,
+        "topK": null,
+        "candidateK": null,
+        "candidateKMeaning": "unknown: executionConfig not recorded",
+        "unknownFields": [
+          "executionConfig/topK/promptVersion/systemPromptSha256"
+        ],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "5229cdf761b9b5146b3eb613dc41fa4651a76604ace431ef03d24861dbd80810",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              23,
+              27
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "a6e9129620301ba624c13c899849a5cecf2795c55388fbdea7d47c057707a89c",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "676aed5def4d6fb7b1b1223e845e898d9164adffd43a645e5fabe6a50ddd545a",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              7,
+              11
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 3852
+      }
+    },
+    {
+      "runId": "d1d2fbb960464f49a862315c56c68a7c",
+      "file": {
+        "path": ".artifacts/evaluation/runs/d1d2fbb960464f49a862315c56c68a7c.json",
+        "sha256": "113bb4370d721bbade36356e6e8615e754d27c956fb0a0b58712ded9e7ecb087"
+      },
+      "caseId": "unknown-attempts",
+      "caseSignature": "80909a2a8fbea152c51c7037841964a6e39b3f6ee91f96491cc11a6f16511fb3",
+      "sourceHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+      "storedAt": "2026-11-05T11:52:34.801348+00:00",
+      "status": "completed",
+      "originalHumanReview": {
+        "verdict": "pass",
+        "checks": {
+          "insufficient": true,
+          "no-invention": true
+        },
+        "notes": "",
+        "reviewedAt": "2026-11-05T11:53:32.017838+00:00",
+        "manual": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "验证码连续输入错误几次后会锁定账号？",
+        "datasetIds": [
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": null,
+        "topK": null,
+        "candidateK": null,
+        "candidateKMeaning": "unknown: executionConfig not recorded",
+        "unknownFields": [
+          "executionConfig/topK/promptVersion/systemPromptSha256"
+        ],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "f525878a31539b8aff8467aea706a776d365c41eeb2e6c5854465ea1d099efa9",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              13,
+              17
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "5229cdf761b9b5146b3eb613dc41fa4651a76604ace431ef03d24861dbd80810",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              23,
+              27
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "7c12015808be92a057a7035e55b7b41d51b5c1900b9c7e307fd80ed909ee63a8",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              29,
+              32
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 3941
+      }
+    },
+    {
+      "runId": "d4f02d61e7ff40cb9433c2700fec06aa",
+      "file": {
+        "path": ".artifacts/evaluation/runs/d4f02d61e7ff40cb9433c2700fec06aa.json",
+        "sha256": "de109ae3525b22f2c2bc4c8e998a753be92c0c03ce51c5c7fd01e0e759ba13c0"
+      },
+      "caseId": "profile-avatar-failure",
+      "caseSignature": "783ea7811bc4c1d18f1bfb451d5452d28e4f7a7c32aa8d5d26c6b499ce697d73",
+      "sourceHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+      "storedAt": "2026-11-06T02:19:12.787806+00:00",
+      "status": "completed",
+      "originalHumanReview": {
+        "verdict": "pass",
+        "checks": {
+          "preserve": true,
+          "evidence": true
+        },
+        "notes": "",
+        "reviewedAt": "2026-11-06T02:43:10.402693+00:00",
+        "manual": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "头像上传失败时会覆盖掉原有头像吗？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          },
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "exact-cosine",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": {
+            "requestedModel": "deepseek-v4.1-flash",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "maxTokens": 1024,
+            "reasoningEffort": "none"
+          },
+          "systemPromptSha256": "cc587ffe1710276e1d81c4c59fc30b6e95ce3f54e5ae0325d0c8a40dde1b68ad",
+          "contextBudgetChars": 6000
+        },
+        "topK": 3,
+        "candidateK": null,
+        "candidateKMeaning": "not used by saved vector result",
+        "unknownFields": [
+          "promptVersion"
+        ],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "268f6e61c7fd350f4988d8e99a9da68bcdcf6ef854603d1b8a54bf1d0d4da6cc",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              27,
+              31
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              22,
+              25
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "5229cdf761b9b5146b3eb613dc41fa4651a76604ace431ef03d24861dbd80810",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              23,
+              27
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 2541
+      }
+    },
+    {
+      "runId": "e48e170b9a0547c4a7fdf550eda505c4",
+      "file": {
+        "path": ".artifacts/evaluation/runs/e48e170b9a0547c4a7fdf550eda505c4.json",
+        "sha256": "20972cc51e68bcba15bccdc486e6dd08d74943d5664301309d5dcfc4c8967614"
+      },
+      "caseId": "profile-unknown-email-limit",
+      "caseSignature": "5c1dfed6919c6bd2185f54d7d78ecd2fd3a0e691015d0f7a6165177d51978a91",
+      "sourceHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+      "storedAt": "2026-11-06T06:45:47.438431+00:00",
+      "status": "completed",
+      "originalHumanReview": null,
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "联系邮箱最多允许多少个字符？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          },
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "exact-cosine",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": {
+            "requestedModel": "deepseek-v4.1-flash",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "maxTokens": 1024,
+            "reasoningEffort": "none"
+          },
+          "promptVersion": "qa-v2-insufficient-branch",
+          "systemPromptSha256": "99fe0993ce1c06b6243932044ae49688bfb8ede6b21eaf507f311c160896699b",
+          "contextBudgetChars": 6000
+        },
+        "topK": 3,
+        "candidateK": null,
+        "candidateKMeaning": "not used by saved vector result",
+        "unknownFields": [],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              7,
+              9
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "f525878a31539b8aff8467aea706a776d365c41eeb2e6c5854465ea1d099efa9",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              13,
+              17
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 3825
+      }
+    },
+    {
+      "runId": "f025042c6a654cbba49da518d1022c10",
+      "file": {
+        "path": ".artifacts/evaluation/runs/f025042c6a654cbba49da518d1022c10.json",
+        "sha256": "7ed2f6ad94f6917958e7e127a72b02c68298d6935a7b29b96eb238e0bfd0d9b2"
+      },
+      "caseId": "profile-nickname-cooldown",
+      "caseSignature": "e090c68aa7c95746fd686b7f25e56a8283ab5adb6152a8cb9b5c0426be5c4298",
+      "sourceHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+      "storedAt": "2026-11-06T06:46:23.353279+00:00",
+      "status": "completed",
+      "originalHumanReview": {
+        "verdict": "pass",
+        "checks": {
+          "cooldown": true,
+          "evidence": true
+        },
+        "notes": "",
+        "reviewedAt": "2026-11-06T06:46:31.962235+00:00",
+        "manual": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "昵称多久可以修改一次？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          },
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "exact-cosine",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": {
+            "requestedModel": "deepseek-v4.1-flash",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "maxTokens": 1024,
+            "reasoningEffort": "none"
+          },
+          "promptVersion": "qa-v2-insufficient-branch",
+          "systemPromptSha256": "99fe0993ce1c06b6243932044ae49688bfb8ede6b21eaf507f311c160896699b",
+          "contextBudgetChars": 6000
+        },
+        "topK": 3,
+        "candidateK": null,
+        "candidateKMeaning": "not used by saved vector result",
+        "unknownFields": [],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              22,
+              25
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "f525878a31539b8aff8467aea706a776d365c41eeb2e6c5854465ea1d099efa9",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              13,
+              17
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 3710
+      }
+    },
+    {
+      "runId": "fa6ae514f57e46ad98ac7f127d0c0325",
+      "file": {
+        "path": ".artifacts/evaluation/runs/fa6ae514f57e46ad98ac7f127d0c0325.json",
+        "sha256": "ddb8f22793a305bb87008550199ecec4c04261f0aface08c35d39f37c9a4741e"
+      },
+      "caseId": "password-rules",
+      "caseSignature": "ad766d5b531cd68ccfd2dcdd6e4f87989e31e7b59ad18cea7a299d885403fa08",
+      "sourceHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+      "storedAt": "2026-11-05T11:51:05.429341+00:00",
+      "status": "completed",
+      "originalHumanReview": {
+        "verdict": "pass",
+        "checks": {
+          "length": true,
+          "composition": true,
+          "evidence": true
+        },
+        "notes": "",
+        "reviewedAt": "2026-11-05T11:51:27.090029+00:00",
+        "manual": true
+      },
+      "errorCode": null,
+      "errorMessage": null,
+      "result": {
+        "query": "新密码可以设置为6位纯数字吗？为什么？",
+        "datasetIds": [
+          "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "versionNumber": 1,
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "title": "找回密码规范.md",
+            "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+            "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+            "isCurrent": false,
+            "isActive": false,
+            "chunkCount": 6,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": null,
+              "chunkSize": null,
+              "provenance": "legacy-not-recorded",
+              "chunkerVersion": null
+            }
+          }
+        ],
+        "executionConfig": null,
+        "topK": null,
+        "candidateK": null,
+        "candidateKMeaning": "unknown: executionConfig not recorded",
+        "unknownFields": [
+          "executionConfig/topK/promptVersion/systemPromptSha256"
+        ],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "3ac65093a3ba159f187b54ece67cf392b0cd85110094bccb87bb7b1c8bb9a7e4",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              19,
+              21
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "7c12015808be92a057a7035e55b7b41d51b5c1900b9c7e307fd80ed909ee63a8",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              29,
+              32
+            ]
+          },
+          {
+            "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+            "chunkId": "676aed5def4d6fb7b1b1223e845e898d9164adffd43a645e5fabe6a50ddd545a",
+            "versionId": "fd0b2e06-1319-4bfb-add4-f5f0b20843fa",
+            "lines": [
+              7,
+              11
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 3774
+      }
+    }
+  ],
+  "userExportInventory": [
+    {
+      "id": "vector-explicit",
+      "file": {
+        "path": ".artifacts/evaluation/p13b-comparison/vector-explicit.json",
+        "sha256": "9cef5b3b05b32fcfb4f7f329afea533198f38aff30a96d3bf3baf986c0b5d662"
+      },
+      "originalFile": "C:/Users/Administrator/Downloads/rag-search-result (3).json",
+      "originalByteMatch": true,
+      "result": {
+        "query": "昵称30天内允许修改几次？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "exact-cosine",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": null,
+          "promptVersion": null,
+          "systemPromptSha256": null,
+          "contextBudgetChars": 6000
+        },
+        "topK": 3,
+        "candidateK": null,
+        "candidateKMeaning": "not used by saved vector result",
+        "unknownFields": [],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": null,
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 0,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              22,
+              25
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              7,
+              9
+            ]
+          }
+        ],
+        "generationStatus": "not_requested",
+        "answerPresent": false,
+        "elapsedMs": 2877
+      },
+      "humanVerdict": null,
+      "humanVerdictReason": "free-query export has no stored evaluation verdict"
+    },
+    {
+      "id": "vector-paraphrase",
+      "file": {
+        "path": ".artifacts/evaluation/p13b-comparison/vector-paraphrase.json",
+        "sha256": "4a4d5b9fe0f1531e7cff70718f7ace73aece521fa14ff0000720cf92ae5ff7df"
+      },
+      "originalFile": "C:/Users/Administrator/Downloads/rag-search-result (4).json",
+      "originalByteMatch": true,
+      "result": {
+        "query": "刚改为昵称，要等多久才能再改？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "exact-cosine",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": null,
+          "promptVersion": null,
+          "systemPromptSha256": null,
+          "contextBudgetChars": 6000
+        },
+        "topK": 3,
+        "candidateK": null,
+        "candidateKMeaning": "not used by saved vector result",
+        "unknownFields": [],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": null,
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 0,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              22,
+              25
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              7,
+              9
+            ]
+          }
+        ],
+        "generationStatus": "not_requested",
+        "answerPresent": false,
+        "elapsedMs": 2594
+      },
+      "humanVerdict": null,
+      "humanVerdictReason": "free-query export has no stored evaluation verdict"
+    },
+    {
+      "id": "hybrid-explicit",
+      "file": {
+        "path": ".artifacts/evaluation/p13b-comparison/hybrid-explicit.json",
+        "sha256": "dd757a7f7c408fef0f9d756275c6ceee471eafa4a1a63cc45401c7bbd1c104f2"
+      },
+      "originalFile": "C:/Users/Administrator/Downloads/rag-search-result (5).json",
+      "originalByteMatch": true,
+      "result": {
+        "query": "昵称30天内允许修改几次？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "hybrid-rrf",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": null,
+          "promptVersion": null,
+          "systemPromptSha256": null,
+          "contextBudgetChars": 6000,
+          "hybrid": {
+            "mode": "hybrid-rrf",
+            "rrfK": 60,
+            "requestedCandidateK": 10,
+            "candidateK": 10,
+            "topK": 3,
+            "scopeFingerprint": "ab35f03b029c367cec3e57d3fb6da66120fd7dacd945782c75f61f33e78378a4",
+            "bm25Configuration": {
+              "tokenizerVersion": "cjk-unigram-bigram-latin-number-v1",
+              "k1": 1.2,
+              "b": 0.75,
+              "retrieval": "bm25",
+              "queryTermFrequency": "unique",
+              "indexRefresh": "per-request"
+            },
+            "queryTokens": [
+              "30",
+              "修",
+              "修改",
+              "允",
+              "允许",
+              "内",
+              "内允",
+              "几",
+              "几次",
+              "天",
+              "天内",
+              "改",
+              "改几",
+              "昵",
+              "昵称",
+              "次",
+              "称",
+              "许",
+              "许修"
+            ]
+          }
+        },
+        "topK": 3,
+        "candidateK": 10,
+        "candidateKMeaning": "per-branch",
+        "unknownFields": [],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": null,
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 0,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              22,
+              25
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              7,
+              9
+            ]
+          }
+        ],
+        "generationStatus": "not_requested",
+        "answerPresent": false,
+        "elapsedMs": 2566
+      },
+      "humanVerdict": null,
+      "humanVerdictReason": "free-query export has no stored evaluation verdict"
+    },
+    {
+      "id": "hybrid-paraphrase",
+      "file": {
+        "path": ".artifacts/evaluation/p13b-comparison/hybrid-paraphrase.json",
+        "sha256": "3993a2e7fe031e81ca7474a72350fccc2f414264a71a3060c95f632a3c0bfb72"
+      },
+      "originalFile": "C:/Users/Administrator/Downloads/rag-search-result (6).json",
+      "originalByteMatch": true,
+      "result": {
+        "query": "`刚改为昵称，要等多久才能再改？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "hybrid-rrf",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": null,
+          "promptVersion": null,
+          "systemPromptSha256": null,
+          "contextBudgetChars": 6000,
+          "hybrid": {
+            "mode": "hybrid-rrf",
+            "rrfK": 60,
+            "requestedCandidateK": 10,
+            "candidateK": 10,
+            "topK": 3,
+            "scopeFingerprint": "ab35f03b029c367cec3e57d3fb6da66120fd7dacd945782c75f61f33e78378a4",
+            "bm25Configuration": {
+              "tokenizerVersion": "cjk-unigram-bigram-latin-number-v1",
+              "k1": 1.2,
+              "b": 0.75,
+              "retrieval": "bm25",
+              "queryTermFrequency": "unique",
+              "indexRefresh": "per-request"
+            },
+            "queryTokens": [
+              "为",
+              "为昵",
+              "久",
+              "久才",
+              "再",
+              "再改",
+              "刚",
+              "刚改",
+              "多",
+              "多久",
+              "才",
+              "才能",
+              "改",
+              "改为",
+              "昵",
+              "昵称",
+              "称",
+              "等",
+              "等多",
+              "能",
+              "能再",
+              "要",
+              "要等"
+            ]
+          }
+        },
+        "topK": 3,
+        "candidateK": 10,
+        "candidateKMeaning": "per-branch",
+        "unknownFields": [],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": null,
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 0,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              22,
+              25
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "d4ff47e568fcedfdb1fad04243093fd1acd0dfdcffc9c06f419317e6446aa20d",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              11,
+              15
+            ]
+          }
+        ],
+        "generationStatus": "not_requested",
+        "answerPresent": false,
+        "elapsedMs": 2817
+      },
+      "humanVerdict": null,
+      "humanVerdictReason": "free-query export has no stored evaluation verdict"
+    },
+    {
+      "id": "answer-vector",
+      "file": {
+        "path": ".artifacts/evaluation/p13b-comparison/answer-vector.json",
+        "sha256": "73c920c7cebbc94b9a0fe7f5aa191051987a02d3a25412205349826e402a644f"
+      },
+      "originalFile": "C:/Users/Administrator/Downloads/rag-search-result (7).json",
+      "originalByteMatch": true,
+      "result": {
+        "query": "`刚改为昵称，要等多久才能再改？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "exact-cosine",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": {
+            "requestedModel": "deepseek-v4.1-flash",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "maxTokens": 1024,
+            "reasoningEffort": "none"
+          },
+          "promptVersion": "qa-v2-insufficient-branch",
+          "systemPromptSha256": "99fe0993ce1c06b6243932044ae49688bfb8ede6b21eaf507f311c160896699b",
+          "contextBudgetChars": 6000
+        },
+        "topK": 3,
+        "candidateK": null,
+        "candidateKMeaning": "not used by saved vector result",
+        "unknownFields": [],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              22,
+              25
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "da915a0a77a8bec83202a7c7401b6f287ca755688698b1a12b4420ff91145408",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              7,
+              9
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 3712
+      },
+      "humanVerdict": null,
+      "humanVerdictReason": "free-query export has no stored evaluation verdict"
+    },
+    {
+      "id": "answer-hybrid",
+      "file": {
+        "path": ".artifacts/evaluation/p13b-comparison/answer-hybrid.json",
+        "sha256": "79d44bd41b1d0aef63ba257e3a158cb947c0c1474ddec14141bef348ed36e1a1"
+      },
+      "originalFile": "C:/Users/Administrator/Downloads/rag-search-result (8).json",
+      "originalByteMatch": true,
+      "result": {
+        "query": "`刚改为昵称，要等多久才能再改？",
+        "datasetIds": [
+          "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68"
+        ],
+        "scopeMatchesCurrentActiveSet": false,
+        "scopeVersions": [
+          {
+            "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "versionNumber": 1,
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "title": "个人资料编辑规范.md",
+            "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+            "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+            "isCurrent": true,
+            "isActive": true,
+            "chunkCount": 7,
+            "embeddingProfile": {
+              "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+              "dimensions": 1024,
+              "actualModel": "doubao-embedding-vision-251215",
+              "instructions": "Target_modality: text.\nInstruction:Represent the text for semantic retrieval.\nQuery:",
+              "requestedModel": "doubao-embedding-vision"
+            },
+            "chunkingProfile": {
+              "overlap": 60,
+              "chunkSize": 400,
+              "provenance": "recorded",
+              "chunkerVersion": "heading-char-v2-generic"
+            }
+          }
+        ],
+        "executionConfig": {
+          "topK": 3,
+          "retrieval": "hybrid-rrf",
+          "embedding": {
+            "requestedModel": "doubao-embedding-vision",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "dimensions": 1024,
+            "instructionsSha256": "ed22edb48d5494792cdd086fbb2f3eb994219933b3d1210179ceeab678c52271"
+          },
+          "generation": {
+            "requestedModel": "deepseek-v4.1-flash",
+            "baseUrl": "https://ark.cn-beijing.volces.com/api/plan/v3",
+            "maxTokens": 1024,
+            "reasoningEffort": "none"
+          },
+          "promptVersion": "qa-v2-insufficient-branch",
+          "systemPromptSha256": "99fe0993ce1c06b6243932044ae49688bfb8ede6b21eaf507f311c160896699b",
+          "contextBudgetChars": 6000,
+          "hybrid": {
+            "mode": "hybrid-rrf",
+            "rrfK": 60,
+            "requestedCandidateK": 10,
+            "candidateK": 10,
+            "topK": 3,
+            "scopeFingerprint": "ab35f03b029c367cec3e57d3fb6da66120fd7dacd945782c75f61f33e78378a4",
+            "bm25Configuration": {
+              "tokenizerVersion": "cjk-unigram-bigram-latin-number-v1",
+              "k1": 1.2,
+              "b": 0.75,
+              "retrieval": "bm25",
+              "queryTermFrequency": "unique",
+              "indexRefresh": "per-request"
+            },
+            "queryTokens": [
+              "为",
+              "为昵",
+              "久",
+              "久才",
+              "再",
+              "再改",
+              "刚",
+              "刚改",
+              "多",
+              "多久",
+              "才",
+              "才能",
+              "改",
+              "改为",
+              "昵",
+              "昵称",
+              "称",
+              "等",
+              "等多",
+              "能",
+              "能再",
+              "要",
+              "要等"
+            ]
+          }
+        },
+        "topK": 3,
+        "candidateK": 10,
+        "candidateKMeaning": "per-branch",
+        "unknownFields": [],
+        "actualEmbeddingModel": "doubao-embedding-vision-251215",
+        "actualGenerationModel": "deepseek-v4-1-flash-261017",
+        "historicalRequests": {
+          "modelRequests": 1,
+          "generationRequests": 1,
+          "rerankRequests": null
+        },
+        "rankedEvidence": [
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "a95ba6f8de1bd3c7d21bff8046ea57a72292f4a24f4e90e1ebe95ccad9203664",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              22,
+              25
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "7d874129d24c4e80218445170cb9b93d402d840bd6d714fbcffe5604cdaea83c",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              3,
+              5
+            ]
+          },
+          {
+            "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+            "chunkId": "d4ff47e568fcedfdb1fad04243093fd1acd0dfdcffc9c06f419317e6446aa20d",
+            "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+            "lines": [
+              11,
+              15
+            ]
+          }
+        ],
+        "generationStatus": "completed",
+        "answerPresent": true,
+        "elapsedMs": 4349
+      },
+      "humanVerdict": null,
+      "humanVerdictReason": "free-query export has no stored evaluation verdict"
+    }
+  ],
+  "comparisons": [
+    {
+      "exports": [
+        "vector-explicit",
+        "hybrid-explicit"
+      ],
+      "controlledFieldsMatch": {
+        "query": true,
+        "datasetIds": true,
+        "topK": true,
+        "actualEmbeddingModel": true,
+        "actualGenerationModel": true,
+        "embedding": true,
+        "generation": true,
+        "promptVersion": true,
+        "systemPromptSha256": true,
+        "contextBudgetChars": true
+      },
+      "eligibleSavedComparison": true,
+      "humanVerdict": null,
+      "currentScopeMatchesHistorical": false
+    },
+    {
+      "exports": [
+        "vector-paraphrase",
+        "hybrid-paraphrase"
+      ],
+      "controlledFieldsMatch": {
+        "query": false,
+        "datasetIds": true,
+        "topK": true,
+        "actualEmbeddingModel": true,
+        "actualGenerationModel": true,
+        "embedding": true,
+        "generation": true,
+        "promptVersion": true,
+        "systemPromptSha256": true,
+        "contextBudgetChars": true
+      },
+      "eligibleSavedComparison": false,
+      "humanVerdict": null,
+      "currentScopeMatchesHistorical": false
+    },
+    {
+      "exports": [
+        "answer-vector",
+        "answer-hybrid"
+      ],
+      "controlledFieldsMatch": {
+        "query": true,
+        "datasetIds": true,
+        "topK": true,
+        "actualEmbeddingModel": true,
+        "actualGenerationModel": true,
+        "embedding": true,
+        "generation": true,
+        "promptVersion": true,
+        "systemPromptSha256": true,
+        "contextBudgetChars": true
+      },
+      "eligibleSavedComparison": true,
+      "humanVerdict": null,
+      "currentScopeMatchesHistorical": false
+    }
+  ],
+  "pendingCoverage": [
+    {
+      "id": "p12-lifecycle-ui",
+      "status": "pending_manual_check",
+      "note": "Old-version QA is blocked by current publication check; disabling/restoring UI not performed this step."
+    },
+    {
+      "id": "current-full-corpus-negatives",
+      "status": "pending_expectation_review",
+      "note": "Old no-support labels are scope-bound; five active standards need human audit before new quality execution."
+    },
+    {
+      "id": "cross-standard-business-case",
+      "status": "pending_user_expectation",
+      "note": "Five standards are active, but no approved requirement and target multi-standard evidence yet."
+    },
+    {
+      "id": "p14-real-rerank",
+      "status": "blocked_model_unavailable",
+      "note": "Keep rerank disabled."
+    }
+  ]
+}

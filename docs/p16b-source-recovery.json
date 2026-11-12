@@ -1,0 +1,19 @@
+{
+  "target": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+  "sourceCopy": "F:/AI/requirement-reviewer-new/.artifacts/uploads/96cb351b936b44319e64a06a8eb483fd/找回密码规范.md",
+  "currentBackup": "F:/AI/requirement-reviewer-new/.artifacts/recovery/p16-source-20261109T082001Z-65d9062a/current-47-lines.md",
+  "verifiedOriginalBackup": "F:/AI/requirement-reviewer-new/.artifacts/recovery/p16-source-20261109T082001Z-65d9062a/verified-v1-32-lines.md",
+  "beforeHash": "17e67ad38d33f7fcb81ff8d5dc9ce7647b87b8f3ccfc6d0b0a69f670265e9a30",
+  "restoredHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+  "databaseFingerprintBefore": "674ab239a97bc69df06639181563e516d17f326bad11f5fe57e3b3bb8928c0e9",
+  "reason": "Restore pinned historical v1 source; preserve newer text byte-for-byte.",
+  "reversible": true,
+  "status": "restored_and_verified",
+  "modelRequests": 0,
+  "generationRequests": 0,
+  "rerankRequests": 0,
+  "onlyExpectedSourceFileChanged": true,
+  "databaseUnchanged": true,
+  "completedAt": "2026-11-09T08:20:01.906543+00:00",
+  "backupHashVerified": true
+}

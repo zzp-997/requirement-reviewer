@@ -1,0 +1,15 @@
+{
+  "phase": "P15-B",
+  "browser": "isolated headless Edge",
+  "fixtureOnly": true,
+  "renderedUnits": 4,
+  "sourceButtons": 6,
+  "manualFixtureReviewSaved": true,
+  "restoreAndReplayDoNotGenerate": true,
+  "runtimeErrors": [],
+  "mockGenerationRequests": 1,
+  "fixtureSearches": 4,
+  "realModelRequests": 0,
+  "realQuality": "not tested",
+  "userManualAcceptance": "pending"
+}

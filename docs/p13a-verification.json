@@ -1,0 +1,29 @@
+{
+  "phase": "P13-A",
+  "pythonTestsPassed": 139,
+  "frontendTestsPassed": 11,
+  "modelRequests": 0,
+  "transactionChecks": [
+    "new-visible",
+    "published-v2-visible",
+    "v1-excluded",
+    "disabled-excluded",
+    "restored-visible"
+  ],
+  "allFixtureWritesRolledBack": true,
+  "originalDatabaseRowsUnchanged": true,
+  "qualityImprovement": "not established; no vector-vs-BM25 model comparison executed",
+  "manualBrowserAcceptance": "pending user",
+  "nextStep": "P13-B RRF after manual candidate inspection",
+  "liveReadOnlyChecks": {
+    "apiLoaded": true,
+    "panelServed": true,
+    "scriptMatchesLocal": true,
+    "searchStatus": 200,
+    "fingerprintMatchesFinalCode": true,
+    "modelRequests": 0,
+    "generationRequests": 0,
+    "indexedChunks": 7,
+    "hitCount": 3
+  }
+}

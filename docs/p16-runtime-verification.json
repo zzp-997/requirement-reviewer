@@ -1,0 +1,16 @@
+{
+  "phase": "P16 actual Uvicorn restart",
+  "actualServiceStoppedAndRestarted": true,
+  "httpGetChecksBeforeAndAfter": 30,
+  "allRegisteredSourcesReadable": 8,
+  "disabledHistoricalPasswordV1Readable": true,
+  "savedHumanPassCount": 4,
+  "sameHttpResponsesAfterRestart": true,
+  "sameCachedVectorRetrievalAfterRestart": true,
+  "retrievalProbe": "existing document vector, real pgvector; validates engine/filter, not fresh question quality",
+  "productionDatabaseFingerprintUnchanged": true,
+  "productionRecordFilesUnchanged": true,
+  "realModelRequests": 0,
+  "rerankEnabled": false,
+  "newHumanVerdictsWritten": 0
+}

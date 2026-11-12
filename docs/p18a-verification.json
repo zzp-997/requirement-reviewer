@@ -1,0 +1,46 @@
+{
+  "phase": "P18-A",
+  "date": "2026-11-10",
+  "qaCaseCount": 6,
+  "reviewCaseCount": 4,
+  "savedQaRecordCount": 13,
+  "savedQaFailuresPreserved": 1,
+  "userExportCount": 6,
+  "originalReviewHumanPassCount": 4,
+  "newHumanVerdicts": 0,
+  "newModelRequests": 0,
+  "readOnlyTransaction": true,
+  "databaseFingerprint": "d81159bc12b076330d1a904ebfa4d85c9508a2e3fb738c6b522840331f8cf851",
+  "checks": {
+    "sourceHashes": 89,
+    "evidenceReferences": 80,
+    "reviewBindings": 4,
+    "requirementOffsets": 5,
+    "externalExportCopies": 6
+  },
+  "runtimeCatalogBlockedCaseIds": [
+    "code-validity",
+    "password-rules",
+    "frozen-account",
+    "other-sessions",
+    "unknown-attempts"
+  ],
+  "comparisonEligible": [
+    true,
+    false,
+    true
+  ],
+  "fullCorpusQualityValidated": false,
+  "screenshotsOrRecordings": 0,
+  "runtimeBusinessCodeChanged": false,
+  "nextStep": "P18-B: confirm current-scope expectations and select a small batch before real execution.",
+  "documentLinksChecked": 93,
+  "manifestFileReferencesChecked": 53,
+  "dataProtection": {
+    "report": ".artifacts/maintenance/p18a-data-protection.json",
+    "databaseFingerprint": true,
+    "tableCounts": true,
+    "files": true,
+    "envHash": true
+  }
+}

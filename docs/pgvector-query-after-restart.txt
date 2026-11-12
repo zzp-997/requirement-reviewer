@@ -1,0 +1,68 @@
+
+> requirement-reviewer-new@0.1.0 rag:store
+> node scripts/python.mjs -m backend.rag.store_demo query --top-k 3 --json
+
+{
+  "datasetId": "f280916279571236d708ba4195ce4251916285269af40aa626b8fdbbecd7e046",
+  "query": "验证码多久失效？",
+  "hits": [
+    {
+      "chunkId": "f525878a31539b8aff8467aea706a776d365c41eeb2e6c5854465ea1d099efa9",
+      "document": "## 3. 验证码规则\n\n- 验证码有效期：1 分钟\n- 限流：同一个手机号，1 分钟最多 1 次，1 小时最多 5 次\n- 验证码一次性使用，校验成功后立即失效",
+      "metadata": {
+        "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+        "endLine": 17,
+        "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+        "startLine": 13,
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "contentHash": "7b71778556ac79bd2cc035f7143295cd31db0351ed41d2e71d90949e0d95cafc",
+        "headingPath": [
+          "找回密码规范",
+          "3. 验证码规则"
+        ]
+      },
+      "distance": 0.38109847352276216,
+      "similarity": 0.6189015264772378
+    },
+    {
+      "chunkId": "676aed5def4d6fb7b1b1223e845e898d9164adffd43a645e5fabe6a50ddd545a",
+      "document": "## 2. 标准流程\n\n1. 用户输入绑定手机号 → 发送验证码\n2. 校验短信验证码正确 → 允许设置新密码\n3. 新密码覆盖旧密码，强制失效所有历史登录 token",
+      "metadata": {
+        "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+        "endLine": 11,
+        "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+        "startLine": 7,
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "contentHash": "8ea1f5333ddd9e042c8971f4cacc6ec502aeeb7846f2a22389eb132f06110550",
+        "headingPath": [
+          "找回密码规范",
+          "2. 标准流程"
+        ]
+      },
+      "distance": 0.5829196554805018,
+      "similarity": 0.41708034451949816
+    },
+    {
+      "chunkId": "a6e9129620301ba624c13c899849a5cecf2795c55388fbdea7d47c057707a89c",
+      "document": "## 1. 业务目标\n\n密码重置流程，保证身份核验安全，防止恶意重置。",
+      "metadata": {
+        "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+        "endLine": 5,
+        "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+        "startLine": 3,
+        "dimensions": 1024,
+        "actualModel": "doubao-embedding-vision-251215",
+        "contentHash": "5056c2e85d647122590f1891a2892dd5068f822cacca6958c4dbfcfeef2b1ecc",
+        "headingPath": [
+          "找回密码规范",
+          "1. 业务目标"
+        ]
+      },
+      "distance": 0.6123798978870464,
+      "similarity": 0.3876201021129536
+    }
+  ],
+  "modelRequests": 0
+}

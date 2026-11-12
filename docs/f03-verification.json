@@ -1,0 +1,61 @@
+{
+  "stage": "F03",
+  "planVersion": "plan-v1.41",
+  "date": "2026-11-10",
+  "status": "technical_complete_manual_ui_pending",
+  "modelRequests": 0,
+  "screenshots": 0,
+  "recordedChecks": {
+    "pythonOffline": 236,
+    "existingNode": 16,
+    "temporaryRequestLayer": 5,
+    "browserInteractions": 8,
+    "format": true,
+    "build": true,
+    "frontendLockDryRun": true,
+    "unifiedStartup": true,
+    "readOnlyHttpPaths": [
+      "/",
+      "/docs",
+      "/api/rag/status",
+      "/api/rag/documents",
+      "/api/rag/setup"
+    ]
+  },
+  "testSourcesRemovedAfterVerification": true,
+  "rootNodeModulesRemoved": true,
+  "frontendDependencies": "frontend/package.json",
+  "styles": {
+    "before": 1518,
+    "after": 849
+  },
+  "nativeSelectsMigrated": 13,
+  "dataProtection": {
+    "checks": {
+      "databaseFingerprint": true,
+      "tableCounts": true,
+      "files": true,
+      "envHash": true
+    },
+    "databaseFingerprint": "d81159bc12b076330d1a904ebfa4d85c9508a2e3fb738c6b522840331f8cf851",
+    "tableCounts": {
+      "documents": 5,
+      "document_versions": 8,
+      "active_document_versions": 5,
+      "embedding_sets": 8,
+      "document_chunks": 58
+    },
+    "guardModelRequests": 0
+  },
+  "limits": [
+    "Manual visual and business acceptance pending",
+    "No cloud model quality evaluation",
+    "Single JavaScript bundle remains above 500 kB"
+  ],
+  "evidence": [
+    "f03-controls-verification.json",
+    "f03-cleanup.json",
+    "../.artifacts/maintenance/f03-data-protection.json",
+    "../.artifacts/maintenance/f03-node-check.log"
+  ]
+}

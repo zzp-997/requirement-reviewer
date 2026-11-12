@@ -1,0 +1,270 @@
+{
+  "stage": "F03",
+  "reason": "User requested removal of tests, temporary files and redundant dependencies",
+  "removed": [
+    {
+      "path": "tests",
+      "files": 29,
+      "bytes": 270560
+    },
+    {
+      "path": "frontend/playwright.config.js",
+      "files": 1,
+      "bytes": 859
+    },
+    {
+      "path": "node_modules",
+      "files": 2599,
+      "bytes": 108907787
+    },
+    {
+      "path": ".archive/unused-chroma-preparation",
+      "files": 2,
+      "bytes": 19669
+    },
+    {
+      "path": ".artifacts/frontend/test-results",
+      "files": 1,
+      "bytes": 45
+    },
+    {
+      "path": ".artifacts/recovery/frontend-20261109T091558Z/legacy-tests",
+      "files": 5,
+      "bytes": 32610
+    },
+    {
+      "path": ".artifacts/maintenance/p15a-browser-isolated",
+      "files": 453,
+      "bytes": 15179580
+    },
+    {
+      "path": ".artifacts/maintenance/p15b-browser-isolated",
+      "files": 423,
+      "bytes": 15245651
+    },
+    {
+      "path": ".artifacts/maintenance/p15b-history-browser-isolated",
+      "files": 255,
+      "bytes": 8377137
+    },
+    {
+      "path": ".artifacts/maintenance/p15b-ui-browser-isolated",
+      "files": 421,
+      "bytes": 15503475
+    },
+    {
+      "path": ".artifacts/maintenance/p16-edge-profile",
+      "files": 397,
+      "bytes": 14909028
+    },
+    {
+      "path": ".artifacts/maintenance/f03_tailwind_styles.mjs",
+      "files": 1,
+      "bytes": 7923
+    },
+    {
+      "path": ".artifacts/maintenance/f03-styles-original.css",
+      "files": 1,
+      "bytes": 28953
+    },
+    {
+      "path": ".artifacts/maintenance/f03-request-check.mjs",
+      "files": 1,
+      "bytes": 4270
+    },
+    {
+      "path": ".artifacts/maintenance/f03-controls-check.mjs",
+      "files": 1,
+      "bytes": 5056
+    },
+    {
+      "path": ".artifacts/maintenance/f02_ink.py",
+      "files": 1,
+      "bytes": 862
+    },
+    {
+      "path": ".artifacts/maintenance/f02_palette.py",
+      "files": 1,
+      "bytes": 5356
+    },
+    {
+      "path": ".artifacts/maintenance/f02_typography.mjs",
+      "files": 1,
+      "bytes": 1222
+    },
+    {
+      "path": ".artifacts/maintenance/build_p18_final_report.py",
+      "files": 1,
+      "bytes": 6919
+    },
+    {
+      "path": ".artifacts/maintenance/build_p18a.py",
+      "files": 1,
+      "bytes": 17687
+    },
+    {
+      "path": ".artifacts/maintenance/p15b_browser_fixture.py",
+      "files": 1,
+      "bytes": 1237
+    },
+    {
+      "path": ".artifacts/maintenance/p15b_ui_fixture.py",
+      "files": 1,
+      "bytes": 2014
+    },
+    {
+      "path": ".artifacts/maintenance/summarize_frontend.py",
+      "files": 1,
+      "bytes": 3895
+    },
+    {
+      "path": ".artifacts/maintenance/summarize_p16.mjs",
+      "files": 1,
+      "bytes": 5953
+    },
+    {
+      "path": ".artifacts/maintenance/update_p18_handover.py",
+      "files": 1,
+      "bytes": 9886
+    },
+    {
+      "path": ".artifacts/maintenance/verify_f02_live.mjs",
+      "files": 1,
+      "bytes": 5219
+    },
+    {
+      "path": ".artifacts/maintenance/verify_frontend_live.mjs",
+      "files": 1,
+      "bytes": 4129
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p12b2.py",
+      "files": 1,
+      "bytes": 3692
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p13a.py",
+      "files": 1,
+      "bytes": 3235
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p13b.py",
+      "files": 1,
+      "bytes": 3275
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p14b.py",
+      "files": 1,
+      "bytes": 2994
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p15a_browser.mjs",
+      "files": 1,
+      "bytes": 3823
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p15a.py",
+      "files": 1,
+      "bytes": 3233
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p15b_browser.mjs",
+      "files": 1,
+      "bytes": 5264
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p15b_history_browser.mjs",
+      "files": 1,
+      "bytes": 5841
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p15b_history.py",
+      "files": 1,
+      "bytes": 2673
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p15b_live.py",
+      "files": 1,
+      "bytes": 3606
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p15b_ui.mjs",
+      "files": 1,
+      "bytes": 5797
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p16_browser.mjs",
+      "files": 1,
+      "bytes": 5912
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p16_pg_journey.py",
+      "files": 1,
+      "bytes": 14744
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p16_runtime.py",
+      "files": 1,
+      "bytes": 4786
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p17a_live.mjs",
+      "files": 1,
+      "bytes": 3631
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p17a_pg.py",
+      "files": 1,
+      "bytes": 6627
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p17b_pg.py",
+      "files": 1,
+      "bytes": 14749
+    },
+    {
+      "path": ".artifacts/maintenance/verify_p17b_runtime.py",
+      "files": 1,
+      "bytes": 2046
+    },
+    {
+      "path": ".artifacts/maintenance/verify_single_entry.mjs",
+      "files": 1,
+      "bytes": 3521
+    },
+    {
+      "path": ".artifacts/maintenance/verify_unified_startup.py",
+      "files": 1,
+      "bytes": 3288
+    },
+    {
+      "path": "backend/rag/__pycache__",
+      "files": 2,
+      "bytes": 19398
+    },
+    {
+      "path": ".artifacts/maintenance/f03_guard.py",
+      "files": 1,
+      "bytes": 1994
+    },
+    {
+      "path": ".archive",
+      "files": 0,
+      "bytes": 0
+    }
+  ],
+  "kept": [
+    "frontend/node_modules",
+    ".venv",
+    ".env",
+    ".tools",
+    ".artifacts/postgres",
+    ".artifacts/uploads",
+    ".artifacts/ingestion",
+    ".artifacts/evaluation",
+    ".artifacts/reviews",
+    ".artifacts/quality",
+    ".artifacts/recovery (source and database recovery evidence)",
+    "evals (business evaluation cases, not test source)"
+  ]
+}

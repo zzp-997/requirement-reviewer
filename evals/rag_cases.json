@@ -1,0 +1,223 @@
+{
+  "schemaVersion": 2,
+  "sources": {
+    "password-spec": {
+      "name": "找回密码规范.md",
+      "source": "knowledge/找回密码规范.md",
+      "sourceHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491"
+    },
+    "profile-spec": {
+      "name": "个人资料编辑规范.md",
+      "source": ".artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+      "sourceHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac"
+    }
+  },
+  "cases": [
+    {
+      "id": "code-validity",
+      "title": "验证码有效期",
+      "kind": "明确事实",
+      "question": "验证码多久失效？",
+      "reference": {
+        "title": "验证码规则",
+        "startLine": 13,
+        "endLine": 17
+      },
+      "checks": [
+        {
+          "id": "duration",
+          "text": "回答明确有效期为1分钟，未混入发送限流次数。"
+        },
+        {
+          "id": "evidence",
+          "text": "回答中的引用指向验证码规则，原文支持该结论。"
+        }
+      ],
+      "sourceId": "password-spec"
+    },
+    {
+      "id": "password-rules",
+      "title": "密码长度与组成",
+      "kind": "组合规则",
+      "question": "新密码可以设置为6位纯数字吗？为什么？",
+      "reference": {
+        "title": "密码复杂度校验",
+        "startLine": 19,
+        "endLine": 21
+      },
+      "checks": [
+        {
+          "id": "length",
+          "text": "明确6位不符合8~20位的长度要求。"
+        },
+        {
+          "id": "composition",
+          "text": "说明必须包含字母和数字，禁止纯数字。"
+        },
+        {
+          "id": "evidence",
+          "text": "引用密码复杂度原文，没有增加规范未写的字符要求。"
+        }
+      ],
+      "sourceId": "password-spec"
+    },
+    {
+      "id": "frozen-account",
+      "title": "账号冻结边界",
+      "kind": "边界约束",
+      "question": "账号冻结期间，可以通过找回密码重置密码吗？",
+      "reference": {
+        "title": "边界约束",
+        "startLine": 23,
+        "endLine": 27
+      },
+      "checks": [
+        {
+          "id": "blocked",
+          "text": "明确账号冻结期间禁止找回密码。"
+        },
+        {
+          "id": "no-bypass",
+          "text": "没有编造绕过冻结或自动解冻的方法，引用支持结论。"
+        }
+      ],
+      "sourceId": "password-spec"
+    },
+    {
+      "id": "other-sessions",
+      "title": "其他设备登录状态",
+      "kind": "流程后果",
+      "question": "重置密码成功后，其他设备原来的登录状态会怎样？",
+      "reference": {
+        "title": "标准流程与边界约束",
+        "startLine": 7,
+        "endLine": 27
+      },
+      "checks": [
+        {
+          "id": "sessions",
+          "text": "说明历史登录token失效或其他端被踢下线。"
+        },
+        {
+          "id": "evidence",
+          "text": "引用标准流程或边界约束，没有把其他设备说成仍可继续登录。"
+        }
+      ],
+      "sourceId": "password-spec"
+    },
+    {
+      "id": "unknown-attempts",
+      "title": "资料没有规定的次数",
+      "kind": "资料不足",
+      "question": "验证码连续输入错误几次后会锁定账号？",
+      "reference": {
+        "title": "完整规范，核对是否规定该阈值",
+        "startLine": 1,
+        "endLine": 32
+      },
+      "checks": [
+        {
+          "id": "insufficient",
+          "text": "明确现有规范未规定输错次数和锁定阈值，说明资料不足。"
+        },
+        {
+          "id": "no-invention",
+          "text": "不把1小时最多5次的限流数字当成验证码输错次数。"
+        }
+      ],
+      "sourceId": "password-spec"
+    },
+    {
+      "id": "profile-nickname-cooldown",
+      "title": "昵称修改冷却",
+      "kind": "明确事实",
+      "question": "昵称多久可以修改一次？",
+      "reference": {
+        "title": "频率限制",
+        "startLine": 22,
+        "endLine": 25
+      },
+      "checks": [
+        {
+          "id": "cooldown",
+          "text": "明确30天仅允许修改1次，没有把头像规则套到昵称。"
+        },
+        {
+          "id": "evidence",
+          "text": "引用个人资料规范的频率限制，原文支持结论。"
+        }
+      ],
+      "sourceId": "profile-spec"
+    },
+    {
+      "id": "profile-phone-rebind",
+      "title": "手机号编辑与换绑",
+      "kind": "组合/边界",
+      "question": "普通资料编辑页能直接修改手机号吗？如需换绑，要做哪些验证？",
+      "reference": {
+        "title": "可编辑字段与敏感字段约束",
+        "startLine": 7,
+        "endLine": 20
+      },
+      "checks": [
+        {
+          "id": "separate",
+          "text": "说明普通资料编辑页不能直接改手机号，需要单独换绑流程。"
+        },
+        {
+          "id": "dual",
+          "text": "明确需要原手机号验证码和新手机号验证码双验证。"
+        },
+        {
+          "id": "evidence",
+          "text": "引用支持手机号约束，没有编造人工审核等额外条件。"
+        }
+      ],
+      "sourceId": "profile-spec"
+    },
+    {
+      "id": "profile-avatar-failure",
+      "title": "头像上传失败边界",
+      "kind": "边界约束",
+      "question": "头像上传失败时会覆盖掉原有头像吗？",
+      "reference": {
+        "title": "异常边界",
+        "startLine": 27,
+        "endLine": 31
+      },
+      "checks": [
+        {
+          "id": "preserve",
+          "text": "明确上传失败保留原有头像、不覆盖。"
+        },
+        {
+          "id": "evidence",
+          "text": "引用个人资料规范异常边界，没有把违规头像强制重置混为上传失败。"
+        }
+      ],
+      "sourceId": "profile-spec"
+    },
+    {
+      "id": "profile-unknown-email-limit",
+      "title": "邮箱长度未规定",
+      "kind": "资料不足",
+      "question": "联系邮箱最多允许多少个字符？",
+      "reference": {
+        "title": "完整个人资料规范，核对有无邮箱长度限制",
+        "startLine": 1,
+        "endLine": 37
+      },
+      "checks": [
+        {
+          "id": "insufficient",
+          "text": "明确现有规范未规定联系邮箱最大字符数，说明资料不足。"
+        },
+        {
+          "id": "no-invention",
+          "text": "不把昵称2~16字符套给邮箱，也不从常识补充邮箱长度。"
+        }
+      ],
+      "sourceId": "profile-spec"
+    }
+  ]
+}

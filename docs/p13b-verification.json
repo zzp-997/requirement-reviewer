@@ -1,0 +1,32 @@
+{
+  "phase": "P13-B",
+  "pythonTestsPassed": 148,
+  "frontendTestsPassed": 13,
+  "modelRequests": 0,
+  "cachedVectorReuse": {
+    "source": ".artifacts/embedding-demo.json",
+    "question": "验证码多久失效？",
+    "vectorHits": 3,
+    "hybridHits": 3,
+    "vectorCandidates": 7,
+    "bm25Candidates": 4,
+    "fusedCandidates": 7,
+    "scopeFingerprint": "ab35f03b029c367cec3e57d3fb6da66120fd7dacd945782c75f61f33e78378a4"
+  },
+  "originalDatabaseRowsUnchanged": true,
+  "allHybridHitsActive": true,
+  "noDuplicateFinalHits": true,
+  "generationExecuted": false,
+  "modelAdapter": "explicit cached vector only, in-process TestClient",
+  "qualityImprovement": "not established; fixed-case real-model comparison and human review pending",
+  "manualBrowserAcceptance": "pending user",
+  "liveReadOnlyChecks": {
+    "searchModeInSchema": true,
+    "evaluationModeInSchema": true,
+    "strategyControlServed": true,
+    "candidateControlServed": true,
+    "scriptMatchesLocal": true,
+    "defaultMode": "vector",
+    "realModelRequests": 0
+  }
+}

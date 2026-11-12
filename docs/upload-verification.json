@@ -1,0 +1,35 @@
+{
+  "automatedChecksPassed": 74,
+  "newEmbeddingRequests": 0,
+  "newGenerationRequests": 0,
+  "browser": {
+    "multipartUploadVerified": true,
+    "originalCleanedChunksViewsVerified": true,
+    "cleanedOriginalLineMappingVerified": true,
+    "literalHtmlNotRendered": true,
+    "invalidOverlapFeedbackVerified": true,
+    "draftAndParametersRestoredAfterRefresh": true,
+    "responsiveWidthsVerified": [
+      390,
+      1280
+    ]
+  },
+  "demonstration": {
+    "fileName": "上传预览演示.md",
+    "originalChars": 609,
+    "cleanedChars": 604,
+    "defaultChunks": 4,
+    "changedChunks": 9,
+    "changedChunkSize": 100,
+    "changedOverlap": 20,
+    "originalBytesUnchanged": true,
+    "indexed": false
+  },
+  "existingKnowledge": {
+    "chunkCount": 6,
+    "manualCasesPassed": 5,
+    "sourceHashMatchesOriginalSnapshot": true
+  },
+  "scope": "preview only; no embedding, database write, or document update workflow",
+  "screenshot": "docs/upload-preview.png"
+}

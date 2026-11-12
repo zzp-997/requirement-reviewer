@@ -1,0 +1,35 @@
+{
+  "automatedChecksPassed": 42,
+  "liveProbe": {
+    "apiStatus": 200,
+    "retrievalCompleted": true,
+    "modelRequestsAttempted": 1,
+    "diagnostic": {
+      "startedAt": "2026-11-05T11:09:48.920924+00:00",
+      "elapsedMs": 267,
+      "outcome": "success",
+      "httpStatus": 200,
+      "providerCode": null,
+      "requestId": "02179387698908723c5b6bc0dca724893eb7d2b1f969c7cb6da14",
+      "logId": null,
+      "requestFingerprint": "182abab3f350065d366c6a2ffd474796c48fb369d88d1db80032165431b47d8c",
+      "model": "doubao-embedding-vision",
+      "dimensions": 1024,
+      "automaticRetries": 0,
+      "actualModel": "doubao-embedding-vision-251215"
+    },
+    "message": null,
+    "hitCount": 3,
+    "topHeading": [
+      "找回密码规范",
+      "3. 验证码规则"
+    ],
+    "topSimilarity": 0.6189015264772378,
+    "totalTokens": 31
+  },
+  "automaticRetries": 0,
+  "cliAggregateDiagnosticsAvailable": false,
+  "cliFailure": "CredentialInvalid during auth status; model diagnostics not executed",
+  "conclusion": "one real retrieval succeeded with existing configuration; intermittent failure root cause remains unknown",
+  "sourceHashMatchesOriginalSnapshot": true
+}

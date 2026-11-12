@@ -1,0 +1,132 @@
+{
+  "phase": "P16",
+  "date": "2026-11-09",
+  "planVersion": "plan-v1.19",
+  "status": "completed_for_local_single_process_rerank_disabled_scope",
+  "baselineStatus": "passed_with_notes",
+  "baselineErrors": [],
+  "retainedNotes": [
+    {
+      "section": "local-cache",
+      "id": "not-registered",
+      "message": "存在未关联当前数据库的本地历史快照；仅保留并报告，不当成生效规范或脏数据删除。"
+    },
+    {
+      "section": "qa",
+      "id": "4e5782c23bbd4addafbbca810ac37498",
+      "message": "历史失败已保留，没有重新执行。"
+    }
+  ],
+  "pythonTestsPassed": 210,
+  "frontendTestsPassed": 34,
+  "targetedAuditorTestsAfterMetadataChange": 9,
+  "javascriptSyntaxChecksPassed": true,
+  "sourceRecovery": {
+    "target": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+    "sourceCopy": "F:/AI/requirement-reviewer-new/.artifacts/uploads/96cb351b936b44319e64a06a8eb483fd/找回密码规范.md",
+    "currentBackup": "F:/AI/requirement-reviewer-new/.artifacts/recovery/p16-source-20261109T082001Z-65d9062a/current-47-lines.md",
+    "verifiedOriginalBackup": "F:/AI/requirement-reviewer-new/.artifacts/recovery/p16-source-20261109T082001Z-65d9062a/verified-v1-32-lines.md",
+    "beforeHash": "17e67ad38d33f7fcb81ff8d5dc9ce7647b87b8f3ccfc6d0b0a69f670265e9a30",
+    "restoredHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+    "databaseFingerprintBefore": "674ab239a97bc69df06639181563e516d17f326bad11f5fe57e3b3bb8928c0e9",
+    "reason": "Restore pinned historical v1 source; preserve newer text byte-for-byte.",
+    "reversible": true,
+    "status": "restored_and_verified",
+    "modelRequests": 0,
+    "generationRequests": 0,
+    "rerankRequests": 0,
+    "onlyExpectedSourceFileChanged": true,
+    "databaseUnchanged": true,
+    "completedAt": "2026-11-09T08:20:01.906543+00:00",
+    "backupHashVerified": true
+  },
+  "databaseTableCounts": {
+    "documents": 5,
+    "document_versions": 8,
+    "active_document_versions": 5,
+    "embedding_sets": 8,
+    "document_chunks": 58
+  },
+  "allEightVersionSourcesAndCacheVectorsValid": true,
+  "savedQaRecordCount": 13,
+  "completedQaCitationsValid": true,
+  "savedHumanPasses": 4,
+  "isolatedLifecycle": {
+    "phase": "P16 isolated PostgreSQL journey",
+    "realModelRequests": 0,
+    "cloudTransport": "MockTransport only",
+    "database": "actual local PostgreSQL + pgvector, session-local temporary tables",
+    "checks": {
+      "upload_preview_free_and_repeat_ingestion_free": true,
+      "publish_v2_keeps_v1_and_blocks_old_review_without_model": true,
+      "qa_reads_published_version_with_pgvector_and_bound_citation": true,
+      "failed_publication_keeps_pointer_and_retry_reuses_vectors": true,
+      "disable_restore_preserves_pointer_and_history_is_readable": true,
+      "fresh_app_replays_review_and_manual_record_without_regeneration": true
+    },
+    "mockEmbeddingRequests": 6,
+    "mockGenerationRequests": 2,
+    "sqlStatementsThroughTemporaryCursor": 311,
+    "temporaryTablesRemovedOnDisconnect": true,
+    "productionDatabaseFingerprintUnchanged": true,
+    "productionRecordFilesUnchanged": true,
+    "newUserManualPassesWritten": 0,
+    "semanticQualityClaim": "none; real four-case user acceptance is separate"
+  },
+  "actualRuntimeRestart": {
+    "phase": "P16 actual Uvicorn restart",
+    "actualServiceStoppedAndRestarted": true,
+    "httpGetChecksBeforeAndAfter": 30,
+    "allRegisteredSourcesReadable": 8,
+    "disabledHistoricalPasswordV1Readable": true,
+    "savedHumanPassCount": 4,
+    "sameHttpResponsesAfterRestart": true,
+    "sameCachedVectorRetrievalAfterRestart": true,
+    "retrievalProbe": "existing document vector, real pgvector; validates engine/filter, not fresh question quality",
+    "productionDatabaseFingerprintUnchanged": true,
+    "productionRecordFilesUnchanged": true,
+    "realModelRequests": 0,
+    "rerankEnabled": false,
+    "newHumanVerdictsWritten": 0
+  },
+  "browserReload": {
+    "phase": "P16 history after restart",
+    "date": "2026-11-09",
+    "realSavedRecordsOpened": 3,
+    "allBrowserRequestsGet": true,
+    "realModelRequestsThisRun": 0,
+    "existingReviewFilesUnchanged": true,
+    "savedVerdictsDisplayed": true,
+    "unreviewedNotPreapproved": true,
+    "selectedRecordRestoredAfterReload": true,
+    "runtimeErrors": [],
+    "userVisualAcceptance": "not newly assigned; existing four-case human acceptance preserved"
+  },
+  "savedCaseRetrievalMetrics": {
+    "positiveCaseCount": 3,
+    "hitAt3": 1,
+    "meanReciprocalRank": 1
+  },
+  "assistantRealEmbeddingRequests": 0,
+  "assistantRealGenerationRequests": 0,
+  "assistantRealRerankRequests": 0,
+  "newlyWrittenRealHumanVerdicts": 0,
+  "rerankEnabled": false,
+  "originalDatabaseFingerprintUnchanged": true,
+  "protectedFileChangeScope": "Only restored historical knowledge/找回密码规范.md; newer bytes backed up. Uploads, vectors, version pointers/statuses and original QA/review/human records preserved.",
+  "evidence": {
+    "baseline": ".artifacts/acceptance/p16-final-baseline-v2.json",
+    "recovery": "docs/p16b-source-recovery.json",
+    "lifecycle": "docs/p16-isolated-journey-verification.json",
+    "runtime": "docs/p16-runtime-verification.json",
+    "browser": "docs/p16-browser-verification.json",
+    "metrics": "docs/p16-saved-case-metrics.json",
+    "previousFailedBaseline": ".artifacts/acceptance/p16a-final-baseline.json"
+  },
+  "limits": [
+    "Live rerank validation deferred until a model is available; remains disabled.",
+    "No fresh cloud quality retest; preserved human acceptance covers four profile-v1 examples only.",
+    "Empty-database first-document UI bootstrap, additional formats, multi-instance coordination and production deployment remain outside this acceptance scope."
+  ],
+  "nextStep": "Current acceptance part is complete. Normal use; expand quality cases against real new requirements when requested."
+}

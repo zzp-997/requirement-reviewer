@@ -1,0 +1,29 @@
+{
+  "name": "requirement-reviewer-new",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "rag:preview": "node scripts/python.mjs -m backend.rag.preview",
+    "rag:embed": "node scripts/python.mjs -m backend.rag.embedding_demo",
+    "rag:store": "node scripts/python.mjs -m backend.rag.store_demo",
+    "pg:setup": "node scripts/python.mjs -m backend.rag.local_postgres setup",
+    "pg:start": "node scripts/python.mjs -m backend.rag.local_postgres start",
+    "pg:stop": "node scripts/python.mjs -m backend.rag.local_postgres stop",
+    "pg:status": "node scripts/python.mjs -m backend.rag.local_postgres status",
+    "rag:query": "node scripts/python.mjs -m backend.rag.retrieval",
+    "rag:rerank": "node scripts/python.mjs -m backend.rag.rerank_demo",
+    "dev": "node scripts/dev.mjs",
+    "rag:catalog": "node scripts/python.mjs -m backend.document_registry",
+    "rag:acceptance": "node scripts/python.mjs -m backend.acceptance",
+    "dev:frontend": "npm --prefix frontend run dev --",
+    "build:frontend": "npm --prefix frontend run build",
+    "preview:frontend": "npm --prefix frontend run preview --",
+    "dev:backend": "node scripts/python.mjs -m uvicorn backend.web:app --host 127.0.0.1 --port 8000",
+    "format:frontend": "npm --prefix frontend run format",
+    "check:frontend": "npm --prefix frontend run check"
+  }
+}

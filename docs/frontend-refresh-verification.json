@@ -1,0 +1,36 @@
+{
+  "step": "P12-B1 frontend draft-list refresh maintenance",
+  "date": "2026-11-06",
+  "frontendTests": {
+    "command": "npm run test:frontend",
+    "passed": 6,
+    "failed": 0,
+    "adapter": "Node VM with isolated DOM and HTTP fixtures; production uploads.js event handlers",
+    "scenarios": [
+      "new preview adds and selects draft",
+      "older history response cannot overwrite newer list",
+      "failed history read retains list, shows error, and does not retry",
+      "ingestion completion refreshes history despite catalog read failure",
+      "resumed polling completion refreshes views using reads only",
+      "workspace entry and window focus refresh history without clearing confirmation"
+    ]
+  },
+  "syntaxChecks": ["frontend/uploads.js", "frontend/app.js", "tests/frontend/uploads.test.mjs"],
+  "readOnlyLiveChecks": {
+    "htmlStatus": 200,
+    "refreshButtonServed": true,
+    "scriptStatus": 200,
+    "servedScriptMatchesLocal": true,
+    "draftApiStatus": 200,
+    "draftCount": 3,
+    "draftNames": ["找回密码规范V2.md", "个人资料编辑规范.md", "上传预览演示.md"],
+    "statusApiStatus": 200,
+    "activeDocumentCount": 2,
+    "activeChunks": 13,
+    "activeNames": ["个人资料编辑规范.md", "找回密码规范V2.md"]
+  },
+  "modelRequests": 0,
+  "realUploadsOrDatabaseWritesByAssistant": 0,
+  "manualBrowserAcceptance": "pending user; no real ingestion executed for this fix",
+  "limitations": "The exact event that caused the user's original stale list was not recorded. Request-order, completion-refresh and silent-error gaps were found and covered; tests use a DOM adapter, not a real browser."
+}

@@ -1,0 +1,24 @@
+{
+  "phase": "P18-B1 preflight",
+  "status": "awaiting_explicit_cloud_send_authorization",
+  "sourceHashesChecked": 5,
+  "targetGroupsChecked": 3,
+  "activeScopeStillMatches": true,
+  "postAttempts": 0,
+  "realEmbeddingRequests": 0,
+  "generationRequests": 0,
+  "rerankRequests": 0,
+  "automaticApprovalReview": "Execution rejected before process start: explicit authorization for two questions and cloud destination required.",
+  "apiGetRequestsThisCheck": 1,
+  "noExecutionMarker": true,
+  "plan": ".artifacts/quality/p18b1/plan.json",
+  "planSha256": "013f6b388af7c3c224bc2a9b713ef52a174bc11801d82d3ab6fc50c05309802c",
+  "newHumanVerdicts": 0,
+  "documentLinksChecked": 95,
+  "dataProtection": {
+    "databaseFingerprint": true,
+    "tableCounts": true,
+    "files": true,
+    "envHash": true
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "date": "2026-11-12",
+  "databaseUnchanged": true,
+  "databaseFingerprint": "7cd5823c48c2d70e4ceaacd3e038c57489b19ce6cb2ed33fecd496ff933c47c9",
+  "tableCounts": {
+    "documents": 6,
+    "document_versions": 9,
+    "active_document_versions": 6,
+    "embedding_sets": 9,
+    "document_chunks": 65
+  },
+  "baselineExistingFilesUnchanged": true,
+  "modifiedOrRemovedFiles": [],
+  "observedAddedFiles": [
+    ".artifacts/reviews/assessment_plans/589eecdbd4bd4743bb9aa37818d97d49.json",
+    ".artifacts/reviews/assessment_plans/c1e40b87856444e19847444a2646282e.json",
+    ".artifacts/reviews/assessment_reviews/589eecdbd4bd4743bb9aa37818d97d49.json",
+    ".artifacts/reviews/assessment_reviews/c1e40b87856444e19847444a2646282e.json",
+    ".artifacts/reviews/assessments/589eecdbd4bd4743bb9aa37818d97d49.json",
+    ".artifacts/reviews/assessments/c1e40b87856444e19847444a2646282e.json",
+    ".artifacts/reviews/plans/589eecdbd4bd4743bb9aa37818d97d49.json",
+    ".artifacts/reviews/plans/c0c73e9330a84c69818878f9a1a5d260.json",
+    ".artifacts/reviews/plans/c1e40b87856444e19847444a2646282e.json",
+    ".artifacts/reviews/runs/589eecdbd4bd4743bb9aa37818d97d49.json",
+    ".artifacts/reviews/runs/c1e40b87856444e19847444a2646282e.json"
+  ],
+  "addedFilesNote": "New review records observed during work; preserved, origin not attributed by this check",
+  "readOnlyTransaction": true,
+  "runtime": {
+    "publicEntry": "http://127.0.0.1:5173",
+    "status": {
+      "configurationReady": true,
+      "defaultSelected": false,
+      "model": "BAAI/bge-reranker-v2-m3",
+      "provider": "siliconflow",
+      "providerLabel": "硅基流动",
+      "enabled": true,
+      "keyConfigured": true,
+      "message": "硅基流动 · BAAI/bge-reranker-v2-m3：已配置，可在混合检索中按需启用；刷新配置不调用模型。",
+      "modelRequests": 0,
+      "rerankRequests": 0,
+      "generationRequests": 0
+    },
+    "statusHttp": 200,
+    "cacheControl": "no-store",
+    "modelCallsFromRead": 0
+  }
+}

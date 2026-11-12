@@ -1,0 +1,19 @@
+{
+  "automatedChecksPassed": 65,
+  "newEmbeddingRequests": 0,
+  "newGenerationRequests": 0,
+  "catalogCases": 5,
+  "productionCasesWithRecords": 1,
+  "productionCasesReviewed": 0,
+  "importedExistingRealAnswer": true,
+  "browser": {
+    "explicitAiAnswerLabel": true,
+    "explicitEvidenceLabel": true,
+    "savedRunReplayVerified": true,
+    "reviewSaveAndReloadVerifiedInIsolatedStore": true,
+    "caseFillWithoutExecutionVerified": true,
+    "mobileNoHorizontalOverflow": true
+  },
+  "remainingLiveQualityCoverage": "other four cases unexecuted; no automatic quality pass",
+  "temporaryVerificationServerStopped": true
+}

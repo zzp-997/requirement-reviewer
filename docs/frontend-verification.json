@@ -1,0 +1,95 @@
+{
+  "phase": "F01 frontend engineering and interaction redesign",
+  "closureDate": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "planVersion": "plan-v1.21",
+  "status": "awaiting_user_visual_review",
+  "implementationAndDeveloperVerificationComplete": true,
+  "stack": {
+    "@radix-ui/react-dialog": "1.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "@playwright/test": "1.65.0",
+    "@tailwindcss/vite": "4.3.5",
+    "@vitejs/plugin-react": "6.3.0",
+    "prettier": "3.9.10",
+    "tailwindcss": "4.3.5",
+    "vite": "8.3.6"
+  },
+  "usesTypeScript": false,
+  "productionBuildPassed": true,
+  "formatCheckPassed": true,
+  "pythonTestsPassedAtRefactorCheckpoint": 210,
+  "frontendLogicTestsPassed": 8,
+  "isolatedBrowserScenariosPassed": 14,
+  "browserRetries": 0,
+  "oldGlobalScriptVmTestsArchived": 34,
+  "oldTestsCountedAsCurrentReactTests": false,
+  "browserDetail": ".artifacts/frontend/browser-results.json",
+  "liveReadOnlyVerification": {
+    "phase": "F01 real saved-data browser verification",
+    "framework": "Vite + React JavaScript + Tailwind CSS + Radix UI",
+    "existingHumanPassCasesOpened": [
+      "supported",
+      "conflict",
+      "uncovered",
+      "missing_condition"
+    ],
+    "selectedRecordRestoredOnReload": true,
+    "originalSourceDialogReadable": true,
+    "desktopViewport": [
+      1440,
+      1000
+    ],
+    "mobileViewport": [
+      390,
+      844
+    ],
+    "mobileOverflow": false,
+    "mobileNavigationWorks": true,
+    "apiRequests": 16,
+    "allApiRequestsGet": true,
+    "runtimeErrors": [],
+    "realModelRequests": 0,
+    "realRecordsWritten": 0,
+    "userVisualAcceptance": "not inferred; developer browser validation only"
+  },
+  "developmentProxyVerification": {
+    "phase": "F01 local Vite proxy",
+    "frontendDevReady": true,
+    "realBackendGetProxyReady": true,
+    "realBm25ProxyRequestCount": 2,
+    "realModelRequests": 0,
+    "recordsWritten": 0,
+    "swaggerProxyReady": true,
+    "directUntrustedOriginRejected": true,
+    "projectEnvDenied": true,
+    "frontend": "Vite React JavaScript Tailwind Radix",
+    "urls": [
+      "http://127.0.0.1:5173",
+      "http://127.0.0.1:8000"
+    ],
+    "devProxyUntrustedOriginRejected": true
+  },
+  "databaseFingerprintBefore": "674ab239a97bc69df06639181563e516d17f326bad11f5fe57e3b3bb8928c0e9",
+  "databaseFingerprintAfter": "674ab239a97bc69df06639181563e516d17f326bad11f5fe57e3b3bb8928c0e9",
+  "productionDatabaseUnchanged": true,
+  "originalSourcesCachesQaReviewsAndHumanRecordsUnchanged": true,
+  "businessApiContractChanged": false,
+  "realEmbeddingRequests": 0,
+  "realGenerationRequests": 0,
+  "realRerankRequests": 0,
+  "newRealHumanVerdictsWritten": 0,
+  "rerankEnabled": false,
+  "sourceBackup": ".artifacts/recovery/frontend-20261109T091558Z",
+  "urls": {
+    "workbench": "http://127.0.0.1:8000",
+    "development": "http://127.0.0.1:5173"
+  },
+  "limits": [
+    "User visual acceptance has not been inferred or saved.",
+    "Mobile check uses a 390px Edge viewport; physical phones and iOS Safari not tested.",
+    "No fresh cloud model quality test; P17/P18 and live rerank remain unstarted/deferred."
+  ],
+  "nextStep": "Free visual/workflow review; address observed UI issues before returning to P17-A."
+}

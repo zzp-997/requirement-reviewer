@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-12",
+  "scope": "offline-mocked-transport",
+  "testsRun": 26,
+  "failures": 0,
+  "errors": 0,
+  "passed": true,
+  "sourceCompilation": "all backend Python files",
+  "realEmbeddingRequests": 0,
+  "realRerankRequests": 0,
+  "realGenerationRequests": 0,
+  "automaticRetries": 0,
+  "coverage": [
+    "SiliconFlow request/response protocol",
+    "five text models",
+    "legacy Jina compatibility",
+    "provider credential isolation",
+    "candidate source/index mapping",
+    "hash/budget/input limits",
+    "HTTP/network/malformed response failures",
+    "zero-call status and pre-embedding rejection",
+    "optional path isolation",
+    "hybrid full pool before Top-K"
+  ],
+  "limitations": [
+    "No quality improvement claim",
+    "Cloud verification recorded separately"
+  ],
+  "temporaryVerificationFilesRemoved": [
+    "check_siliconflow_rerank.py",
+    "siliconflow_live_check.py",
+    "siliconflow-live-plan.json"
+  ],
+  "documentationLinksChecked": 14,
+  "credentialExcludedFromDocumentsAndReports": true,
+  "screenshots": 0,
+  "recordings": 0
+}

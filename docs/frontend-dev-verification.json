@@ -1,0 +1,17 @@
+{
+  "phase": "F01 local Vite proxy",
+  "frontendDevReady": true,
+  "realBackendGetProxyReady": true,
+  "realBm25ProxyRequestCount": 2,
+  "realModelRequests": 0,
+  "recordsWritten": 0,
+  "swaggerProxyReady": true,
+  "directUntrustedOriginRejected": true,
+  "projectEnvDenied": true,
+  "frontend": "Vite React JavaScript Tailwind Radix",
+  "urls": [
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:8000"
+  ],
+  "devProxyUntrustedOriginRejected": true
+}

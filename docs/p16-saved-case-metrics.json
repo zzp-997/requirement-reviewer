@@ -1,0 +1,103 @@
+{
+  "phase": "P16 saved-case evidence summary",
+  "newModelRequests": 0,
+  "source": "Preserved P15 real retrieval and user-reviewed results; no fresh requests or strategy comparison",
+  "positiveCaseCount": 3,
+  "hitAt3": 1,
+  "meanReciprocalRank": 1,
+  "uncoveredExcludedFromPositiveRetrievalMetric": true,
+  "cases": [
+    {
+      "category": "supported",
+      "planId": "2af5b2fd94aa45199888b81d5b2afe46",
+      "expectedEvidence": {
+        "unitId": "U001",
+        "lines": [
+          22,
+          25
+        ]
+      },
+      "expectationBasis": "Existing user-reviewed case and original clause; no new labeling of model quality",
+      "expectedEvidenceRank": 1,
+      "hitAt3": true,
+      "reciprocalRank": 1,
+      "topK": 3,
+      "retrievalMode": "exact-cosine",
+      "storedRetrievalElapsedMs": [
+        1455
+      ],
+      "storedGenerationElapsedMs": 2024,
+      "assessmentPrompt": "review-v1-evidence-bound",
+      "storedActualGenerationModel": "deepseek-v4-1-flash-261017",
+      "existingHumanVerdict": "pass"
+    },
+    {
+      "category": "conflict",
+      "planId": "3d74dc890e8b4f8d8ab3282086390b4f",
+      "expectedEvidence": {
+        "unitId": "U002",
+        "lines": [
+          22,
+          25
+        ]
+      },
+      "expectationBasis": "Existing user-reviewed case and original clause; no new labeling of model quality",
+      "expectedEvidenceRank": 1,
+      "hitAt3": true,
+      "reciprocalRank": 1,
+      "topK": 3,
+      "retrievalMode": "exact-cosine",
+      "storedRetrievalElapsedMs": [
+        1710,
+        1302
+      ],
+      "storedGenerationElapsedMs": 2842,
+      "assessmentPrompt": "review-v1-evidence-bound",
+      "storedActualGenerationModel": "deepseek-v4-1-flash-261017",
+      "existingHumanVerdict": "pass"
+    },
+    {
+      "category": "uncovered",
+      "planId": "b9a82ea63ed4405682c190d442c4a8db",
+      "expectedEvidence": null,
+      "expectationBasis": "Existing user-reviewed case and original clause; no new labeling of model quality",
+      "expectedEvidenceRank": null,
+      "hitAt3": null,
+      "reciprocalRank": null,
+      "topK": 3,
+      "retrievalMode": "exact-cosine",
+      "storedRetrievalElapsedMs": [
+        1401
+      ],
+      "storedGenerationElapsedMs": 2723,
+      "assessmentPrompt": "review-v1-evidence-bound",
+      "storedActualGenerationModel": "deepseek-v4-1-flash-261017",
+      "existingHumanVerdict": "pass"
+    },
+    {
+      "category": "missing_condition",
+      "planId": "2d598f40359a4198997742768937d4e8",
+      "expectedEvidence": {
+        "unitId": "U001",
+        "lines": [
+          17,
+          20
+        ]
+      },
+      "expectationBasis": "Existing user-reviewed case and original clause; no new labeling of model quality",
+      "expectedEvidenceRank": 1,
+      "hitAt3": true,
+      "reciprocalRank": 1,
+      "topK": 3,
+      "retrievalMode": "exact-cosine",
+      "storedRetrievalElapsedMs": [
+        1331
+      ],
+      "storedGenerationElapsedMs": 3153,
+      "assessmentPrompt": "review-v1-evidence-bound",
+      "storedActualGenerationModel": "deepseek-v4-1-flash-261017",
+      "existingHumanVerdict": "pass"
+    }
+  ],
+  "limitation": "Three positive small examples from profile v1; does not establish corpus accuracy, rerank effect, or improvement."
+}

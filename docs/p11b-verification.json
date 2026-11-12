@@ -1,0 +1,27 @@
+{
+  "phase": "P11-B",
+  "status": "completed_for_targeted_cases",
+  "automatedChecksPassed": 100,
+  "promptVersion": "qa-v2-insufficient-branch",
+  "promptSha256": "99fe0993ce1c06b6243932044ae49688bfb8ede6b21eaf507f311c160896699b",
+  "newModelRequests": 0,
+  "previousSuccessfulNewCasesReviewedByUser": 3,
+  "previousRecordsUnchanged": true,
+  "manualChecks": [
+    "profile-unknown-email-limit",
+    "profile-nickname-cooldown"
+  ],
+  "manualBudget": {
+    "embedding": 2,
+    "generation": 2
+  },
+  "effectivenessVerified": false,
+  "manualFollowup": {
+    "reviewedByUser": true,
+    "passedRuns": {
+      "profile-unknown-email-limit": "4e96101ed00f4a78a79c6273ee198e16",
+      "profile-nickname-cooldown": "f025042c6a654cbba49da518d1022c10"
+    },
+    "scope": "two targeted cases only; not a full quality/stability evaluation"
+  }
+}

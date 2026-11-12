@@ -1,0 +1,26 @@
+{
+  "phase": "P15-A",
+  "pythonTestsPassed": 181,
+  "frontendTestsPassed": 19,
+  "realModelRequests": 0,
+  "realEmbeddingRequests": 0,
+  "realGenerationRequests": 0,
+  "realRerankRequests": 0,
+  "serverRerankEnabled": false,
+  "cachedQueryVectorReuse": true,
+  "realRegistryAndPgvectorEvidence": true,
+  "originalDatabaseRowsUnchanged": true,
+  "reviewFixturesIsolated": true,
+  "duplicateAndReplayRequests": 0,
+  "assessmentStatus": "not_assessed",
+  "manualBrowserAcceptance": "pending user",
+  "realNewRequirementEmbedding": "not tested",
+  "liveService": {
+    "pageEntryAndScriptAvailable": true,
+    "reviewRoutesLoaded": true,
+    "emptyPreviewStatus": 400,
+    "emptyPreviewModelRequests": 0,
+    "rerankConfigurationReady": false,
+    "rerankDefaultSelected": false
+  }
+}

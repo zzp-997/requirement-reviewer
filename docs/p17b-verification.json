@@ -1,0 +1,75 @@
+{
+  "phase": "P17-B",
+  "date": "2026-11-10",
+  "timezone": "Asia/Shanghai",
+  "status": "implemented_and_isolated_verified",
+  "scope": "Local single-process MD/TXT first-document publication and explicit failure recovery, vector(1024)",
+  "checks": {
+    "pythonRegressionPassed": 236,
+    "newFirstDocumentChecks": 14,
+    "pythonLog": ".artifacts/logs/p17b-python-final.log",
+    "frontendLogicPassed": 8,
+    "frontendFormatting": "passed",
+    "frontendBuild": "passed",
+    "realPostgresTemporaryTableApiJourney": "docs/p17b-pg-verification.json",
+    "postRestartGetOnlyProbe": "docs/p17b-runtime-verification.json",
+    "dataProtection": ".artifacts/maintenance/p17b-data-protection.json",
+    "browserVisualAcceptance": "left to user; no screenshots or recordings; browser fixture assertion updated but not run"
+  },
+  "behavior": {
+    "freePlanActualModelBeforeFirstValidResponse": null,
+    "actualModelPinnedFromResponse": true,
+    "confirmationBindsPreviewAndServerRequestConfiguration": true,
+    "publicationTransactionIncludes": ["embedding_sets", "document_chunks", "documents", "document_versions", "active_document_versions"],
+    "publicationGuard": "single-process shared ingestion lock plus registry advisory transaction lock",
+    "partialFailureCachesSuccessfulVectors": true,
+    "cacheUsesVerifiedModelAndConfiguration": true,
+    "actualModelChangesRejected": true,
+    "firstFailureBeforeAnyCacheCanUseLaterLibraryOnlyWithMatchingActualModel": true,
+    "stalePreviewOrBudgetRejectedBeforeModelCalls": true,
+    "repeatedConfirmationAndDuplicateUploadReuseDatabase": true,
+    "interruptedRequestCountMayBeUncertain": true,
+    "automaticRetries": false,
+    "initializationOrMigrationFromGet": false,
+    "rerankEnabled": false
+  },
+  "isolatedPostgres": {
+    "temporarySessions": 3,
+    "temporarySessionsClosed": true,
+    "sqlStatements": 541,
+    "mockEmbeddingRequests": 10,
+    "mockGenerationRequests": 2,
+    "scope": "real APIs and pgvector, temporary tables/files, MockTransport model responses",
+    "pointerFailureRollsBackAllFiveTables": true,
+    "completeCacheCanPublishWithZeroAdditionalModelRequests": true,
+    "qaAndReviewEvidenceBindToPublishedV1": true,
+    "firstPublicationRaceRecoveryVerified": true
+  },
+  "realRuntime": {
+    "frontend": "http://127.0.0.1:5173",
+    "apiGetRequestsPerFinalProbe": 9,
+    "originalHumanPassCasesRead": 4,
+    "apiPostRequests": 0,
+    "actualProjectAppRestarted": true,
+    "databaseLeftRunning": true
+  },
+  "realData": {
+    "documents": 5,
+    "versions": 8,
+    "vectors": 58,
+    "activeDocumentsAtFinalProbe": 5,
+    "databaseFingerprint": "d81159bc12b076330d1a904ebfa4d85c9508a2e3fb738c6b522840331f8cf851",
+    "databaseFingerprintAndCountsUnchanged": true,
+    "protectedOriginalFilesUnchanged": true,
+    "serverEnvUnchanged": true,
+    "newRealHumanVerdictsWritten": 0
+  },
+  "realModelRequests": { "embedding": 0, "generation": 0, "rerank": 0 },
+  "limitations": [
+    "No new cloud model quality evaluation or first-library live paid execution",
+    "First-cache restart recovery tested by reconstructing service/application instances over persisted fixture files; real process restart checked the existing real library with GET only",
+    "No multi-instance deployment or distributed cache protocol added",
+    "User paused interface optimization; no new visual acceptance conclusion inferred"
+  ],
+  "nextStep": "P18-A organize existing fixed cases and expected evidence with zero model requests; not started"
+}

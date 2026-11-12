@@ -1,0 +1,27 @@
+{
+  "phase": "P15-B",
+  "pythonTestsPassed": 196,
+  "frontendTestsPassed": 25,
+  "realModelRequests": 0,
+  "realEmbeddingRequests": 0,
+  "realGenerationRequests": 0,
+  "realRerankRequests": 0,
+  "serverRerankEnabled": false,
+  "cachedQueryVectorReuse": true,
+  "realPgvectorEvidenceResolved": true,
+  "evidenceSelected": 3,
+  "promptVersion": "review-v1-evidence-bound",
+  "generationBudget": 1,
+  "generationMaxTokens": 4096,
+  "wrongHashRejectedBeforeGeneration": true,
+  "originalDatabaseRowsUnchanged": true,
+  "realReviewQuality": "not tested",
+  "userManualAcceptance": "pending",
+  "liveService": {
+    "assessmentRoutesLoaded": 3,
+    "pageShows15B": true,
+    "previewAndHumanReviewAvailable": true,
+    "booleanGenerationBudgetRejectedStatus": 422,
+    "rerankDefaultSelected": false
+  }
+}
