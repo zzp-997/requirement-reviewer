@@ -9,7 +9,7 @@ git push origin master
 git push github master
 ```
 
-这两次推送分别执行，不会自动互相同步；任一失败修复后单独重推。GitHub仓库为[zzp-997/requirement-reviewer](https://github.com/zzp-997/requirement-reviewer)，登录及目标仓库权限尚待验证，目前未推送；未提交的本地改动需要先提交才会被推送。新克隆时如仅有Gitee远程，可用`git remote add github https://github.com/zzp-997/requirement-reviewer.git`添加。Vercel目前仍为直接源码部署，尚未绑定GitHub自动部署。
+这两次推送分别执行，不会自动互相同步；任一失败修复后单独重推。GitHub仓库为[zzp-997/requirement-reviewer](https://github.com/zzp-997/requirement-reviewer)，已完成本机登录与首次master同步；未提交的本地改动需要先提交才会被推送。新克隆时如仅有Gitee远程，可用`git remote add github https://github.com/zzp-997/requirement-reviewer.git`添加。本机GitHub代理配置仅保留在.git/config，切换网络/代理端口时按本机情况更新。Vercel目前仍为直接源码部署，尚未绑定GitHub自动部署。
 
 维护记录（plan-v1.55）：已清理旧单次脚本、冗余日志、无引用截图和本地构建产物，见[文件清单](docs/project-cleanup-20261113.json)。源码、规范/历史、恢复包及运行环境保留；需要预览构建时先运行`npm run build:frontend`。本轮没有GitHub推送或云端重新部署。
 
