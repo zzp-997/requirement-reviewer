@@ -7,6 +7,7 @@
     "node": ">=22.18.0"
   },
   "scripts": {
+    "deploy:prepare": "node scripts/prepare-vercel.mjs",
     "rag:preview": "node scripts/python.mjs -m backend.rag.preview",
     "rag:embed": "node scripts/python.mjs -m backend.rag.embedding_demo",
     "rag:store": "node scripts/python.mjs -m backend.rag.store_demo",

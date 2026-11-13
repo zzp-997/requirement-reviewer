@@ -47,7 +47,7 @@ def write_embedding_diagnostic(event):
     try:
         with _LOCK:
             append_json(LOG_PATH, event)
-    except OSError:
+    except (OSError, ValueError):
         logging.getLogger(__name__).warning('本次Embedding诊断日志未能写入，未改变请求结果。')
 
 
@@ -56,5 +56,5 @@ def write_generation_diagnostic(event):
         path = LOG_PATH.with_name('generation-requests.jsonl')
         with _LOCK:
             append_json(path, event)
-    except OSError:
+    except (OSError, ValueError):
         logging.getLogger(__name__).warning('本次生成诊断日志未能写入，未改变请求结果。')

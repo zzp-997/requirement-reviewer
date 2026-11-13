@@ -1,0 +1,142 @@
+{
+  "date": "2026-11-13",
+  "status": "ready-for-manual-preview",
+  "project": "requirement-reviewer",
+  "projectId": "prj_6zwfs4WO9paiNNACs7BjeJA5OC71",
+  "team": "zzp-997s-projects",
+  "teamId": "team_Rv2WOBGGpqzLdqbYgJsZB9D1",
+  "deploymentId": "dpl_2tLnNDZdyxNnNXJj5doUGuxBJeM2",
+  "deploymentUrl": "https://requirement-reviewer-j9a2888f3-zzp-997s-projects.vercel.app",
+  "stableUrl": "https://requirement-reviewer-zzp-997s-projects.vercel.app",
+  "target": "staging",
+  "platformState": "READY",
+  "access": "Vercel Authentication for all deployments",
+  "neonStore": "neon-champagne-village",
+  "databaseRegion": "iad1",
+  "cloudSchemaInitialized": true,
+  "cloudStorage": "postgres",
+  "runtimeChecks": [
+    {
+      "path": "/",
+      "status": 200,
+      "reactRoot": true
+    },
+    {
+      "path": "/api/rag/health",
+      "status": 200,
+      "body": {
+        "ready": true,
+        "storage": "postgres",
+        "modelRequests": 0,
+        "generationRequests": 0,
+        "rerankRequests": 0
+      }
+    },
+    {
+      "path": "/api/rag/setup",
+      "status": 200,
+      "body": {
+        "state": "empty",
+        "ready": false,
+        "message": "还没有规范。上传并发布后即可开始问答与评审。",
+        "documentCount": 0,
+        "versionCount": 0,
+        "activeDocumentCount": 0,
+        "modelRequests": 0,
+        "generationRequests": 0,
+        "rerankRequests": 0
+      }
+    },
+    {
+      "path": "/api/rag/uploads",
+      "status": 200,
+      "body": {
+        "drafts": [],
+        "total": 0
+      }
+    },
+    {
+      "path": "/api/rag/reviews",
+      "status": 200,
+      "body": {
+        "records": [],
+        "total": 0,
+        "unreadableCount": 0,
+        "truncated": false,
+        "modelRequests": 0,
+        "generationRequests": 0,
+        "rerankRequests": 0
+      }
+    },
+    {
+      "path": "/api/rag/rerank/status",
+      "status": 200,
+      "body": {
+        "configurationReady": false,
+        "defaultSelected": false,
+        "model": "BAAI/bge-reranker-v2-m3",
+        "provider": "siliconflow",
+        "providerLabel": "硅基流动",
+        "enabled": true,
+        "keyConfigured": false,
+        "message": "硅基流动 · BAAI/bge-reranker-v2-m3：未配置SILICONFLOW_API_KEY，请在服务端本机.env填写。",
+        "modelRequests": 0,
+        "rerankRequests": 0,
+        "generationRequests": 0
+      }
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/index-0S2jgmOH.js",
+      "status": 200,
+      "hasContent": true,
+      "htmlFallback": false,
+      "cloudWorkspaceText": true
+    },
+    {
+      "path": "/assets/index-CWfThdfk.css",
+      "status": 200,
+      "hasContent": true,
+      "htmlFallback": false
+    }
+  ],
+  "stableHealth": {
+    "url": "https://requirement-reviewer-zzp-997s-projects.vercel.app",
+    "status": 200,
+    "body": {
+      "ready": true,
+      "storage": "postgres",
+      "modelRequests": 0,
+      "generationRequests": 0,
+      "rerankRequests": 0
+    }
+  },
+  "realModelRequests": 0,
+  "onlineVerificationMethods": [
+    "GET"
+  ],
+  "credentialsUploaded": false,
+  "userChoseCredentialSetupLater": true,
+  "localBusinessDataMigrated": false,
+  "cloudKnowledgeState": "empty",
+  "screenshots": 0,
+  "recordings": 0,
+  "limits": [
+    "Model keys not configured; no real QA/review/publication model run",
+    "Local data has not been migrated",
+    "No application multi-user permissions; protected by Vercel account",
+    "Services is Beta",
+    "Single JS bundle remains above 500kB"
+  ],
+  "failedBuildsPreserved": [
+    "dpl_FfXbUsVCickEx3LfJBVg2ESWysyq",
+    "dpl_9NADGCz1P13u8MZCUoWZP8fTdx3q"
+  ],
+  "documentationLinksChecked": 11,
+  "temporaryFilesRemoved": [
+    ".artifacts/maintenance/cloud-check.py",
+    ".artifacts/deployment/source-files.json"
+  ],
+  "sourceManifest": ".artifacts/deployment/source-manifest.json"
+}

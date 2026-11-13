@@ -1,0 +1,19 @@
+{
+  "removed": [
+    ".artifacts/maintenance/knowledge-transfer-check.py",
+    ".artifacts/deployment/source-files.json",
+    ".artifacts/deployment/knowledge-transfer-files.json",
+    ".artifacts/migration/knowledge-20261113/expected-api.json"
+  ],
+  "retainedPrivateRecoveryFiles": [
+    ".artifacts/migration/knowledge-20261113/registered-knowledge.json.gz",
+    ".artifacts/migration/knowledge-20261113/manifest.json",
+    ".artifacts/migration/knowledge-20261113/local-before.json"
+  ],
+  "retainedDeploymentManifests": [
+    ".artifacts/deployment/source-manifest.json",
+    ".artifacts/deployment/knowledge-transfer-manifest.json"
+  ],
+  "businessDataDeleted": false,
+  "credentialsDeleted": false
+}

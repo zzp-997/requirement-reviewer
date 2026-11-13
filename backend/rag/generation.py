@@ -104,7 +104,7 @@ def save_generation_response(record):
     directory = artifact_path('generation')
     try:
         write_json(directory / (uuid4().hex + '.json'), record)
-    except OSError:
+    except (OSError, ValueError):
         # 文件写入失败不触发模型重试，也不把模型成功结果改成失败。
         import logging
         logging.getLogger(__name__).warning('本次生成正文未能保存到本地。')

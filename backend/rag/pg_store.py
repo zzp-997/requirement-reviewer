@@ -124,11 +124,18 @@ class PGVectorStore:
         try:
             kwargs = {} if settings.dsn else dict(host=settings.host, port=settings.port,
                 dbname=settings.database, user=settings.user, password=settings.password)
-            with psycopg.connect(settings.dsn, **kwargs, sslmode=settings.sslmode, connect_timeout=5,
-                                 options='-c statement_timeout=10000 -c lock_timeout=5000') as connection:
+            # Neon transaction poolers reject arbitrary startup options. Keep the
+            # local connection unchanged; hosted connections set transaction GUCs.
+            options = dict(connect_timeout=15, prepare_threshold=None) if settings.dsn else dict(
+                connect_timeout=5, options='-c statement_timeout=10000 -c lock_timeout=5000')
+            with psycopg.connect(settings.dsn, **kwargs, sslmode=settings.sslmode, **options) as connection:
+                if settings.dsn:
+                    connection.execute('SET LOCAL statement_timeout=10000')
+                    connection.execute('SET LOCAL lock_timeout=5000')
                 yield connection
         except psycopg.OperationalError:
-            raise StoreError('无法连接PostgreSQL。请先运行npm run pg:start并核对本机.env配置。') from None
+            raise StoreError('无法连接PostgreSQL。请检查云端数据库连接设置。' if settings.dsn else
+                '无法连接PostgreSQL。请先运行npm run pg:start并核对本机.env配置。') from None
         except psycopg.Error as error:
             code = error.sqlstate or 'unknown'
             raise StoreError(f'PostgreSQL操作未完成（SQLSTATE {code}）；请检查是否已init及扩展权限。') from None

@@ -39,7 +39,7 @@ class KnowledgeSetupService:
                 counts.update({table: connection.execute(
                     f'SELECT count(*) FROM rag_learning.{table}').fetchone()[0] for table in TABLES})
                 if not any(counts.values()):
-                    return result('empty', '还没有规范。先上传首份文档，免费检查原文、分块和入库计划。')
+                    return result('empty', '还没有规范。上传并发布后即可开始问答与评审。')
 
                 # One consistent, read-only database view for the directory and its validated chunks.
                 class BoundStore:

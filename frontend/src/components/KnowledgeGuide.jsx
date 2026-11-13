@@ -3,7 +3,7 @@ import { useWorkbench } from '../lib/context.js';
 import { Button, Notice } from './ui.jsx';
 
 const titles = {
-  database_unavailable: '先连接本机数据库',
+  database_unavailable: '数据库暂未连接',
   storage_uninitialized: '先准备知识库存储',
   empty: '从第一份规范开始',
   all_disabled: '先恢复一份规范',
@@ -51,7 +51,12 @@ export default function KnowledgeGuide() {
         </div>
         {state === 'empty' && <p className="footnote">上传规范后即可开始问答与评审。</p>}
         {state === 'all_disabled' && <p className="footnote">恢复后可继续使用原有规范。</p>}
-        {storageHelp && (
+        {storageHelp && import.meta.env.VITE_WORKSPACE_MODE === 'cloud' && (
+          <p className="mt-4 text-sm">
+            请在部署项目中检查 Neon 数据库连接和服务端环境变量，再重新检查状态。
+          </p>
+        )}
+        {storageHelp && import.meta.env.VITE_WORKSPACE_MODE !== 'cloud' && (
           <div className="mt-4 space-y-2">
             <p>
               在项目终端执行 <code>npm run pg:status</code> 检查，已有数据库未启动时执行{' '}

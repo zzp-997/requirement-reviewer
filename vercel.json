@@ -13,10 +13,12 @@
       "root": ".",
       "framework": "fastapi",
       "entrypoint": "backend.server:app",
+      "installCommand": "pip install -r requirements.txt",
+      "buildCommand": "python -m backend.cloud_setup",
       "functions": {
         "backend/server.py": {
           "maxDuration": 300,
-          "excludeFiles": "{frontend/**,docs/**,scripts/**,.artifacts/**,.tools/**,.venv/**,.agents/**,.cursor/**,knowledge/**,evals/**,node_modules/**}"
+          "excludeFiles": "{frontend/**,docs/**,scripts/**,.artifacts/**,.tools/**,.venv/**,.agents/**,.cursor/**,knowledge/**,evals/**,migration-private/**,node_modules/**}"
         }
       }
     }

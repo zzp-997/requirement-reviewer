@@ -1,0 +1,215 @@
+{
+  "stage": "M01",
+  "date": "2026-11-13",
+  "removedOldFiles": [
+    {
+      "path": ".artifacts/maintenance/delete_duplicate_password_db.py",
+      "bytes": 7361,
+      "sha256": "5e59b02388cd3d24b8b8ad903ed8b1bc55a1a7454613ea8783c6ebbc6d89f1a0"
+    },
+    {
+      "path": ".artifacts/maintenance/disable_duplicate_password.py",
+      "bytes": 4845,
+      "sha256": "faf3758c4498719edd07ab9bbb3b36d6921ba79f8066b216a0581a454e63f57b"
+    },
+    {
+      "path": ".artifacts/maintenance/f02_guard.py",
+      "bytes": 1379,
+      "sha256": "8a7319a120be34e616578e779164ae53a1b40c01584ed3481bca6e227879fd5d"
+    },
+    {
+      "path": ".artifacts/maintenance/p17a_guard.py",
+      "bytes": 1355,
+      "sha256": "9416bf1dad09d9220f0ad9f203f2f494cb3415cb6dcc73dd0c0fc6ebcf13fca3"
+    },
+    {
+      "path": ".artifacts/maintenance/p17b_guard.py",
+      "bytes": 1355,
+      "sha256": "10767d179a1968681d2f09ce72c17e6c7607edc4f0bbd0f079de48d8aa0c4d5e"
+    },
+    {
+      "path": ".artifacts/maintenance/p18a_guard.py",
+      "bytes": 1355,
+      "sha256": "cc3d88c8f22fac57d3cbb89a541c78abd9c6fab639b37d19cb2af4ac1e6355e6"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b1_batch.py",
+      "bytes": 14348,
+      "sha256": "e4acb0eb088a521267401a9d4cb637140559ca067062eb5fb4b5b48bd19f5f1f"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b1_guard.py",
+      "bytes": 1362,
+      "sha256": "177f94eb58bb949000105bda48804b5953b7a289d7e9a6f59b5110ff51c4fd3c"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b2_batch.py",
+      "bytes": 14451,
+      "sha256": "ba5955df6f01ced2cfe78c5a7d295c0f27896e6ce9140d61e179cfffb5bccaaf"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b2_guard.py",
+      "bytes": 1630,
+      "sha256": "67e93c8ce0537fbaf77642da20a13858abac84cc5d435d11eb7572925fd2e14f"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b3_audit.py",
+      "bytes": 15009,
+      "sha256": "ab7869b792753e07e155af0da8828f9e5a0b0a8b8e2d66e1cc49544593545730"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b3_guard.py",
+      "bytes": 1722,
+      "sha256": "b8d7e0ab4e281bbd9c37862cf0125d0fb24b940280612a352398c410b20a2268"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b4_batch.py",
+      "bytes": 12040,
+      "sha256": "6310ac21f9af265e493f7f19baa546f0e51b33ccf06eb56924e7682691ac2263"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b4_guard.py",
+      "bytes": 1814,
+      "sha256": "3c408b41bff0e7ceb82c5acfaa55784d82ddbd37346b57d9df0f5f3d6b8d4f08"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b5_batch.py",
+      "bytes": 11606,
+      "sha256": "3f61da2a3525de070d6be68ed8155a10639816274ca5a784e4b3d80e3f9355d2"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b5_guard.py",
+      "bytes": 2350,
+      "sha256": "84194e433eed4b6ad86d2a3bac772b6296c495df331893d4a057b33ef0f7c54d"
+    },
+    {
+      "path": ".artifacts/maintenance/p18b6_batch.py",
+      "bytes": 7346,
+      "sha256": "b1bacec8af71feaf26ccfd7433ba4842e1ea0ce2a2d948827c98b31e9a680d08"
+    },
+    {
+      "path": ".artifacts/maintenance/p18final_guard.py",
+      "bytes": 2004,
+      "sha256": "0b4cc62b999f28e9d3f941a1a4b71d8d12b8578d58c6c5f1d07dac6fbe88e6d8"
+    },
+    {
+      "path": "docs/answer-preview.jpg",
+      "bytes": 69477,
+      "sha256": "373ac428e3c8d995bf05b3051b43f695933428e8ff47944cd81dbde3469c0b92"
+    },
+    {
+      "path": "docs/cleanup-tests.log",
+      "bytes": 1334,
+      "sha256": "9b60488a64cfeb812aee1fe52ad504c8f8572ae909a81a9c2b85e5c43e834388"
+    },
+    {
+      "path": "docs/embedding-plan-tests.log",
+      "bytes": 3061,
+      "sha256": "9e30fe30a627b9f5a95089dc5741d94a40dbf1c8f7707822f8d33e1e0cc0e101"
+    },
+    {
+      "path": "docs/embedding-tests.log",
+      "bytes": 2763,
+      "sha256": "7b999c4bb275a0fae55e837a866c973132a02e38140c0b4e0c6429f56ed4d73e"
+    },
+    {
+      "path": "docs/ingestion-answer.png",
+      "bytes": 50944,
+      "sha256": "a560b41615981f0c1770c05f59d4e95031188c8f66d45c9d7e9e45e4d05dd6ac"
+    },
+    {
+      "path": "docs/pgvector-install.log",
+      "bytes": 1078,
+      "sha256": "c6c2fc4309476aa95ea7dbe0242c0343e667dfd75db39a38b3afb38f48acd0a1"
+    },
+    {
+      "path": "docs/pgvector-tests.log",
+      "bytes": 3833,
+      "sha256": "d6a0d3ad05dfc04ddf7c39314f9a344a2151eefbbb22a1ffbbf06dfe32d3cdfc"
+    },
+    {
+      "path": "docs/postgres-install.log",
+      "bytes": 3629,
+      "sha256": "87d82937a41590348d966fe2b4b9e12a541f0547cc884016ff334669baf51fdb"
+    },
+    {
+      "path": "docs/postgres-setup.log",
+      "bytes": 197,
+      "sha256": "cc98ca6ea7b2d2260d3f862f12952c6d66632cecad40432b45458229cf7c543f"
+    },
+    {
+      "path": "docs/quality-preview.jpg",
+      "bytes": 73692,
+      "sha256": "4cd14c4e8c164f8090eab166f2ec9402395d43d4bcb101c42b1a3e494f3dc922"
+    },
+    {
+      "path": "docs/workspace-preview.jpg",
+      "bytes": 25829,
+      "sha256": "162b62cce0e0f6670891b7e74552f20363616b12ce967aa614e9b473b4f526bd"
+    },
+    {
+      "path": "frontend/dist/assets/index-0S2jgmOH.js",
+      "bytes": 578889,
+      "sha256": "2142be62e4e816d625988fb9ab2bd8948f7bf080ac58c6a244194c6c7af203ce"
+    },
+    {
+      "path": "frontend/dist/assets/index-CWfThdfk.css",
+      "bytes": 63013,
+      "sha256": "e16d27fc8f4edec635368d9342ac0b45cb863cb31fac03dc6f8bdf9bd59adda8"
+    },
+    {
+      "path": "frontend/dist/favicon.svg",
+      "bytes": 196,
+      "sha256": "012c86a9abdd20387129cd2691a580fdf14db7f8e7640f3bfd1471132e8b06ae"
+    },
+    {
+      "path": "frontend/dist/index.html",
+      "bytes": 617,
+      "sha256": "7d1aa1b6cc0af6e652a0d5dea97e33ce010eb96b958a1486dd287c8ac0c85d9b"
+    },
+    {
+      "path": "frontend/dist/paper-grain.svg",
+      "bytes": 393,
+      "sha256": "ea68f6a204c4377ca01b33a56ec83269b8ece268b9db166b38fdb7e585808c3f"
+    }
+  ],
+  "removedOldFileCount": 34,
+  "removedOldFileBytes": 982277,
+  "removedEmptyDirectories": [
+    "frontend/dist/assets",
+    "frontend/dist",
+    ".artifacts/research/p14a",
+    ".artifacts/research"
+  ],
+  "preserved": [
+    "source standards and vectors",
+    "question/review/human records",
+    "recovery files and migration bundle",
+    ".env and local environments",
+    "historical verification summaries",
+    "active Vite cache"
+  ],
+  "verification": {
+    "databaseUnchanged": true,
+    "protectedBusinessFilesChanged": [],
+    "recoveryFilesChanged": [],
+    "envUnchanged": true,
+    "tableCounts": {
+      "documents": 6,
+      "document_versions": 9,
+      "active_document_versions": 6,
+      "embedding_sets": 9,
+      "document_chunks": 65
+    },
+    "frontendBuildPassed": true,
+    "temporaryBuildFilesRemoved": 5,
+    "oldFilesAbsent": true
+  },
+  "existingBuildWarning": "JS chunk exceeds 500kB; no performance measurement",
+  "githubPushPerformed": false,
+  "cloudRedeployPerformed": false,
+  "modelRequests": 0,
+  "generationRequests": 0,
+  "rerankRequests": 0,
+  "screenshots": 0
+}

@@ -24,6 +24,7 @@ const readRoute = () =>
 const loadStatus = knowledgeApi.status;
 const loadCatalog = knowledgeApi.documents;
 const loadSetup = knowledgeApi.setup;
+const cloudWorkspace = import.meta.env.VITE_WORKSPACE_MODE === 'cloud';
 
 export default function App() {
   const [page, setPage] = useState(readRoute),
@@ -149,9 +150,9 @@ export default function App() {
             </svg>
             <div className="connection">
               <span className={knowledgeReady ? 'status-dot' : 'status-dot offline'} />
-              <span>{knowledgeReady ? '本地知识库已连接' : connectionLabel}</span>
+              <span>{knowledgeReady ? '知识库已连接' : connectionLabel}</span>
             </div>
-            <p>原文与记录保存在本机</p>
+            <p>{cloudWorkspace ? '原文与记录保存在云端' : '原文与记录保存在本机'}</p>
             <button type="button" onClick={() => openGuide()}>
               <Icon name="help" />
               操作指南
@@ -187,7 +188,9 @@ export default function App() {
               >
                 <Icon name="refresh" />
               </Button>
-              <span className="local-badge hidden sm:inline-flex">本地空间</span>
+              <span className="local-badge hidden sm:inline-flex">
+                {cloudWorkspace ? '云端空间' : '本地空间'}
+              </span>
             </div>
           </header>
           <main id="main-content" className="main-content" tabIndex="-1">

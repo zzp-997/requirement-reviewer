@@ -1,0 +1,192 @@
+{
+  "stage": "D01.2",
+  "date": "2026-11-13",
+  "scope": "registered standards, historical versions, stored vectors and original source files only",
+  "excluded": [
+    "upload drafts",
+    "question history",
+    "review history",
+    "human judgments",
+    "model credentials"
+  ],
+  "projectId": "prj_6zwfs4WO9paiNNACs7BjeJA5OC71",
+  "teamId": "team_Rv2WOBGGpqzLdqbYgJsZB9D1",
+  "migrationDeploymentId": "dpl_6bTKXboAVqkPe8YsDbhwMiG7KjoG",
+  "cleanDeploymentId": "dpl_HvnQZh3GiynVb31xn2K8mEmATUk4",
+  "deploymentState": "READY",
+  "target": "staging",
+  "url": "https://requirement-reviewer-zzp-997s-projects.vercel.app",
+  "protection": {
+    "enabled": true,
+    "deploymentType": "all"
+  },
+  "import": {
+    "tableDigest": "d45ce88ebc33f04ace716b0212df3501790ed3f9e8e8b8d1b0a27f8937ce6544",
+    "tableCounts": {
+      "active_document_versions": 6,
+      "document_chunks": 65,
+      "document_versions": 9,
+      "documents": 6,
+      "embedding_sets": 9
+    },
+    "sourceCount": 9,
+    "originalsAndVectorsMatch": true,
+    "modelRequests": 0,
+    "generationRequests": 0,
+    "rerankRequests": 0,
+    "bundleDigest": "2150461cdd0e23c731dcc512f3d3ce3a4570d33e1ff69f4adc8c26681a5ceddb",
+    "reused": false
+  },
+  "allNineSourcesMatch": true,
+  "sourceChecks": [
+    {
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+      "fileHash": "6d014794fdfbba2d406430cc31437284482556124e430b6c3e0b273620d48bac",
+      "sourceTextAndChunkLinesMatch": true
+    },
+    {
+      "source": "F:/AI/requirement-reviewer-new/knowledge/找回密码规范.md",
+      "fileHash": "fcdf816a539ad77c6c3c37d6a399a41bc38b54621af2ffd16da308ef5a46b491",
+      "sourceTextAndChunkLinesMatch": true
+    },
+    {
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/3dcfaaa0121a4cada00ff954976e03cc/上传预览演示.md",
+      "fileHash": "415d4b55e6c7efaee7c04b85921b3eaa0db371f68d1f64a88eb4fc9b62147a84",
+      "sourceTextAndChunkLinesMatch": true
+    },
+    {
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/2d2395095cd44fa5af44370d43fc6c0a/找回密码规范V2.md",
+      "fileHash": "368fb185d4f8b6edfe4713cbf6ad7c21a6fc850d9ab0d50e5380a9ea26f670a7",
+      "sourceTextAndChunkLinesMatch": true
+    },
+    {
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+      "fileHash": "17e67ad38d33f7fcb81ff8d5dc9ce7647b87b8f3ccfc6d0b0a69f670265e9a30",
+      "sourceTextAndChunkLinesMatch": true
+    },
+    {
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/4f2ab380a016488cb6f560c67e0bcb4b/登录功能规范.md",
+      "fileHash": "7808b64a3ca799f00d371637b69aa7f68dbf348c6f97718dc2f5ed714e7f6ae0",
+      "sourceTextAndChunkLinesMatch": true
+    },
+    {
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/dca7e476244e49859f84f720b64fd4c0/注册功能规范.md",
+      "fileHash": "a108781b141e39644b5d29a299baba96f24ef217e8b194387a3f629e1d9b4b28",
+      "sourceTextAndChunkLinesMatch": true
+    },
+    {
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/a5eb938a646741f7b2173e73bcff5715/退出登录规范.md",
+      "fileHash": "4e8e9db39f64502c7b4824663dd6a1765fb4ebc5ef672fdd43299dc9de106bc8",
+      "sourceTextAndChunkLinesMatch": true
+    },
+    {
+      "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/03b6ce76e57d46dda74f2b4467bc465b/大文件上传规范.md",
+      "fileHash": "7871eecdea0840c7d284ecec32afdd873ccff0004ec08f0125842c369c2e49bf",
+      "sourceTextAndChunkLinesMatch": true
+    }
+  ],
+  "finalRegistryMatchesLocal": true,
+  "cleanRuntimeHistoricalSourceReadable": true,
+  "cleanDeploymentSourceFiles": 74,
+  "cleanDeploymentHasTransferPayload": false,
+  "cleanDeploymentHasImportBuildCommand": false,
+  "runtime": {
+    "health": {
+      "ready": true,
+      "storage": "postgres",
+      "modelRequests": 0,
+      "generationRequests": 0,
+      "rerankRequests": 0
+    },
+    "setup": {
+      "state": "ready",
+      "ready": true,
+      "message": "知识库可用。可直接提问或评审需求。",
+      "documentCount": 6,
+      "versionCount": 9,
+      "activeDocumentCount": 6,
+      "modelRequests": 0,
+      "generationRequests": 0,
+      "rerankRequests": 0
+    },
+    "status": {
+      "ready": true,
+      "source": "个人资料编辑规范.md、找回密码规范.md、登录功能规范.md、注册功能规范.md、退出登录规范.md、大文件上传规范.md",
+      "documentCount": 6,
+      "documents": [
+        {
+          "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+          "name": "个人资料编辑规范.md",
+          "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/1bd5e16317ce46588153437461bc08b6/个人资料编辑规范.md",
+          "chunkCount": 7,
+          "documentId": "c70f9747-9a0e-42d6-a686-43bb4ad24265",
+          "versionId": "8ecf79e0-1726-4fb4-bf4c-02dc9253ddf3",
+          "versionNumber": 1
+        },
+        {
+          "datasetId": "76b0675e8977d167f7e62feca1c5b0c6575ffdddd708c79fe22ae3e1b612b840",
+          "name": "找回密码规范.md",
+          "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/279abcde17964df68d550bea8d814d96/找回密码规范.md",
+          "chunkCount": 8,
+          "documentId": "d20336fc-b4bb-4404-b91e-2f0aa2d8363f",
+          "versionId": "e64e441f-5fbe-4953-b101-b03daec87232",
+          "versionNumber": 4
+        },
+        {
+          "datasetId": "19dfa045386787bdf318e49be6f789df6820af3cff9b156d0b8af3d0e361b35d",
+          "name": "登录功能规范.md",
+          "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/4f2ab380a016488cb6f560c67e0bcb4b/登录功能规范.md",
+          "chunkCount": 9,
+          "documentId": "b3f913c9-b2b4-47fd-889a-c1a696c8155f",
+          "versionId": "18c4f49d-ffa4-487c-8b06-a8d834f7a9f2",
+          "versionNumber": 1
+        },
+        {
+          "datasetId": "ea556aa31818cbd41e35a42e80f59c510402b5bc4a938590abda5d923c1cc478",
+          "name": "注册功能规范.md",
+          "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/dca7e476244e49859f84f720b64fd4c0/注册功能规范.md",
+          "chunkCount": 8,
+          "documentId": "a9ad76c4-0ede-4b0d-b339-7b19a3b1a62b",
+          "versionId": "0beb6f1f-0954-4b63-bb59-3736179b6b4d",
+          "versionNumber": 1
+        },
+        {
+          "datasetId": "1ed4d529e9a691355e5202302550f602fb635e0ef95a1029d7fcf97971ccd227",
+          "name": "退出登录规范.md",
+          "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/a5eb938a646741f7b2173e73bcff5715/退出登录规范.md",
+          "chunkCount": 5,
+          "documentId": "58065eaa-e05d-48fc-adcc-71e02e4c890b",
+          "versionId": "4bd55993-c32a-4b4c-948b-adff42392104",
+          "versionNumber": 1
+        },
+        {
+          "datasetId": "892a1c3f348b3ad9adafe4d4fd0aa0c0cfcb0653913b1218197240b261ab33df",
+          "name": "大文件上传规范.md",
+          "source": "F:/AI/requirement-reviewer-new/.artifacts/uploads/03b6ce76e57d46dda74f2b4467bc465b/大文件上传规范.md",
+          "chunkCount": 7,
+          "documentId": "9c5b2714-aa96-40d0-91a0-362b40031907",
+          "versionId": "94acc0e7-e51a-4982-87dd-f45092cf9406",
+          "versionNumber": 1
+        }
+      ],
+      "chunkCount": 44,
+      "dimensions": 1024,
+      "model": "doubao-embedding-vision-251215",
+      "store": "PostgreSQL + pgvector",
+      "datasetId": "25469907c04730b892a3b3d13a8d14db3c55224287abee99b9b3fad324d97f68",
+      "retrievalUsesRegistry": true
+    },
+    "uploadsTotal": 0,
+    "reviewsTotal": 0
+  },
+  "modelRequests": 0,
+  "generationRequests": 0,
+  "rerankRequests": 0,
+  "screenshots": 0,
+  "limitations": [
+    "No live cloud model authentication, quota or quality test",
+    "Manual UI acceptance pending",
+    "Preview and production Neon integration currently shares one resource",
+    "Private migration deployment source remains under team protection; final deployment contains no migration payload"
+  ]
+}

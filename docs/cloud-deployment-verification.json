@@ -1,0 +1,38 @@
+{
+  "date": "2026-11-12",
+  "status": "passed",
+  "checks": [
+    "Additive vector, version and durable-file schemas initialize in an isolated schema",
+    "Durable byte/JSON writes, exclusive create, directory listing, append and traversal checks",
+    "Separate application instances contend on transaction advisory locks",
+    "Uploads and original source hashes survive store recreation with stable cloud source IDs",
+    "First publication commits pgvector/version/source and reuses durable checkpoints without re-embedding",
+    "Requirement plans, retrieval, assessment and human history persist across service recreation",
+    "An empty cloud quality catalog is valid and saved evaluation records are durable",
+    "Cloud health, source/read APIs and HTTPS same-origin validation work with isolated durable records",
+    "Default local storage remains local and writes atomically",
+    "Original local knowledge/version/vector database and existing source/history files remain unchanged"
+  ],
+  "checkCount": 10,
+  "transport": "mocked",
+  "realModelRequests": 0,
+  "realCloudWrites": 0,
+  "isolatedSchemaRemoved": true,
+  "localDatabaseUnchanged": true,
+  "existingBusinessFilesUnchanged": true,
+  "localTableCounts": {
+    "documents": 6,
+    "document_versions": 9,
+    "active_document_versions": 6,
+    "embedding_sets": 9,
+    "document_chunks": 65
+  },
+  "screenshots": 0,
+  "recordings": 0,
+  "finalPythonCompilation": "passed",
+  "frontendCloudBuild": "passed",
+  "frontendFormat": "passed",
+  "diagnosticStorageFailureDoesNotRetryOrAlterModelOutcome": true,
+  "localDatabaseFingerprint": "7cd5823c48c2d70e4ceaacd3e038c57489b19ce6cb2ed33fecd496ff933c47c9",
+  "observedNewFiles": []
+}

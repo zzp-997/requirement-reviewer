@@ -1,0 +1,25 @@
+{
+  "passed": 15,
+  "checks": [
+    "registered scope and stored float32 vectors validate",
+    "bundle digest rejects before database access",
+    "source corruption blocked",
+    "invalid vector dimensions blocked",
+    "non-original path blocked",
+    "failure after table inserts rolls back",
+    "failed import leaves destination empty",
+    "atomic import verifies all rows vectors metadata pointers timestamps and source bytes",
+    "same bundle is idempotent and verifies persisted data",
+    "nonempty destination never overwritten",
+    "legacy Windows sources load via private cloud storage with original identities",
+    "all historical registry snapshots remain readable",
+    "rollback refuses post-import history",
+    "explicit unchanged rollback restores empty destination",
+    "reimport after isolated rollback succeeds"
+  ],
+  "isolatedSchemaRemoved": true,
+  "modelRequests": 0,
+  "generationRequests": 0,
+  "rerankRequests": 0,
+  "screenshots": 0
+}
