@@ -75,17 +75,21 @@ async function release() {
     process.env.VERCEL_ORG_ID = teamId;
     process.env.VERCEL_PROJECT_ID = projectId;
     // The CLI streams source files and waits for the protected preview to finish building.
-    const url = vercel('deploy', '--cwd', source, '--target', 'preview', '--yes',
-      '--scope', 'zzp-997s-projects', '--meta', 'releaseCommit=' + commit);
-    const hostname = new URL(url).hostname;
-    const deployment = api(endpoint + hostname);
+    const result = JSON.parse(vercel('deploy', '--cwd', source, '--environment', 'preview', '--yes', '--format', 'json',
+      '--scope', 'zzp-997s-projects', '--meta', 'releaseCommit=' + commit));
+    const created = result.deployment ?? result;
+    const deployment = api(endpoint + created.id);
     if (deployment.projectId !== projectId || deployment.readyState !== 'READY' ||
         deployment.meta?.releaseCommit !== commit) throw Error('新部署的状态或提交号不匹配。');
     id = deployment.id;
     console.log('部署已就绪：' + id);
-    vercel('alias', 'set', hostname, host, '--scope', 'zzp-997s-projects');
+    vercel('alias', 'set', deployment.url, host, '--scope', 'zzp-997s-projects');
   } finally {
-    fs.rmSync(temp, { recursive: true, force: true });
+    try {
+      fs.rmSync(temp, { recursive: true, force: true, maxRetries: 6, retryDelay: 200 });
+    } catch (error) {
+      console.warn('临时发布目录待清理：' + temp + ' (' + error.code + ')');
+    }
   }
   for (let attempt = 0; attempt < 12; attempt++) {
     const stable = api(endpoint + host);
