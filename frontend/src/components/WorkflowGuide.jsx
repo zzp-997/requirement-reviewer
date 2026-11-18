@@ -96,10 +96,10 @@ export default function WorkflowGuide({ open, onOpenChange, initialStep = 0 }) {
               key={item.title}
               aria-current={step === index ? 'step' : undefined}
               onClick={() => setStep(index)}
-              className={`flex min-h-14 items-center gap-3 rounded-md border px-3 py-3 text-left text-xs transition-colors duration-150 ${step === index ? 'border-line bg-surface text-ink shadow-sm' : 'border-transparent text-muted hover:bg-mist'}`}
+              className={`flex min-h-14 items-center gap-3 rounded-paper border px-3 py-3 text-left text-xs transition-colors duration-150 ${step === index ? 'border-ink/50 bg-mist/50 text-ink' : 'border-transparent text-muted hover:bg-mist'}`}
             >
               <span
-                className={`grid size-7 shrink-0 place-items-center rounded-full text-xs tabular-nums ${step === index ? 'bg-ink text-surface' : 'border border-line'}`}
+                className={`grid size-7 shrink-0 place-items-center rounded-full font-mono text-xs tabular-nums ${step === index ? 'bg-ink text-paper' : 'border border-line'}`}
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
@@ -116,7 +116,7 @@ export default function WorkflowGuide({ open, onOpenChange, initialStep = 0 }) {
         </nav>
         <div className="min-w-0 p-5 sm:p-7">
           <ContentTransition value={step}>
-            <span className="mb-5 inline-flex size-11 items-center justify-center rounded-lg border border-line bg-paper text-ink">
+            <span className="mb-5 inline-flex size-11 items-center justify-center rounded-paper border border-line bg-paper text-ink">
               <Icon name={current.icon} className="guide-icon" />
             </span>
             <h3 className="mb-3 text-lg font-semibold">{current.heading}</h3>
@@ -124,7 +124,9 @@ export default function WorkflowGuide({ open, onOpenChange, initialStep = 0 }) {
             <ol className="space-y-3 text-sm leading-7 text-body">
               {current.actions.map((action, index) => (
                 <li key={action} className="flex gap-3">
-                  <span className="shrink-0 text-xs leading-7 text-muted">{index + 1}.</span>
+                  <span className="shrink-0 font-mono text-xs leading-7 text-muted">
+                    {index + 1}.
+                  </span>
                   <span>{action}</span>
                 </li>
               ))}

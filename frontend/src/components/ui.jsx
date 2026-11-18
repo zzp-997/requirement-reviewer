@@ -14,6 +14,7 @@ import {
   History,
   BookOpen,
   Library,
+  TriangleAlert,
 } from 'lucide-react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { cloneElement, isValidElement, useEffect, useId, useRef, useState } from 'react';
@@ -90,7 +91,28 @@ export function Button({
     </button>
   );
 }
+// Page-level actions share one visual treatment; their behavior stays with each page.
+export function PageAction({ children, ...props }) {
+  return (
+    <Button {...props} variant="page">
+      {children}
+    </Button>
+  );
+}
 export function Badge({ children, tone = 'neutral' }) {
+  const { movement, duration } = useInteractionMotion();
+  if (tone === 'confirmed') {
+    return (
+      <motion.span
+        className="badge badge-confirmed"
+        initial={movement ? { scale: 1.13, rotate: -3, opacity: 0.5 } : false}
+        animate={{ scale: 1, rotate: 0, opacity: 1 }}
+        transition={{ duration: duration(0.24), ease: [0.2, 1.5, 0.35, 1] }}
+      >
+        {children}
+      </motion.span>
+    );
+  }
   return <span className={`badge badge-${tone}`}>{children}</span>;
 }
 export function Notice({ children, tone = 'neutral', ...props }) {
@@ -100,6 +122,7 @@ export function Notice({ children, tone = 'neutral', ...props }) {
       role={tone === 'danger' ? 'alert' : 'status'}
       {...props}
     >
+      {tone === 'danger' && <TriangleAlert className="notice-alert-icon" aria-hidden="true" />}
       {children}
     </div>
   );
@@ -113,7 +136,10 @@ export function Field({ label, children, hint }) {
         {label}
       </label>
       {isValidElement(children)
-        ? cloneElement(children, { id, ...(hint ? { 'aria-describedby': `${id}-hint` } : {}) })
+        ? cloneElement(children, {
+            id,
+            ...(hint ? { 'aria-describedby': `${id}-hint` } : {}),
+          })
         : children}
       {hint && <small id={`${id}-hint`}>{hint}</small>}
     </div>
@@ -153,7 +179,9 @@ export function Steps({ labels, current = 0, reached = current, onSelect, disabl
     <ol
       className="steps"
       aria-label="操作步骤"
-      style={{ gridTemplateColumns: `repeat(${Math.max(1, labels.length)}, minmax(0, 1fr))` }}
+      style={{
+        gridTemplateColumns: `repeat(${Math.max(1, labels.length)}, minmax(0, 1fr))`,
+      }}
     >
       {labels.map((label, i) => {
         const selected = i === active;
@@ -185,7 +213,7 @@ export function Steps({ labels, current = 0, reached = current, onSelect, disabl
             {onSelect ? (
               <button
                 type="button"
-                className="relative z-2 flex w-full min-w-0 flex-col items-center gap-1.5 rounded disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                className="relative z-2 flex w-full min-w-0 flex-col items-center gap-1.5 rounded-paper disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
                 disabled={disabled || i > reached}
                 aria-current={selected ? 'step' : undefined}
                 onClick={() => onSelect(i)}
@@ -281,10 +309,16 @@ export function Modal({ open, onOpenChange, title, description, children, classN
                     x: drawer && moveOnExit ? '-100%' : 0,
                     y: !drawer && moveOnExit ? 6 : 0,
                     scale: !drawer && moveOnExit ? 0.97 : 1,
-                    transition: { duration: exitDuration, ease: drawer ? drawerEase : easeOut },
+                    transition: {
+                      duration: exitDuration,
+                      ease: drawer ? drawerEase : easeOut,
+                    },
                   }),
                 }}
-                transition={{ duration: duration(0.22), ease: drawer ? drawerEase : easeOut }}
+                transition={{
+                  duration: duration(0.22),
+                  ease: drawer ? drawerEase : easeOut,
+                }}
               >
                 <div className="modal-heading">
                   <div>

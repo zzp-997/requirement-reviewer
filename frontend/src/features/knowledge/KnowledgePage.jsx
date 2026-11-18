@@ -1,3 +1,4 @@
+import PageHeading from '../../components/PageHeading.jsx';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { download, fileName } from '../../lib/api.js';
 import { knowledgeApi, uploadApi } from '../../lib/services.js';
@@ -10,6 +11,7 @@ import {
   SelectOption,
   Badge,
   Button,
+  PageAction,
   Confirm,
   Details,
   Empty,
@@ -217,16 +219,17 @@ export default function KnowledgePage({ active, intent }) {
     pageCount = Math.max(1, Math.ceil(rows.length / perPage));
   return (
     <div className="page-stack">
-      <div className="page-heading">
-        <div>
-          <h1>规范管理</h1>
-          <p>维护当前依据，保留每个历史版本。</p>
-        </div>
-        <Button variant="primary" onClick={() => startUpload()} disabled={!!task.busy}>
+      <PageHeading
+        number="03"
+        english="DOCUMENT LIBRARY"
+        title="规范管理"
+        description="维护当前依据，保留每个历史版本。"
+      >
+        <PageAction onClick={() => startUpload()} disabled={!!task.busy}>
           <Icon name="plus" />
           上传规范
-        </Button>
-      </div>
+        </PageAction>
+      </PageHeading>
       <AnimatedTabs
         label="规范管理视图"
         value={tab}
@@ -496,7 +499,7 @@ export default function KnowledgePage({ active, intent }) {
                     <Panel
                       title={preview.fileName}
                       action={
-                        <Badge tone={plan?.indexed ? 'success' : 'neutral'}>
+                        <Badge tone={plan?.indexed ? 'confirmed' : 'neutral'}>
                           {plan?.indexed ? '已发布' : '待发布'}
                         </Badge>
                       }

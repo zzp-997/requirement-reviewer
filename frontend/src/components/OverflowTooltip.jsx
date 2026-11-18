@@ -64,7 +64,7 @@ export default function OverflowTooltip({ text, disabled = false, side = 'top', 
             initial={{ opacity: 0, scale: movement ? 0.97 : 1 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: duration(0.14), ease: easeOut }}
-            className="z-[80] max-w-[min(340px,calc(100vw-24px))] origin-[var(--radix-tooltip-content-transform-origin)] rounded-md bg-ink px-2.5 py-2 text-xs font-medium leading-5 text-surface shadow-md whitespace-normal wrap-anywhere"
+            className="z-[80] max-w-[min(340px,calc(100vw-24px))] origin-[var(--radix-tooltip-content-transform-origin)] rounded-paper bg-ink px-2.5 py-2 text-xs font-medium leading-5 text-paper shadow-ink-float whitespace-normal wrap-anywhere"
           >
             {text}
             <Tooltip.Arrow className="fill-ink" width={8} height={4} />

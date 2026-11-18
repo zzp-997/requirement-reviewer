@@ -1,3 +1,4 @@
+import PageHeading from '../../components/PageHeading.jsx';
 import { useEffect, useState } from 'react';
 import { questionApi } from '../../lib/services.js';
 import { useResource } from '../../lib/hooks.js';
@@ -9,6 +10,7 @@ import {
   SelectOption,
   Badge,
   Button,
+  PageAction,
   Citations,
   Details,
   Empty,
@@ -47,13 +49,17 @@ export default function ToolsPage({ active, revision, openQuestion }) {
   }
   return (
     <div className="page-stack">
-      <div className="page-heading">
-        <div>
-          <h1>效果评估</h1>
-          <p>比较检索依据，回看固定题与人工核对记录。</p>
-        </div>
-        <Badge>评估工具</Badge>
-      </div>
+      <PageHeading
+        number="04"
+        english="QUALITY & EVIDENCE"
+        title="效果评估"
+        description="比较检索依据，回看固定题与人工核对记录。"
+      >
+        <PageAction onClick={cases.reload} disabled={!!task.busy || cases.loading}>
+          <Icon name="refresh" />
+          刷新记录
+        </PageAction>
+      </PageHeading>
       <AnimatedTabs
         label="评估类型"
         value={tab}

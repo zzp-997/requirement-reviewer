@@ -1,0 +1,140 @@
+{
+  "date": "2026-11-18",
+  "reference": "design-style-main/styles/024-ink-wash",
+  "scope": "frontend visual refactor",
+  "checks": {
+    "productionBuild": "passed",
+    "renderingSmoke": [
+      "qa",
+      "reviews",
+      "knowledge",
+      "tools"
+    ],
+    "sourceIntegrity": [
+      "unchanged business logic: qa/QuestionPage.jsx",
+      "unchanged business logic: reviews/ReviewPage.jsx",
+      "unchanged business logic: knowledge/KnowledgePage.jsx",
+      "unchanged business logic: tools/ToolsPage.jsx",
+      "unchanged: lib/api.js",
+      "unchanged: lib/services.js",
+      "unchanged: lib/hooks.js",
+      "unchanged: lib/context.js",
+      "unchanged: features/reviews/reviewFlow.js",
+      "107 local WOFF2 files and zero remote font URLs"
+    ],
+    "fontFiles": 107,
+    "fontBytes": 6101436,
+    "format": "passed"
+  },
+  "businessApiWrites": 0,
+  "modelRequests": 0,
+  "screenshots": 0,
+  "visualAcceptance": "pending user review",
+  "limitations": [
+    "Existing JS chunk warning above 500 kB remains.",
+    "Not an exhaustive visual inspection of all records, tooltip hover states or browser combinations; no new model execution tested."
+  ],
+  "consistencyFollowup": {
+    "date": "2026-11-18",
+    "scope": "all frontend source, shared components and four feature pages",
+    "fixed": [
+      "Firefox scrollbar legacy color",
+      "Guide, tooltip, select item and review action bar radii and shadows",
+      "Review header utility overriding shared background",
+      "Numeric labels and source line typography",
+      "Narrow-screen directional copy"
+    ],
+    "validation": [
+      "theme/source scan",
+      "Prettier",
+      "production build"
+    ],
+    "liveBrowserVisualAcceptance": "pending"
+  },
+  "liveBrowserFollowup": {
+    "date": "2026-11-18",
+    "browser": "Edge",
+    "fixed": [
+      "Mobile eyebrow font priority and heading/action overlap",
+      "Missing operation guide entry in mobile navigation"
+    ],
+    "widthCoverage": {
+      "320": [
+        "review result",
+        "knowledge list and upload form",
+        "tools/BM25 form"
+      ],
+      "375": [
+        "QA and review headings",
+        "operation guide",
+        "history select",
+        "existing review result",
+        "source dialog"
+      ],
+      "768": [
+        "tools two-column layout"
+      ],
+      "1024": [
+        "desktop navigation breakpoint",
+        "QA settings",
+        "input preserved across routes"
+      ],
+      "1440": [
+        "all four workspace headings and action bounds"
+      ]
+    },
+    "fonts": {
+      "serif": "Noto Serif SC",
+      "mono": "Geist Mono",
+      "loaded": true
+    },
+    "consoleErrors": 0,
+    "businessWrites": 0,
+    "modelRequests": 0,
+    "screenshots": 0,
+    "temporaryTabClosed": true,
+    "viewportReset": true,
+    "acceptance": "layout and DOM checks passed; aesthetic review pending user"
+  },
+  "brandingFollowup": {
+    "date": "2026-11-18",
+    "name": "知衡",
+    "tagline": "知识问答 · 需求审阅",
+    "headerComponent": "PageAction",
+    "desktopActions": {
+      "pages": 4,
+      "width": 130,
+      "height": 44,
+      "fontSize": 16,
+      "background": "#141413",
+      "foreground": "#F2EDE1",
+      "sameStyle": true
+    },
+    "mobileQA": {
+      "width": 106,
+      "height": 40,
+      "fontSize": 14,
+      "viewport": 375,
+      "titleOverlap": false
+    },
+    "artwork": {
+      "path": "frontend/public/ink-wash-mist.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 1453976,
+      "colorType": 6,
+      "generatedWithUserAuthorization": true,
+      "generationCalls": 1
+    },
+    "browserConsoleErrors": 0,
+    "businessWrites": 0,
+    "businessModelCalls": 0,
+    "validation": [
+      "live browser desktop actions and asset loading",
+      "mobile QA geometry",
+      "production build",
+      "Prettier"
+    ],
+    "aestheticAcceptance": "pending user"
+  }
+}

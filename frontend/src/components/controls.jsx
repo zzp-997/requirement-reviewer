@@ -56,7 +56,7 @@ export function Select({
       <OverflowTooltip text={selectedText} disabled={expanded || disabled}>
         <SelectPrimitive.Trigger
           id={id}
-          className={`group flex min-h-9 min-w-0 w-full items-center justify-between gap-2 whitespace-nowrap rounded-md border border-line bg-surface px-2.5 py-1.5 text-left text-xs font-medium leading-5 text-ink outline-none transition-colors duration-150 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-45 max-sm:text-sm [@media(pointer:coarse)]:min-h-11 [&>[data-overflow-text]]:block [&>[data-overflow-text]]:min-w-0 [&>[data-overflow-text]]:flex-1 [&>[data-overflow-text]]:truncate ${className}`}
+          className={`group flex min-h-9 min-w-0 w-full items-center justify-between gap-2 whitespace-nowrap rounded-paper border border-line bg-surface px-2.5 py-1.5 text-left text-xs font-medium leading-5 text-ink outline-none transition-colors duration-150 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-45 max-sm:text-sm [@media(pointer:coarse)]:min-h-11 [&>[data-overflow-text]]:block [&>[data-overflow-text]]:min-w-0 [&>[data-overflow-text]]:flex-1 [&>[data-overflow-text]]:truncate ${className}`}
           {...props}
         >
           <SelectPrimitive.Value
@@ -75,7 +75,7 @@ export function Select({
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: duration(0.18), ease: easeOut }}
             data-motion-duration={duration(0.18)}
-            className="z-[70] max-h-[min(280px,var(--radix-select-content-available-height))] w-[var(--radix-select-trigger-width)] min-w-40 max-w-[calc(100vw-24px)] origin-[var(--radix-select-content-transform-origin)] overflow-hidden rounded-md border border-line bg-surface text-ink shadow-md shadow-ink/8 outline-none"
+            className="z-[70] max-h-[min(280px,var(--radix-select-content-available-height))] w-[var(--radix-select-trigger-width)] min-w-40 max-w-[calc(100vw-24px)] origin-[var(--radix-select-content-transform-origin)] overflow-hidden rounded-paper border border-line bg-surface text-ink shadow-ink-float outline-none"
           >
             <SelectPrimitive.ScrollUpButton className="flex h-5 items-center justify-center bg-surface">
               <Chevron className="rotate-180" />
@@ -99,7 +99,7 @@ export function SelectOption({ value, children, disabled = false }) {
         value={value === '' ? EMPTY_OPTION : String(value)}
         disabled={disabled}
         textValue={textValue || undefined}
-        className="relative flex min-h-8 min-w-0 max-w-full cursor-default select-none items-center whitespace-nowrap rounded px-2 py-1 pr-7 text-xs font-medium leading-5 outline-none data-[state=checked]:bg-mist/70 data-[highlighted]:bg-mist data-[highlighted]:text-ink data-[disabled]:pointer-events-none data-[disabled]:opacity-40 max-sm:text-sm [@media(pointer:coarse)]:min-h-11"
+        className="relative flex min-h-8 min-w-0 max-w-full cursor-default select-none items-center whitespace-nowrap rounded-paper px-2 py-1 pr-7 text-xs font-medium leading-5 outline-none data-[state=checked]:bg-mist/70 data-[highlighted]:bg-ink data-[highlighted]:text-paper data-[disabled]:pointer-events-none data-[disabled]:opacity-40 max-sm:text-sm [@media(pointer:coarse)]:min-h-11"
       >
         <SelectPrimitive.ItemText asChild>
           <span data-overflow-text className="block min-w-0 flex-1 truncate">

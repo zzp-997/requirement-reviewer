@@ -1,3 +1,4 @@
+import { APP_NAME, APP_TAGLINE } from './lib/branding.js';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { knowledgeApi } from './lib/services.js';
 import { useExclusiveTask, useResource } from './lib/hooks.js';
@@ -76,7 +77,7 @@ export default function App() {
     return () => window.removeEventListener('hashchange', change);
   }, []);
   useEffect(() => {
-    document.title = `${routes.find((r) => r.id === page)?.label} · 规范工作台`;
+    document.title = `${routes.find((r) => r.id === page)?.label} · ${APP_NAME}`;
   }, [page]);
   const openSource = useCallback(async (path, range = null) => {
     const sequence = ++sourceSequence.current;
@@ -123,54 +124,35 @@ export default function App() {
       </a>
       <InkBackdrop />
       <div className="app-shell relative">
-        <aside className="sidebar hidden lg:flex">
+        <header className="site-masthead">
           <a className="brand" href="#qa" onClick={() => navigate('qa')}>
-            <span className="brand-mark">规</span>
-            <div>
-              <strong>规范工作台</strong>
-              <small>知识与需求审阅</small>
-            </div>
+            <span className="brand-mark" aria-hidden="true">
+              知
+            </span>
+            <span className="brand-wordmark">
+              <strong>{APP_NAME}</strong>
+              <small>{APP_TAGLINE}</small>
+            </span>
           </a>
-          <div className="nav-caption">工作空间</div>
-          {navigation()}
-          <div className="sidebar-bottom">
-            <svg className="ink-landscape" viewBox="0 0 240 90" fill="none" aria-hidden="true">
-              <path
-                d="M0 83c29-12 39-10 56-25 17-15 27-42 40-34 12 7 17 29 28 32 11 3 18-12 27-8 16 6 24 24 42 26 18 2 33 9 47 10v6H0Z"
-                fill="currentColor"
-                opacity="0.07"
-              />
-              <path
-                d="M8 82c34-3 47-8 66-29 12-14 17-28 24-29m12 16 14 17m-75 28c42-9 74 1 112-4"
-                stroke="currentColor"
-                strokeWidth="1.2"
-                strokeLinecap="round"
-                opacity="0.15"
-              />
-            </svg>
-            <div className="connection">
-              <span className={knowledgeReady ? 'status-dot' : 'status-dot offline'} />
-              <span>{knowledgeReady ? '知识库已连接' : connectionLabel}</span>
-            </div>
-            <p>{cloudWorkspace ? '原文与记录保存在云端' : '原文与记录保存在本机'}</p>
-            <button type="button" onClick={() => openGuide()}>
+          <div className="desktop-navigation hidden lg:block">{navigation()}</div>
+          <div className="masthead-actions">
+            <Button variant="ghost" className="hidden sm:inline-flex" onClick={() => openGuide()}>
               <Icon name="help" />
               操作指南
-              <Icon name="chevron" />
-            </button>
+            </Button>
+            <Button
+              variant="ghost"
+              className="lg:hidden"
+              onClick={() => setMenu(true)}
+              aria-label="打开导航"
+            >
+              <Icon name="menu" />
+            </Button>
           </div>
-        </aside>
+        </header>
         <div className="main-shell">
           <header className="app-header">
             <div className="flex items-center gap-3">
-              <Button
-                variant="ghost"
-                className="lg:hidden"
-                onClick={() => setMenu(true)}
-                aria-label="打开导航"
-              >
-                <Icon name="menu" />
-              </Button>
               <span className="breadcrumb">
                 工作空间 <span>/</span> <strong>{routes.find((r) => r.id === page).label}</strong>
               </span>
@@ -245,7 +227,7 @@ export default function App() {
               </WorkspaceView>
             </div>
             <footer className="app-footer">
-              <span>规范工作台</span>
+              <span>{APP_NAME}</span>
               <span>规范依据 · 版本可溯 · 人工核对</span>
             </footer>
           </main>
@@ -254,11 +236,23 @@ export default function App() {
       <Modal
         open={menu}
         onOpenChange={setMenu}
-        title="规范工作台"
+        title={APP_NAME}
         description="选择工作区"
         className="navigation-modal"
       >
         {navigation()}
+        <div className="navigation-help">
+          <Button
+            variant="ghost"
+            onClick={() => {
+              setMenu(false);
+              openGuide();
+            }}
+          >
+            <Icon name="help" />
+            操作指南
+          </Button>
+        </div>
       </Modal>
       <WorkflowGuide open={help} onOpenChange={setHelp} initialStep={helpStep} />
       <SourceDialog state={source} close={closeSource} />

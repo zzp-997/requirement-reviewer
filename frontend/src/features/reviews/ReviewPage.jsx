@@ -1,3 +1,4 @@
+import PageHeading from '../../components/PageHeading.jsx';
 import { useEffect, useRef, useState } from 'react';
 import { assessmentSummary, download, reviewMatches, unitPriority } from '../../lib/api.js';
 import { reviewApi } from '../../lib/services.js';
@@ -11,6 +12,7 @@ import {
   SelectOption,
   Badge,
   Button,
+  PageAction,
   Citations,
   Details,
   Field,
@@ -290,16 +292,17 @@ export default function ReviewPage({ active }) {
   ];
   return (
     <div className="page-stack">
-      <div className="page-heading">
-        <div>
-          <h1>需求评审</h1>
-          <p>对照现行规范，检查问题与待确认事项。</p>
-        </div>
-        <Button disabled={busy} onClick={newReview}>
+      <PageHeading
+        number="02"
+        english="REQUIREMENT REVIEW"
+        title="需求评审"
+        description="对照现行规范，检查问题与待确认事项。"
+      >
+        <PageAction disabled={busy} onClick={newReview}>
           <Icon name="plus" />
           新建评审
-        </Button>
-      </div>
+        </PageAction>
+      </PageHeading>
       <Steps
         labels={['填写需求', '检查单元', '规范证据', '核对结论']}
         current={viewStep}
@@ -318,8 +321,8 @@ export default function ReviewPage({ active }) {
           </h2>
           <p className="mt-2 text-sm text-muted">{descriptions[viewStep]}</p>
         </div>
-        <Badge tone={humanSaved ? 'success' : 'neutral'}>
-          {humanSaved ? '人工核对已保存' : '第' + (viewStep + 1) + '步，共4步'}
+        <Badge tone={!stale && humanSaved ? 'confirmed' : 'neutral'}>
+          {!stale && humanSaved ? '人工核对已保存' : '第' + (viewStep + 1) + '步，共4步'}
         </Badge>
       </div>
       {loading && <Notice>正在恢复已保存记录…</Notice>}
@@ -555,16 +558,18 @@ export default function ReviewPage({ active }) {
       {record && (viewStep === 1 || viewStep === 2) && (
         <Details title="执行详情">
           <p className="text-xs text-muted">
-            {record.plan.units.length}个需求单元，每单元最多{record.plan.topK}条规范证据。
+            {record.plan.units.length}个需求单元，每单元最多{record.plan.topK}
+            条规范证据。
           </p>
           <p className="text-xs text-muted">
             查找规范最多{record.plan.maxModelRequests}次Embedding；生成评审最多
-            {record.assessmentPlan?.maxGenerationRequests ?? 1}次生成，不使用重排。
+            {record.assessmentPlan?.maxGenerationRequests ?? 1}
+            次生成，不使用重排。
           </p>
         </Details>
       )}
       <div
-        className="sticky bottom-0 z-20 -mx-1 flex flex-col gap-4 rounded border border-line bg-surface/95 p-4 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between"
+        className="sticky bottom-0 z-20 -mx-1 flex flex-col gap-4 rounded-paper border border-line border-t-ink/60 bg-canvas/95 p-4 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between"
         aria-label="当前步骤操作"
       >
         <div className="flex items-center gap-4">
@@ -645,7 +650,8 @@ export default function ReviewPage({ active }) {
             </Button>
           </div>
           <p className="footnote">
-            {history.data?.total ?? 0}条记录{history.data?.truncated ? ' · 最近50条' : ''}
+            {history.data?.total ?? 0}条记录
+            {history.data?.truncated ? ' · 最近50条' : ''}
           </p>
           {history.data?.unreadableCount > 0 && (
             <Notice tone="warning">

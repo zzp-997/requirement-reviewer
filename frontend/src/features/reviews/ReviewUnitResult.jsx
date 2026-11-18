@@ -35,9 +35,9 @@ export default function ReviewUnitResult({ unit, openSource }) {
   return (
     <article
       aria-labelledby={headingId}
-      className="overflow-hidden rounded border border-line bg-surface"
+      className="review-unit overflow-hidden border border-line bg-surface/65"
     >
-      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line bg-mist px-4 py-4 sm:px-5">
+      <header className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-4 sm:px-5">
         <div>
           <h3 id={headingId} className="text-base font-bold text-ink">
             需求单元 {unit.unit.unitId}
@@ -80,7 +80,7 @@ export default function ReviewUnitResult({ unit, openSource }) {
                 <section
                   key={index}
                   aria-label={'问题 ' + (index + 1)}
-                  className="rounded border border-line bg-paper p-4"
+                  className="rounded-paper border border-line bg-paper p-4"
                 >
                   <h5 className="mb-4 text-sm font-bold text-ink">
                     {unit.findings.length > 1 ? index + 1 + '. ' : ''}

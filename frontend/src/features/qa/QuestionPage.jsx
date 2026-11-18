@@ -1,3 +1,4 @@
+import PageHeading from '../../components/PageHeading.jsx';
 import { useEffect, useState } from 'react';
 import { download } from '../../lib/api.js';
 import { questionApi } from '../../lib/services.js';
@@ -9,6 +10,7 @@ import {
   SelectOption,
   Badge,
   Button,
+  PageAction,
   Citations,
   Details,
   Empty,
@@ -109,7 +111,10 @@ export default function QuestionPage({ active, seed, onExecuted }) {
         checks: allChecks,
         notes,
       });
-      setResult((old) => ({ ...old, evaluation: { ...old.evaluation, review: next.review } }));
+      setResult((old) => ({
+        ...old,
+        evaluation: { ...old.evaluation, review: next.review },
+      }));
       onExecuted();
     });
   }
@@ -117,16 +122,17 @@ export default function QuestionPage({ active, seed, onExecuted }) {
   const answerParts = result?.answer?.text?.split(/(\[\d+\])/g) || [];
   return (
     <div className="page-stack">
-      <div className="page-heading">
-        <div>
-          <h1>知识问答</h1>
-          <p>从生效规范中查找依据，回答具体业务问题。</p>
-        </div>
-        <Button variant="ghost" onClick={() => navigate('knowledge')} disabled={busy}>
+      <PageHeading
+        number="01"
+        english="KNOWLEDGE & ANSWERS"
+        title="知识问答"
+        description="从生效规范中查找依据，回答具体业务问题。"
+      >
+        <PageAction onClick={() => navigate('knowledge')} disabled={busy}>
           <Icon name="file" />
           管理规范
-        </Button>
-      </div>
+        </PageAction>
+      </PageHeading>
       <Steps
         labels={['输入问题', '检索规范', '查看结果']}
         current={task.busy === '正在检索与处理问题' ? 1 : result ? 2 : 0}
@@ -210,7 +216,8 @@ export default function QuestionPage({ active, seed, onExecuted }) {
                             : '暂未配置重排')}
                     </p>
                     <p className="request-budget">
-                      最多1次问题向量化{operation === 'ask' ? ' + 1次回答生成' : ''}
+                      最多1次问题向量化
+                      {operation === 'ask' ? ' + 1次回答生成' : ''}
                       {useRerank ? ` + 1次独立重排（最多${candidateK * 2}候选，单独计费）` : ''}
                     </p>{' '}
                     <Button variant="ghost" onClick={rerank.reload} disabled={rerank.loading}>
@@ -269,7 +276,7 @@ export default function QuestionPage({ active, seed, onExecuted }) {
           {!result?.hits ? (
             <Panel>
               <Empty icon="chat" title="等待你的问题">
-                在左侧输入一个业务问题，回答和原文依据会显示在这里。
+                输入一个业务问题，回答和原文依据会显示在这里。
               </Empty>
             </Panel>
           ) : (
@@ -345,7 +352,10 @@ export default function QuestionPage({ active, seed, onExecuted }) {
                               type="checkbox"
                               checked={!!checks[check.id]}
                               onChange={(e) =>
-                                setChecks((old) => ({ ...old, [check.id]: e.target.checked }))
+                                setChecks((old) => ({
+                                  ...old,
+                                  [check.id]: e.target.checked,
+                                }))
                               }
                             />
                             {check.text}

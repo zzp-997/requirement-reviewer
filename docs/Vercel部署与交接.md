@@ -30,7 +30,17 @@
 
 云端界面通过公开、非敏感的`VITE_WORKSPACE_MODE=cloud`显示“云端空间”和云端存储说明。它不包含凭证，Vite客户端不持有数据库或模型密钥。
 
-## 重新构建与发布
+## 一键提交与发布
+
+在 `master` 分支的项目根目录运行一条命令，即可提交本地代码，依次推送 Gitee 和 GitHub，并更新[受保护的 Vercel 工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app)。
+
+```powershell
+npm run release -- "feat: 更新知衡界面"
+```
+
+已有暂存内容时只提交暂存区。暂存区为空时自动收集应用源码、项目配置和文档。提交说明可省略。脚本从推送的提交导出部署源码，沿用现有 `staging` 环境，等待 Vercel 构建就绪并核对固定域名。中途失败可用同一命令重试，工作区无新改动时复用原提交。首次在新机器上使用，先执行 `npx --yes vercel@66.0.0 login` 并完成官方登录。
+
+## 单独准备部署源码
 
 ```powershell
 npm ci --prefix frontend

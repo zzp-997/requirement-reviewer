@@ -25,6 +25,7 @@ const serverReducedMotion = () => false;
 
 export function MotionProvider({ children }) {
   const [input, setInput] = useState('keyboard');
+  const lastPress = useRef(null);
   const reduced = useSyncExternalStore(
     subscribeReducedMotion,
     readReducedMotion,
@@ -37,7 +38,17 @@ export function MotionProvider({ children }) {
       document.documentElement.dataset.input = value;
       setInput(value);
     };
-    const pointer = () => update('pointer');
+    const pointer = (event) => {
+      if (!event.isPrimary || event.button !== 0) return;
+      lastPress.current = { x: event.clientX, y: event.clientY };
+      const button = event.target.closest?.('.btn, .animated-tabs > button');
+      if (button && !button.disabled) {
+        const bounds = button.getBoundingClientRect();
+        button.style.setProperty('--drop-x', `${event.clientX - bounds.left}px`);
+        button.style.setProperty('--drop-y', `${event.clientY - bounds.top}px`);
+      }
+      update('pointer');
+    };
     const keyboard = () => update('keyboard');
     window.addEventListener('pointerdown', pointer, true);
     window.addEventListener('keydown', keyboard, true);
@@ -49,7 +60,7 @@ export function MotionProvider({ children }) {
     };
   }, []);
   return (
-    <InteractionContext.Provider value={{ input, reduced }}>
+    <InteractionContext.Provider value={{ input, reduced, lastPress }}>
       <MotionConfig
         reducedMotion={reduced ? 'always' : 'never'}
         transition={{ duration: 0.16, ease: easeOut }}
@@ -149,11 +160,40 @@ export const PersistentReveal = forwardRef(function PersistentReveal(
   );
 });
 
+// Reveal from the last press without remounting the form or clipping the resting page.
+function useInkReveal(value, visible = true) {
+  const element = useRef(null);
+  const previous = useRef(value);
+  const { input, reduced, lastPress } = useContext(InteractionContext);
+  useLayoutEffect(() => {
+    const changed = previous.current !== value;
+    previous.current = value;
+    if (!changed || !visible || input !== 'pointer' || reduced || !lastPress?.current) return;
+    const node = element.current;
+    if (!node?.animate || !window.CSS?.registerProperty) return;
+    const { left, top, width, height } = node.getBoundingClientRect();
+    const x = Math.max(0, Math.min(width, lastPress.current.x - left));
+    const y = Math.max(0, Math.min(height, lastPress.current.y - top));
+    const maskImage = `radial-gradient(ellipse farthest-corner at ${x}px ${y}px, black var(--ink-front), rgb(0 0 0 / 34%) calc(var(--ink-front) + 32%))`;
+    const wash = node.animate(
+      [
+        { maskImage, '--ink-front': '0%' },
+        { maskImage, '--ink-front': '102%' },
+      ],
+      { duration: 360, easing: 'cubic-bezier(.2,.65,.3,1)' },
+    );
+    return () => wash.cancel();
+  }, [value, visible, input, reduced, lastPress]);
+  return element;
+}
+
 // The outgoing view leaves the flow; the active workspace alone determines page height.
 export function WorkspaceView({ active, children }) {
-  const { controls, present, motionDuration } = usePersistentMotion(active, 'x', 24, -12, 0.24);
+  const { controls, present, motionDuration } = usePersistentMotion(active, 'y', 0, 0, 0.28);
+  const reveal = useInkReveal(active, active);
   return (
     <motion.div
+      ref={reveal}
       hidden={!active && !present}
       inert={!active}
       aria-hidden={!active || undefined}
@@ -168,19 +208,10 @@ export function WorkspaceView({ active, children }) {
 }
 
 export function ContentTransition({ value, children, className = '' }) {
-  const controls = useAnimationControls();
-  const previous = useRef(value);
-  const { movement, duration, keyboard } = useInteractionMotion();
-  useLayoutEffect(() => {
-    if (previous.current !== value) {
-      controls.set({ opacity: keyboard ? 1 : 0, y: movement ? 10 : 0 });
-      controls.start({ opacity: 1, y: 0, transition: { duration: duration(0.2), ease: easeOut } });
-    }
-    previous.current = value;
-  }, [value, controls, movement]);
+  const reveal = useInkReveal(value);
   return (
-    <motion.div initial={false} animate={controls} className={className}>
+    <div ref={reveal} className={className}>
       {children}
-    </motion.div>
+    </div>
   );
 }

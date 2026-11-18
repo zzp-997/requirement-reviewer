@@ -2,6 +2,16 @@
 
 进度、决策和后续安排统一维护在[项目实施计划](docs/实施计划.md)，根目录不再单独维护学习进度文件。
 
+**界面更新（plan-v1.61 / F07.4，2026-11-18）** 「知衡」四个工作区共用墨色页头按钮和远山孤舟图。已补齐按压墨点、切页墨晕与确认印记，调整窄屏山水层次。生产构建、格式和四档宽度的 Edge 隔离检查通过。见[界面记录](docs/界面风格与动画优化.md)。
+
+在 `master` 分支的项目根目录运行一条命令，即可提交本地代码，依次推送 Gitee 和 GitHub，并更新[受保护的 Vercel 工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app)。
+
+```powershell
+npm run release -- "feat: 更新知衡界面"
+```
+
+已有暂存内容时只提交暂存区。暂存区为空时自动收集应用源码、项目配置和文档。提交说明可省略。脚本从推送的提交导出部署源码，沿用现有 `staging` 环境，等待 Vercel 构建就绪并核对固定域名。中途失败可用同一命令重试，工作区无新改动时复用原提交。首次在新机器上使用，先执行 `npx --yes vercel@66.0.0 login` 并完成官方登录。
+
 仓库采用两个独立远程：`origin`为Gitee，`github`为GitHub，当前分支`master`继续跟踪`origin/master`。提交一次后分别推送：
 
 ```powershell
