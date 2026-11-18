@@ -22,12 +22,14 @@ function run(program, args, capture = false) {
 function git(...args) {
   return run('git', args, true);
 }
-function api(endpoint, ...args) {
-  const output = run(process.execPath, [
+function vercel(...args) {
+  return run(process.execPath, [
     process.env.npm_execpath, 'exec', '--yes', '--package=vercel@66.0.0', '--',
-    'vercel', 'api', endpoint + '?teamId=' + teamId, '--raw', ...args,
+    'vercel', ...args,
   ], true);
-  return JSON.parse(output);
+}
+function api(endpoint) {
+  return JSON.parse(vercel('api', endpoint + '?teamId=' + teamId, '--raw'));
 }
 
 async function release() {
@@ -56,45 +58,44 @@ async function release() {
 
   // Package the exact commit sent to both remotes with the existing deployment allowlist.
   const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'zhiheng-release-'));
-  let deployment;
+  let id;
   try {
     const archive = path.join(temp, 'snapshot.tar');
     run('git', ['archive', '--format=tar', '-o', archive, commit, 'backend', 'sql', 'frontend',
       'vercel.json', '.python-version', 'requirements.txt', 'scripts/prepare-vercel.mjs']);
     run('tar', ['-xf', archive, '-C', temp]);
     run(process.execPath, [path.join(temp, 'scripts/prepare-vercel.mjs')]);
-    const files = JSON.parse(fs.readFileSync(path.join(temp, '.artifacts/deployment/source-files.json'), 'utf8'));
-    const payload = path.join(temp, 'deployment.json');
-    fs.writeFileSync(payload, JSON.stringify({
-      name: project, project: projectId, target: 'staging', files, meta: { releaseCommit: commit },
-    }));
-    deployment = api('/v13/deployments', '-X', 'POST', '--input', payload);
+    const manifest = JSON.parse(fs.readFileSync(path.join(temp, '.artifacts/deployment/source-manifest.json'), 'utf8'));
+    const source = path.join(temp, 'upload');
+    for (const { file } of manifest) {
+      const dest = path.join(source, file);
+      fs.mkdirSync(path.dirname(dest), { recursive: true });
+      fs.copyFileSync(path.join(temp, file), dest);
+    }
+    process.env.VERCEL_ORG_ID = teamId;
+    process.env.VERCEL_PROJECT_ID = projectId;
+    // The CLI streams source files and waits for the protected preview to finish building.
+    const url = vercel('deploy', '--cwd', source, '--target', 'preview', '--yes',
+      '--scope', 'zzp-997s-projects', '--meta', 'releaseCommit=' + commit);
+    const hostname = new URL(url).hostname;
+    const deployment = api(endpoint + hostname);
+    if (deployment.projectId !== projectId || deployment.readyState !== 'READY' ||
+        deployment.meta?.releaseCommit !== commit) throw Error('新部署的状态或提交号不匹配。');
+    id = deployment.id;
+    console.log('部署已就绪：' + id);
+    vercel('alias', 'set', hostname, host, '--scope', 'zzp-997s-projects');
   } finally {
     fs.rmSync(temp, { recursive: true, force: true });
   }
-  const id = deployment.id;
-  if (!id) throw Error('Vercel 未返回部署 ID。');
-  console.log('部署 ' + id + '，提交 ' + commit.slice(0, 10));
-  const deadline = Date.now() + 20 * 60_000;
-  let lastState;
-  while (Date.now() < deadline) {
-    deployment = api(endpoint + id);
-    if (lastState !== deployment.readyState) console.log(deployment.readyState);
-    lastState = deployment.readyState;
-    if (['ERROR', 'CANCELED'].includes(lastState)) {
-      throw Error('部署未完成：' + (deployment.errorMessage || lastState));
-    }
-    if (lastState === 'READY') {
-      if (deployment.aliasError) throw Error('固定域名绑定失败。');
-      const stable = api(endpoint + host);
-      if (stable.id === id && stable.meta?.releaseCommit === commit) {
-        console.log('发布完成：https://' + host);
-        return;
-      }
+  for (let attempt = 0; attempt < 12; attempt++) {
+    const stable = api(endpoint + host);
+    if (stable.id === id && stable.meta?.releaseCommit === commit) {
+      console.log('发布完成：https://' + host);
+      return;
     }
     await delay(5000);
   }
-  throw Error('等待部署或域名切换超时，部署 ID 为 ' + id);
+  throw Error('新部署已就绪，但尚未验证固定域名切换。部署 ID 为 ' + id);
 }
 
 release().catch(error => {
