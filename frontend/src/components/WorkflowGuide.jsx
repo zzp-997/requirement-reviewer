@@ -9,13 +9,13 @@ const steps = [
     title: '上传与检查',
     icon: 'upload',
     heading: '先准备一份可信的业务规范',
-    description: '规范是回答和评审的依据。先确认内容，再发布到知识库。',
+    description: '规范是回答和评审的依据。先确认原文与分块，再发布到知识库。',
     actions: [
       '选择 UTF-8 编码的 Markdown 或 TXT 文件。',
-      '核对原文、来源行号和分块预览；必要时调整分块。',
-      '新规范选择“新建”；替换已有规范时，明确选择更新目标。',
+      '核对原文、来源行号和分块预览；必要时调整分块参数。',
+      '新规范选择“新建独立规范”；替换已有规范时，明确选择更新目标。',
     ],
-    outcome: '能看到正确的原文与分块预览。预览完成还不代表已入库。',
+    outcome: '能看到正确的原文与分块预览。预览完成尚不代表已入库。',
     cta: '去上传并检查',
     route: 'knowledge',
     intent: 'upload-preserve',
@@ -23,14 +23,14 @@ const steps = [
   {
     title: '发布生效',
     icon: 'library',
-    heading: '确认发布，让规范成为当前依据',
-    description: '检查文档内容和更新目标后发布。',
+    heading: '确认发布，让规范成为现行依据',
+    description: '检查文档内容和更新目标后发布生效。',
     actions: [
-      '检查待发布内容和更新目标。',
+      '检查待发布内容与更新目标。',
       '点击“发布规范”；更新已有规范时确认版本切换。',
-      '在规范目录检查“当前 / 生效”状态；更新后旧版本仍保留。',
+      '在规范目录核对“生效中”状态；更新后历史版本仍完整保留。',
     ],
-    outcome: '规范目录显示新版本已生效，可以被后续问题和需求检索。',
+    outcome: '规范目录显示新版本已生效，可被后续问答与需求评审检索。',
     cta: '继续检查与发布',
     route: 'knowledge',
     intent: 'upload-preserve',
@@ -38,28 +38,28 @@ const steps = [
   {
     title: '提问或评审',
     icon: 'chat',
-    heading: '选择你这次要完成的任务',
-    description: '查一个明确问题用知识问答，检查一段需求用需求评审。',
+    heading: '选择本次要开展的工作',
+    description: '查单个明确问题用知识问答，对照规范审阅整段需求用需求评审。',
     actions: [
-      '知识问答：输入具体业务问题，选择仅检索或检索并回答。',
+      '知识问答：输入具体业务问题，选择检索并回答或仅检索原文。',
       '需求评审：填写需求，检查单元后点击“查找规范”。',
-      '查看规范后点击“生成评审”，结果自动保存。',
+      '核对命中的规范证据后点击“生成评审”，结果自动保存。',
     ],
-    outcome: '得到带原文依据的回答，或逐单元展示的问题、待确认项和建议。',
+    outcome: '得到附带行号引用的回答，或按需求单元归类的冲突、缺失条件与建议。',
     cta: '去知识问答',
     route: 'qa',
   },
   {
     title: '核对与回看',
     icon: 'review',
-    heading: '结论需要回到原文中核对',
-    description: '引用能追溯来源，人工核对决定这份结果是否可采用。',
+    heading: '结论须回到规范原文中核实',
+    description: '引用可直达对应版本与行号，人工核对决定结果是否采纳。',
     actions: [
-      '点击引用，核对规范版本、原文行号与结论是否一致。',
-      '支持人工核对的结果，选择正确或需改进并保存备注。',
-      '通过历史记录回看、导出；规范未覆盖时先补充依据。',
+      '点击任意引用标签，对照规范版本、原文行号核实结论。',
+      '在问答核对或评审结论页按需记录人工核对意见并落印保存。',
+      '随时通过历史记录免费回看或导出；规范未覆盖时先补充依据。',
     ],
-    outcome: '历史记录可随时查看，人工核对按需填写。',
+    outcome: '历史记录随时可查，人工核对结论与生成结果清晰区分。',
     cta: '去核对评审记录',
     route: 'reviews',
   },
@@ -69,14 +69,17 @@ export default function WorkflowGuide({ open, onOpenChange, initialStep = 0 }) {
   const { task, status, navigate } = useWorkbench();
   const [step, setStep] = useState(initialStep),
     [branch, setBranch] = useState('qa');
+
   useEffect(() => {
     if (open) setStep(initialStep);
   }, [open, initialStep]);
+
   const current = steps[step];
   const go = () => {
     onOpenChange(false);
     navigate(step === 2 ? branch : current.route, current.intent);
   };
+
   return (
     <Modal
       open={open}
@@ -85,9 +88,9 @@ export default function WorkflowGuide({ open, onOpenChange, initialStep = 0 }) {
       description="准备规范 → 发布生效 → 提问或评审 → 核对与回看"
       className="workflow-modal"
     >
-      <div className="grid md:grid-cols-[210px_minmax(0,1fr)]">
+      <div className="grid md:grid-cols-[216px_minmax(0,1fr)]">
         <nav
-          className="grid grid-cols-2 gap-2 border-b border-line bg-paper p-4 md:grid-cols-1 md:content-start md:border-b-0 md:border-r md:p-5"
+          className="grid grid-cols-2 gap-1.5 border-b border-line bg-surface/55 p-4 md:grid-cols-1 md:content-start md:border-r md:border-b-0 md:p-5"
           aria-label="操作流程步骤"
         >
           {steps.map((item, index) => (
@@ -96,44 +99,56 @@ export default function WorkflowGuide({ open, onOpenChange, initialStep = 0 }) {
               key={item.title}
               aria-current={step === index ? 'step' : undefined}
               onClick={() => setStep(index)}
-              className={`flex min-h-14 items-center gap-3 rounded-paper border px-3 py-3 text-left text-xs transition-colors duration-150 ${step === index ? 'border-ink/50 bg-mist/50 text-ink' : 'border-transparent text-muted hover:bg-mist'}`}
+              className={`flex min-h-13 items-center gap-3 rounded-paper border-l-2 px-3 py-2.5 text-left text-xs transition-colors duration-150 ${
+                step === index
+                  ? 'border-l-cinnabar bg-mist/65 text-ink'
+                  : 'border-l-transparent text-secondary hover:bg-mist/40 hover:text-ink'
+              }`}
             >
               <span
-                className={`grid size-7 shrink-0 place-items-center rounded-full font-mono text-xs tabular-nums ${step === index ? 'bg-ink text-paper' : 'border border-line'}`}
+                className={`grid size-6 shrink-0 place-items-center rounded-full font-mono text-[11px] tabular-nums ${
+                  step === index ? 'bg-ink text-paper' : 'border border-line text-muted'
+                }`}
               >
                 {String(index + 1).padStart(2, '0')}
               </span>
-              <span className="font-semibold">{item.title}</span>
+              <span className="text-sm font-medium">{item.title}</span>
             </button>
           ))}
           <p className="col-span-2 mt-3 border-t border-line pt-4 text-xs leading-6 text-muted md:col-span-1">
             当前知识库
             <br />
-            <strong className="font-semibold text-ink">
-              {status.data?.ready ? `${status.data.documentCount}份生效规范` : '尚未就绪'}
+            <strong className="font-mono font-medium text-ink">
+              {status.data?.ready
+                ? `${status.data.documentCount}份生效 · ${status.data.chunkCount}片段`
+                : '尚未就绪'}
             </strong>
           </p>
         </nav>
+
         <div className="min-w-0 p-5 sm:p-7">
           <ContentTransition value={step}>
-            <span className="mb-5 inline-flex size-11 items-center justify-center rounded-paper border border-line bg-paper text-ink">
-              <Icon name={current.icon} className="guide-icon" />
-            </span>
-            <h3 className="mb-3 text-lg font-semibold">{current.heading}</h3>
-            <p className="mb-5 text-sm leading-7 text-muted">{current.description}</p>
-            <ol className="space-y-3 text-sm leading-7 text-body">
+            <div className="mb-4 flex items-center gap-3">
+              <span className="inline-flex size-9 items-center justify-center border border-ink/25 bg-surface text-ink">
+                <Icon name={current.icon} className="guide-icon" />
+              </span>
+              <span className="font-mono text-xs text-cinnabar">第 0{step + 1} 步 / 共 04 步</span>
+            </div>
+            <h3 className="mb-2 text-[20px] font-bold text-ink">{current.heading}</h3>
+            <p className="mb-5 text-sm leading-7 text-secondary">{current.description}</p>
+            <ol className="space-y-2.5 border-t border-line/70 pt-4 text-sm leading-7 text-body">
               {current.actions.map((action, index) => (
                 <li key={action} className="flex gap-3">
                   <span className="shrink-0 font-mono text-xs leading-7 text-muted">
-                    {index + 1}.
+                    0{index + 1}
                   </span>
                   <span>{action}</span>
                 </li>
               ))}
             </ol>
-            <div className="mt-6 border-l-2 border-line bg-paper px-4 py-3">
-              <p className="mb-1 text-xs font-semibold text-ink">完成标志</p>
-              <p className="text-sm leading-7 text-muted">{current.outcome}</p>
+            <div className="mt-5 border-l-[3px] border-ink bg-surface/80 px-4 py-3">
+              <p className="mb-0.5 font-mono text-xs font-medium text-ink">完成标志</p>
+              <p className="text-sm leading-6 text-secondary">{current.outcome}</p>
             </div>
             {step === 2 && (
               <div className="mt-5">
@@ -156,7 +171,9 @@ export default function WorkflowGuide({ open, onOpenChange, initialStep = 0 }) {
           </ContentTransition>
         </div>
       </div>
-      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-4 sm:px-7">
+
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line px-5 py-3.5 sm:px-7">
+        <span className="font-mono text-xs text-muted">引导仅切换视图，不自动触发模型调用</span>
         <div className="flex gap-2">
           <Button onClick={() => setStep(step - 1)} disabled={step === 0}>
             上一步

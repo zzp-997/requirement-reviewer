@@ -1,8 +1,8 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { motion } from 'motion/react';
-import { easeInOut, useInteractionMotion } from '../lib/motion.jsx';
+import { easeOut, tabSpring, useInteractionMotion } from '../lib/motion.jsx';
 
-// The indicator moves; buttons and their hit targets stay still and respond immediately.
+// Spring-driven brushstroke & pill indicator: pure GPU transform on line/nav tabs and zero font-weight jitter.
 export default function AnimatedTabs({
   items,
   value,
@@ -14,17 +14,27 @@ export default function AnimatedTabs({
 }) {
   const root = useRef(null);
   const [bounds, setBounds] = useState(null);
-  const { duration } = useInteractionMotion();
-  const vertical = variant === 'navigation';
+  const mounted = useRef(false);
+  const { movement, duration } = useInteractionMotion();
+  const isNav = variant === 'navigation';
+
+  useEffect(() => {
+    mounted.current = true;
+  }, []);
+
   useLayoutEffect(() => {
     const measure = () => {
-      const selected = root.current?.querySelector('[data-selected="true"]');
+      const container = root.current;
+      const selected = container?.querySelector('[data-selected="true"]');
       if (!selected || !selected.offsetWidth) return;
+      const inDrawer = !!container.closest?.('.navigation-modal');
+      const pad = isNav && !inDrawer ? 14 : 0;
       const next = {
-        x: selected.offsetLeft,
+        x: selected.offsetLeft + pad,
         y: selected.offsetTop,
-        width: selected.offsetWidth,
+        width: Math.max(12, selected.offsetWidth - pad * 2),
         height: selected.offsetHeight,
+        inDrawer,
       };
       setBounds((old) =>
         old && Object.keys(next).every((key) => old[key] === next[key]) ? old : next,
@@ -32,16 +42,29 @@ export default function AnimatedTabs({
     };
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(root.current);
-    for (const button of root.current.querySelectorAll('button')) observer.observe(button);
+    if (root.current) {
+      observer.observe(root.current);
+      for (const button of root.current.querySelectorAll('button')) observer.observe(button);
+    }
     return () => observer.disconnect();
-  }, [value, variant]);
-  const Container = vertical ? 'nav' : 'div';
+  }, [value, variant, isNav]);
+
+  const Container = isNav ? 'nav' : 'div';
+  const indicatorTransition = !mounted.current
+    ? { duration: 0 }
+    : movement
+      ? tabSpring
+      : { duration: duration(0.1), ease: easeOut };
+
+  const useBrushLine = variant === 'line' || (isNav && bounds && !bounds.inDrawer);
+
   return (
     <Container
       ref={root}
       aria-label={label}
-      className={`animated-tabs ${vertical ? 'navigation' : variant === 'segment' ? 'segmented' : 'tab-row'} ${className}`}
+      className={`animated-tabs ${
+        isNav ? 'navigation' : variant === 'segment' ? 'segmented' : 'tab-row'
+      } ${className}`}
     >
       {bounds && (
         <motion.span
@@ -49,30 +72,36 @@ export default function AnimatedTabs({
           className={`tab-indicator indicator-${variant}`}
           initial={false}
           animate={
-            variant === 'line'
-              ? { x: bounds.x, scaleX: bounds.width }
-              : { x: bounds.x, y: bounds.y }
+            useBrushLine
+              ? { x: bounds.x, scaleX: bounds.width / 100 }
+              : { x: bounds.x, y: bounds.y, width: bounds.width, height: bounds.height }
           }
-          style={variant === 'line' ? { width: 1 } : { width: bounds.width, height: bounds.height }}
-          transition={{ duration: duration(0.22), ease: easeInOut }}
+          style={useBrushLine ? { width: 100, transformOrigin: '0 50%' } : undefined}
+          transition={indicatorTransition}
         />
       )}
-      {items.map((item) => (
-        <button
-          key={item.id}
-          type="button"
-          disabled={disabled || item.disabled}
-          data-selected={item.id === value}
-          className={item.id === value ? 'active' : ''}
-          aria-pressed={vertical ? undefined : item.id === value}
-          aria-current={vertical && item.id === value ? 'page' : undefined}
-          onClick={() => onChange(item.id)}
-        >
-          {item.icon}
-          <span>{item.label}</span>
-          {item.suffix}
-        </button>
-      ))}
+      {items.map((item) => {
+        const selected = item.id === value;
+        const text = typeof item.label === 'string' ? item.label : undefined;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            disabled={disabled || item.disabled}
+            data-selected={selected}
+            className={selected ? 'active' : ''}
+            aria-pressed={isNav ? undefined : selected}
+            aria-current={isNav && selected ? 'page' : undefined}
+            onClick={() => onChange(item.id)}
+          >
+            {item.icon}
+            <span className="tab-label" data-text={text}>
+              <span>{item.label}</span>
+            </span>
+            {item.suffix}
+          </button>
+        );
+      })}
     </Container>
   );
 }
