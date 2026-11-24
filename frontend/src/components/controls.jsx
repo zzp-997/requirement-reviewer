@@ -1,8 +1,7 @@
 import * as SelectPrimitive from '@radix-ui/react-select';
 import * as AccordionPrimitive from '@radix-ui/react-accordion';
 import { Children, isValidElement, useEffect, useState } from 'react';
-import { motion } from 'motion/react';
-import { easeOut, PersistentReveal, useInteractionMotion } from '../lib/motion.jsx';
+import { PersistentReveal } from '../lib/motion.jsx';
 import OverflowTooltip from './OverflowTooltip.jsx';
 
 const EMPTY_OPTION = '__workbench_empty_option__';
@@ -38,7 +37,6 @@ export function Select({
   ...props
 }) {
   const [expanded, setExpanded] = useState(false);
-  const { movement, duration } = useInteractionMotion();
   const selected = Children.toArray(children).find(
     (child) => isValidElement(child) && String(child.props.value) === String(value),
   );
@@ -56,35 +54,32 @@ export function Select({
       <OverflowTooltip text={selectedText} disabled={expanded || disabled}>
         <SelectPrimitive.Trigger
           id={id}
-          className={`group flex min-h-9 min-w-0 w-full items-center justify-between gap-2 whitespace-nowrap rounded-paper border border-line bg-surface px-2.5 py-1.5 text-left text-xs font-medium leading-5 text-ink outline-none transition-colors duration-150 focus-visible:border-brand focus-visible:ring-2 focus-visible:ring-brand/15 disabled:cursor-not-allowed disabled:opacity-45 max-sm:text-sm [@media(pointer:coarse)]:min-h-11 [&>[data-overflow-text]]:block [&>[data-overflow-text]]:min-w-0 [&>[data-overflow-text]]:flex-1 [&>[data-overflow-text]]:truncate ${className}`}
+          className={`group flex min-h-9 min-w-0 w-full items-center justify-between gap-2 rounded-paper border border-line bg-surface px-3 py-1.5 text-left text-sm leading-5 font-normal whitespace-nowrap text-ink transition-colors duration-150 outline-none hover:border-ink/45 focus-visible:border-ink focus-visible:ring-2 focus-visible:ring-ink/12 disabled:cursor-not-allowed disabled:opacity-45 [@media(pointer:coarse)]:min-h-11 [&>[data-overflow-text]]:block [&>[data-overflow-text]]:min-w-0 [&>[data-overflow-text]]:flex-1 [&>[data-overflow-text]]:truncate ${className}`}
           {...props}
         >
           <SelectPrimitive.Value
             data-overflow-text
             className="block min-w-0 flex-1 truncate text-left"
           />
-          <SelectPrimitive.Icon className="shrink-0">
+          <SelectPrimitive.Icon className="shrink-0 text-secondary">
             <Chevron className="transition-transform duration-200 ease-ui group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
           </SelectPrimitive.Icon>
         </SelectPrimitive.Trigger>
       </OverflowTooltip>
       <SelectPrimitive.Portal>
-        <SelectPrimitive.Content asChild position="popper" sideOffset={4} collisionPadding={12}>
-          <motion.div
-            initial={{ opacity: 0, scale: movement ? 0.97 : 1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: duration(0.18), ease: easeOut }}
-            data-motion-duration={duration(0.18)}
-            className="z-[70] max-h-[min(280px,var(--radix-select-content-available-height))] w-[var(--radix-select-trigger-width)] min-w-40 max-w-[calc(100vw-24px)] origin-[var(--radix-select-content-transform-origin)] overflow-hidden rounded-paper border border-line bg-surface text-ink shadow-ink-float outline-none"
-          >
-            <SelectPrimitive.ScrollUpButton className="flex h-5 items-center justify-center bg-surface">
-              <Chevron className="rotate-180" />
-            </SelectPrimitive.ScrollUpButton>
-            <SelectPrimitive.Viewport className="p-1">{children}</SelectPrimitive.Viewport>
-            <SelectPrimitive.ScrollDownButton className="flex h-5 items-center justify-center bg-surface">
-              <Chevron />
-            </SelectPrimitive.ScrollDownButton>
-          </motion.div>
+        <SelectPrimitive.Content
+          position="popper"
+          sideOffset={4}
+          collisionPadding={12}
+          className="select-popover z-[70] max-h-[min(280px,var(--radix-select-content-available-height))] w-[var(--radix-select-trigger-width)] min-w-44 max-w-[calc(100vw-24px)] origin-[var(--radix-select-content-transform-origin)] overflow-hidden rounded-paper border border-ink/25 bg-surface text-ink shadow-ink-float outline-none"
+        >
+          <SelectPrimitive.ScrollUpButton className="flex h-5 items-center justify-center bg-surface text-muted">
+            <Chevron className="rotate-180" />
+          </SelectPrimitive.ScrollUpButton>
+          <SelectPrimitive.Viewport className="p-1">{children}</SelectPrimitive.Viewport>
+          <SelectPrimitive.ScrollDownButton className="flex h-5 items-center justify-center bg-surface text-muted">
+            <Chevron />
+          </SelectPrimitive.ScrollDownButton>
         </SelectPrimitive.Content>
       </SelectPrimitive.Portal>
     </SelectPrimitive.Root>
@@ -99,7 +94,7 @@ export function SelectOption({ value, children, disabled = false }) {
         value={value === '' ? EMPTY_OPTION : String(value)}
         disabled={disabled}
         textValue={textValue || undefined}
-        className="relative flex min-h-8 min-w-0 max-w-full cursor-default select-none items-center whitespace-nowrap rounded-paper px-2 py-1 pr-7 text-xs font-medium leading-5 outline-none data-[state=checked]:bg-mist/70 data-[highlighted]:bg-ink data-[highlighted]:text-paper data-[disabled]:pointer-events-none data-[disabled]:opacity-40 max-sm:text-sm [@media(pointer:coarse)]:min-h-11"
+        className="relative flex min-h-8.5 min-w-0 max-w-full cursor-default items-center rounded-paper py-1.5 pr-7 pl-2.5 text-sm leading-5 font-normal whitespace-nowrap text-ink transition-colors duration-100 outline-none select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-40 data-[state=checked]:bg-mist/80 data-[state=checked]:font-semibold data-[state=checked]:text-ink data-[highlighted]:bg-ink! data-[highlighted]:text-paper! [@media(pointer:coarse)]:min-h-11"
       >
         <SelectPrimitive.ItemText asChild>
           <span data-overflow-text className="block min-w-0 flex-1 truncate">
@@ -107,7 +102,7 @@ export function SelectOption({ value, children, disabled = false }) {
           </span>
         </SelectPrimitive.ItemText>
         <SelectPrimitive.ItemIndicator
-          className="absolute right-2 inline-flex size-4 items-center justify-center"
+          className="absolute right-2 inline-flex size-4 items-center justify-center font-mono text-xs"
           aria-hidden="true"
         >
           ✓
@@ -125,14 +120,14 @@ export function Details({ title = '高级设置', children, open = false }) {
       type="single"
       collapsible
       value={expanded ? 'content' : ''}
-      className="details mt-4 border-t border-line/60 text-xs"
+      className="details mt-4 border-t border-line/70 text-xs"
       onValueChange={(value) => setExpanded(!!value)}
     >
       <AccordionPrimitive.Item value="content">
         <AccordionPrimitive.Header className="m-0 text-inherit">
-          <AccordionPrimitive.Trigger className="accordion-trigger group flex w-full items-center justify-between gap-3 py-4 text-left font-semibold text-muted outline-none focus-visible:text-ink">
+          <AccordionPrimitive.Trigger className="accordion-trigger group flex w-full items-center justify-between gap-3 py-3.5 text-left text-[13.5px] font-medium text-secondary transition-colors duration-150 outline-none hover:text-ink focus-visible:text-ink">
             <span>{title}</span>
-            <Chevron className="transition-transform duration-200 ease-ui group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
+            <Chevron className="text-muted transition-transform duration-200 ease-ui group-data-[state=open]:rotate-180 motion-reduce:transition-none" />
           </AccordionPrimitive.Trigger>
         </AccordionPrimitive.Header>
         <AccordionPrimitive.Content forceMount asChild>

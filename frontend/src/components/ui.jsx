@@ -42,12 +42,14 @@ const icons = {
   help: BookOpen,
   library: Library,
 };
+
 export function Icon({ name = 'file', className = '' }) {
   const Glyph = icons[name] || FileText;
   return (
     <Glyph className={`icon ${className}`} strokeWidth={1.5} aria-hidden="true" focusable="false" />
   );
 }
+
 export function Button({
   children,
   variant = 'secondary',
@@ -91,6 +93,7 @@ export function Button({
     </button>
   );
 }
+
 // Page-level actions share one visual treatment; their behavior stays with each page.
 export function PageAction({ children, ...props }) {
   return (
@@ -99,15 +102,17 @@ export function PageAction({ children, ...props }) {
     </Button>
   );
 }
+
+// Cinnabar stamp animation ("确认 = 盖章 · 1.4 → 1") reserved strictly for verified/published states.
 export function Badge({ children, tone = 'neutral' }) {
   const { movement, duration } = useInteractionMotion();
   if (tone === 'confirmed') {
     return (
       <motion.span
         className="badge badge-confirmed"
-        initial={movement ? { scale: 1.13, rotate: -3, opacity: 0.5 } : false}
-        animate={{ scale: 1, rotate: 0, opacity: 1 }}
-        transition={{ duration: duration(0.24), ease: [0.2, 1.5, 0.35, 1] }}
+        initial={movement ? { scale: 1.38, rotate: -3, opacity: 0.45 } : false}
+        animate={{ scale: 1, rotate: -1, opacity: 1 }}
+        transition={{ duration: duration(0.24), ease: [0.2, 1.35, 0.35, 1] }}
       >
         {children}
       </motion.span>
@@ -115,6 +120,7 @@ export function Badge({ children, tone = 'neutral' }) {
   }
   return <span className={`badge badge-${tone}`}>{children}</span>;
 }
+
 export function Notice({ children, tone = 'neutral', ...props }) {
   return (
     <div
@@ -127,14 +133,13 @@ export function Notice({ children, tone = 'neutral', ...props }) {
     </div>
   );
 }
+
 export function Field({ label, children, hint }) {
   const generatedId = useId();
   const id = children?.props?.id || generatedId;
   return (
     <div className="field">
-      <label htmlFor={id} className="font-semibold">
-        {label}
-      </label>
+      <label htmlFor={id}>{label}</label>
       {isValidElement(children)
         ? cloneElement(children, {
             id,
@@ -145,9 +150,18 @@ export function Field({ label, children, hint }) {
     </div>
   );
 }
-export function Panel({ title, action, children, className = '' }) {
+
+export function Panel({ title, action, variant = 'folio', children, className = '' }) {
+  const variantClass =
+    variant === 'sheet'
+      ? 'panel-sheet'
+      : variant === 'quiet'
+        ? 'panel-quiet'
+        : variant === 'bare'
+          ? 'panel-bare'
+          : '';
   return (
-    <section className={`panel ${className}`}>
+    <section className={`panel ${variantClass} ${className}`}>
       {title && (
         <div className="panel-heading">
           <h2>{title}</h2>
@@ -158,17 +172,27 @@ export function Panel({ title, action, children, className = '' }) {
     </section>
   );
 }
-export function Empty({ title, children, icon = 'file' }) {
+
+export function Empty({ title, children, icon = 'file', action = null }) {
   return (
     <div className="empty-state">
       <span className="empty-icon">
+        <img
+          src="/ink-brush-ring.png"
+          alt=""
+          aria-hidden="true"
+          decoding="async"
+          className="empty-ring-art"
+        />
         <Icon name={icon} />
       </span>
       <h3>{title}</h3>
       <p>{children}</p>
+      {action && <div className="mt-5">{action}</div>}
     </div>
   );
 }
+
 export function Steps({ labels, current = 0, reached = current, onSelect, disabled = false }) {
   const { duration } = useInteractionMotion();
   const active = Math.max(
@@ -189,7 +213,7 @@ export function Steps({ labels, current = 0, reached = current, onSelect, disabl
         const contents = (
           <>
             <span className="step-node" aria-hidden="true">
-              {done ? <Icon name="check" /> : String(i + 1).padStart(2, '0')}
+              {done ? <Icon name="check" className="size-3.5" /> : String(i + 1).padStart(2, '0')}
             </span>
             <b>{label}</b>
             <span className="step-state">{selected ? '当前步骤' : done ? '已完成' : '待开始'}</span>
@@ -213,7 +237,7 @@ export function Steps({ labels, current = 0, reached = current, onSelect, disabl
             {onSelect ? (
               <button
                 type="button"
-                className="relative z-2 flex w-full min-w-0 flex-col items-center gap-1.5 rounded-paper disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand"
+                className="relative z-2 flex w-full min-w-0 flex-col items-center gap-1.5 rounded-paper disabled:cursor-not-allowed focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
                 disabled={disabled || i > reached}
                 aria-current={selected ? 'step' : undefined}
                 onClick={() => onSelect(i)}
@@ -229,6 +253,7 @@ export function Steps({ labels, current = 0, reached = current, onSelect, disabl
     </ol>
   );
 }
+
 export function Citations({ entries = [], openSource }) {
   return (
     <div className="citation-list">
@@ -243,16 +268,25 @@ export function Citations({ entries = [], openSource }) {
         >
           <Icon name="file" />
           <span>
-            {entry.id ? `${entry.id} · ` : ''}
-            {fileName(entry.metadata.source)} · v{entry.metadata.versionNumber ?? '未知'} ·{' '}
-            {entry.metadata.startLine}–{entry.metadata.endLine}行
+            {entry.id ? (
+              <strong className="mr-1.5 font-mono font-medium text-cinnabar">[{entry.id}]</strong>
+            ) : null}
+            <span className="font-medium text-ink">{fileName(entry.metadata.source)}</span>
+            <span className="font-mono text-muted">
+              {' '}
+              · v{entry.metadata.versionNumber ?? '未知'} · {entry.metadata.startLine}–
+              {entry.metadata.endLine}行
+            </span>
           </span>
-          <span aria-hidden="true">↗</span>
+          <span className="font-mono text-muted" aria-hidden="true">
+            ↗
+          </span>
         </button>
       ))}
     </div>
   );
 }
+
 export function Modal({ open, onOpenChange, title, description, children, className = '' }) {
   const returnFocus = useRef(null);
   const { movement, duration } = useInteractionMotion();
@@ -260,6 +294,7 @@ export function Modal({ open, onOpenChange, title, description, children, classN
   const from = drawer
     ? { opacity: 0, x: movement ? '-100%' : 0, y: 0, scale: 1 }
     : { opacity: 0, x: 0, y: movement ? 8 : 0, scale: movement ? 0.97 : 1 };
+
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal forceMount>
@@ -322,7 +357,9 @@ export function Modal({ open, onOpenChange, title, description, children, classN
               >
                 <div className="modal-heading">
                   <div>
-                    <Dialog.Title>{title}</Dialog.Title>
+                    <Dialog.Title asChild>
+                      <h2>{title}</h2>
+                    </Dialog.Title>
                     <Dialog.Description>{description}</Dialog.Description>
                   </div>
                   <Dialog.Close asChild>
@@ -340,6 +377,7 @@ export function Modal({ open, onOpenChange, title, description, children, classN
     </Dialog.Root>
   );
 }
+
 export function Confirm({
   open,
   onOpenChange,
@@ -368,6 +406,7 @@ export function Confirm({
     </Modal>
   );
 }
+
 export function RunDetails({ data, historic = false }) {
   return (
     <Details title={historic ? '历史处理详情' : '处理详情'}>
@@ -376,6 +415,7 @@ export function RunDetails({ data, historic = false }) {
     </Details>
   );
 }
+
 export function SourceDialog({ state, close }) {
   const [view, setView] = useState('original');
   useEffect(() => {
@@ -385,6 +425,7 @@ export function SourceDialog({ state, close }) {
     if (state.data && view === 'original' && state.range)
       document.getElementById(`source-line-${state.range[0]}`)?.scrollIntoView({ block: 'center' });
   }, [state.data, state.range, view]);
+
   return (
     <Modal
       open={!!state.source}
@@ -392,11 +433,15 @@ export function SourceDialog({ state, close }) {
         if (!value) close();
       }}
       title={state.data?.name || '规范原文'}
-      description="已登记版本原文 · 查看不会调用模型"
+      description={
+        state.range
+          ? `已登记版本原文 · 定位第 ${state.range[0]}–${state.range[1]} 行 · 查看不调用模型`
+          : '已登记版本原文 · 查看不会调用模型'
+      }
       className="source-modal"
     >
       <AnimatedTabs
-        className="px-6"
+        className="px-6 sm:px-7"
         label="原文查看方式"
         value={view}
         onChange={setView}
@@ -407,7 +452,9 @@ export function SourceDialog({ state, close }) {
       />
       <ContentTransition value={view} className="source-body">
         {state.loading ? (
-          <p role="status">正在读取原文…</p>
+          <p role="status" className="muted">
+            正在读取原文…
+          </p>
         ) : state.error ? (
           <Notice tone="danger">{state.error}</Notice>
         ) : view === 'original' ? (
@@ -430,10 +477,12 @@ export function SourceDialog({ state, close }) {
         ) : (
           state.data?.chunks.map((chunk) => (
             <article className="evidence" key={chunk.chunk_id}>
-              <h3>{chunk.heading_path?.at(-1) || '正文'}</h3>
-              <small>
-                第{chunk.start_line}–{chunk.end_line}行
-              </small>
+              <div className="flex items-baseline justify-between gap-3">
+                <h3>{chunk.heading_path?.at(-1) || '正文'}</h3>
+                <small>
+                  第{chunk.start_line}–{chunk.end_line}行
+                </small>
+              </div>
               <pre>{chunk.text}</pre>
             </article>
           ))

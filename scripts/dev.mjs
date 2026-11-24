@@ -84,7 +84,7 @@ export function createDevSession({
     if (!command.preserveOnStop) owned.add(child);
     for (const stream of [child.stdout, child.stderr]) {
       createInterface({ input: stream }).on('line', (line) => log(command.name, line));
-    }
+    } 
     child.once('error', () => {
       if (service && !stopping) void stop(1, `${command.name}启动失败。`);
     });

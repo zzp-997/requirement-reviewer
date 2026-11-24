@@ -7,7 +7,9 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "release": "node scripts/release.mjs",
+    "release": "node scripts/release.mjs preview",
+    "release:preview": "node scripts/release.mjs preview",
+    "release:prod": "node scripts/release.mjs production",
     "deploy:prepare": "node scripts/prepare-vercel.mjs",
     "rag:preview": "node scripts/python.mjs -m backend.rag.preview",
     "rag:embed": "node scripts/python.mjs -m backend.rag.embedding_demo",
