@@ -40,6 +40,8 @@ npm run dev
 
 功能分支先合入 `dev`，运行 `npm run release:preview -- "调整问答页布局"`；测试完成后，经用户授权将 `dev` 合入 `master`，运行 `npm run release:prod`。已有暂存内容时只提交暂存区，否则脚本自动收集应用代码、文档和项目配置。旧命令 `npm run release` 对应 `dev` 测试环境。`gpt-style` 保留此次合并前的旧 `master`，作为样式版本快照。[首次登录与发布说明](docs/Vercel部署与交接.md#一键提交与发布)
 
+当前样式功能分支为 `agy-style`（原 `style`），本地和 Gitee/GitHub 已同步改名；历史部署中的旧分支名称保留。
+
 ## 使用工作台
 
 - **规范管理**　上传 Markdown 或 TXT，预览分块并发布。更新已有规范时保留历史版本和原文。

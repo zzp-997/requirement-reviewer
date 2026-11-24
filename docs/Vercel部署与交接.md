@@ -41,7 +41,7 @@
 
 旧命令 `npm run release` 仅在 `dev` 发布到 Preview。测试完成后，经用户授权将 `dev` 合入 `master`，再运行 `npm run release:prod` 使用 Production 环境配置构建。
 
-两个命令都先提交并将对应分支推送至 Gitee 和 GitHub。已有暂存内容时只提交暂存区，否则自动收集应用源码、项目配置和文档。测试发布在 READY 后绑定测试地址；正式发布由 Vercel 分配生产域名，并在项目概述的「生产部署」中展示。脚本核验对应域名上的部署 ID、环境和提交号，并将来源分支记录为 releaseBranch 元数据。GitHub 已连接项目，发布配置关闭 `master`、`dev`、`style` 与 `gpt-style` 的 Git 自动部署，由命令明确选择环境。首次使用先执行 `npx --yes vercel@66.0.0 login`。
+两个命令都先提交并将对应分支推送至 Gitee 和 GitHub。已有暂存内容时只提交暂存区，否则自动收集应用源码、项目配置和文档。测试发布在 READY 后绑定测试地址；正式发布由 Vercel 分配生产域名，并在项目概述的「生产部署」中展示。脚本核验对应域名上的部署 ID、环境和提交号，并将来源分支记录为 releaseBranch 元数据。GitHub 已连接项目，发布配置关闭 `master`、`dev`、`agy-style` 与 `gpt-style` 的 Git 自动部署，由命令明确选择环境。首次使用先执行 `npx --yes vercel@66.0.0 login`。
 
 ## 单独准备部署源码
 
