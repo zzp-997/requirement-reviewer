@@ -5,7 +5,7 @@ import { knowledgeApi, uploadApi } from '../../lib/services.js';
 import { useResource } from '../../lib/hooks.js';
 import { useWorkbench } from '../../lib/context.js';
 import AnimatedTabs from '../../components/AnimatedTabs.jsx';
-import { ContentTransition } from '../../lib/motion.jsx';
+import { ContentTransition, InkRiseItem, PresenceReveal } from '../../lib/motion.jsx';
 import {
   Select,
   SelectOption,
@@ -24,9 +24,11 @@ import {
 } from '../../components/ui.jsx';
 
 const loadDrafts = uploadApi.list;
+
 export default function KnowledgePage({ active, intent }) {
   const { catalog, status, reloadKnowledge, task, openSource, navigate } = useWorkbench();
   const drafts = useResource(loadDrafts, active);
+
   useEffect(() => {
     const refresh = () => {
       if (active && !task.busy) drafts.reload();
@@ -34,6 +36,7 @@ export default function KnowledgePage({ active, intent }) {
     window.addEventListener('focus', refresh);
     return () => window.removeEventListener('focus', refresh);
   }, [active, task.busy, drafts.reload]);
+
   const [tab, setTab] = useState('catalog'),
     [targetId, setTargetId] = useState('');
   const [file, setFile] = useState(null),
@@ -46,20 +49,24 @@ export default function KnowledgePage({ active, intent }) {
     [page, setPage] = useState(0),
     [confirm, setConfirm] = useState(false),
     [lastRun, setLastRun] = useState(null);
+
   const generation = useRef(0),
     planSequence = useRef(0);
   const versions = catalog.data?.versions || [];
   const current = versions.filter((v) => v.isCurrent);
+  const activeCount = current.filter((v) => v.isActive).length;
   const target = versions.find((v) => v.documentId === targetId && v.isCurrent && v.isActive);
   const targetVersion = target?.versionId;
   const changed =
     preview && (preview.chunkSize !== Number(size) || preview.overlap !== Number(overlap));
+
   useEffect(() => {
     if (!intent) return;
     setTab(intent.tab === 'upload-preserve' ? 'upload' : intent.tab);
     setConfirm(false);
     if (intent.tab === 'upload') setTargetId('');
   }, [intent]);
+
   const refreshPlan = useCallback(
     async (id, signal) => {
       const sequence = ++planSequence.current;
@@ -83,6 +90,7 @@ export default function KnowledgePage({ active, intent }) {
     },
     [targetId, targetVersion],
   );
+
   useEffect(() => {
     setPlan(null);
     setConfirm(false);
@@ -94,6 +102,7 @@ export default function KnowledgePage({ active, intent }) {
       controller.abort();
     };
   }, [preview, refreshPlan]);
+
   useEffect(() => {
     if (plan?.status !== 'processing' || !preview) return;
     const timer = setTimeout(async () => {
@@ -110,6 +119,7 @@ export default function KnowledgePage({ active, intent }) {
     setConfirm(false);
     setTab('upload');
   }
+
   async function previewDocument(event) {
     event.preventDefault();
     const sequence = ++generation.current;
@@ -148,6 +158,7 @@ export default function KnowledgePage({ active, intent }) {
       await drafts.reload();
     });
   }
+
   async function openDraft(id) {
     if (!id) return;
     await task.run('正在打开上传草稿', async () => {
@@ -162,6 +173,7 @@ export default function KnowledgePage({ active, intent }) {
       setLastRun(null);
     });
   }
+
   async function ingest() {
     if (
       !preview ||
@@ -193,11 +205,11 @@ export default function KnowledgePage({ active, intent }) {
         );
         setLastRun(next);
       } finally {
-        // All recovery operations are GET; a failed mutation is never retried.
         await Promise.allSettled([refreshPlan(frozen.id), drafts.reload(), reloadKnowledge()]);
       }
     });
   }
+
   async function changeStatus(version) {
     await task.run('正在更新规范状态', async () => {
       try {
@@ -210,6 +222,7 @@ export default function KnowledgePage({ active, intent }) {
       }
     });
   }
+
   const rows = preview
     ? view === 'chunks'
       ? preview.chunks
@@ -217,19 +230,25 @@ export default function KnowledgePage({ active, intent }) {
     : [];
   const perPage = view === 'chunks' ? 20 : 100,
     pageCount = Math.max(1, Math.ceil(rows.length / perPage));
+
   return (
     <div className="page-stack">
       <PageHeading
-        number="03"
-        english="DOCUMENT LIBRARY"
+        kicker="典藏与版本"
+        meta={
+          catalog.data?.documentCount != null
+            ? `${activeCount}份生效 · ${versions.length}个版本`
+            : '正在读取目录'
+        }
         title="规范管理"
-        description="维护当前依据，保留每个历史版本。"
+        description="维护团队现行业务规范，完整保留历次修订版本与原文行号。"
       >
         <PageAction onClick={() => startUpload()} disabled={!!task.busy}>
           <Icon name="plus" />
           上传规范
         </PageAction>
       </PageHeading>
+
       <AnimatedTabs
         label="规范管理视图"
         value={tab}
@@ -240,9 +259,10 @@ export default function KnowledgePage({ active, intent }) {
             label: '规范目录',
             suffix: <span>{catalog.data?.documentCount ?? '—'}</span>,
           },
-          { id: 'upload', label: '上传规范' },
+          { id: 'upload', label: '上传与分块' },
         ]}
       />
+
       <ContentTransition value={tab} className="page-stack">
         {tab === 'catalog' ? (
           <>
@@ -250,7 +270,7 @@ export default function KnowledgePage({ active, intent }) {
               <div>
                 <span>当前生效</span>
                 <strong>
-                  {current.filter((v) => v.isActive).length}
+                  {activeCount}
                   <small>份规范</small>
                 </strong>
               </div>
@@ -269,7 +289,9 @@ export default function KnowledgePage({ active, intent }) {
                 </strong>
               </div>
             </div>
+
             <Panel
+              variant="bare"
               title="已登记规范"
               action={
                 <Button
@@ -297,76 +319,86 @@ export default function KnowledgePage({ active, intent }) {
                 >
                   {catalog.error
                     ? '请按上方状态提示检查存储，再手动刷新。'
-                    : '上传并发布后，规范会出现在这里。'}
+                    : '上传并发布首份规范后，目录与版本记录将在此呈现。'}
                 </Empty>
               ) : (
-                <div className="catalog-list">
-                  {[...new Set(versions.map((v) => v.documentId))].map((id) => {
+                <div className="catalog-list border-t border-ink/75">
+                  {[...new Set(versions.map((v) => v.documentId))].map((id, idx) => {
                     const group = versions.filter((v) => v.documentId === id),
                       latest = group.find((v) => v.isCurrent),
                       title = group[0].title;
                     return (
-                      <article className="document-row" key={id}>
-                        <span className="document-symbol">
-                          <Icon name="file" />
-                        </span>
-                        <div className="min-w-0 flex-1">
-                          <div className="document-title">
-                            <h3>{title}</h3>
-                            <Badge tone={latest?.isActive ? 'success' : 'neutral'}>
-                              {latest?.isActive ? '生效中' : '已停用'}
-                            </Badge>
+                      <InkRiseItem key={id} index={idx}>
+                        <article className="document-row">
+                          <div className="flex min-w-0 flex-1 items-start gap-4">
+                            <span className="document-symbol" aria-hidden="true">
+                              <Icon name="file" />
+                            </span>
+                            <div className="min-w-0 flex-1">
+                              <div className="document-title">
+                                <h3>{title}</h3>
+                                <Badge tone={latest?.isActive ? 'success' : 'neutral'}>
+                                  {latest?.isActive ? '生效中' : '已停用'}
+                                </Badge>
+                              </div>
+                              <p className="font-mono text-xs text-muted">
+                                {latest
+                                  ? `v${latest.versionNumber} · ${latest.chunkCount} 个片段 · ${fileName(latest.source)}`
+                                  : '无当前版本'}
+                              </p>
+                              <Details title={`版本沿革 · ${group.length} 个版本`}>
+                                <div className="pt-1">
+                                  {group.map((v) => (
+                                    <div className="version-row" key={v.versionId}>
+                                      <span>
+                                        v{v.versionNumber} · {v.isCurrent ? '当前版本' : '历史版本'}{' '}
+                                        · {v.chunkCount} 片段
+                                      </span>
+                                      <Button variant="ghost" onClick={() => openSource(v.source)}>
+                                        查看原文
+                                      </Button>
+                                    </div>
+                                  ))}
+                                </div>
+                              </Details>
+                            </div>
                           </div>
-                          <p className="muted">
-                            {latest
-                              ? `当前 v${latest.versionNumber} · ${latest.chunkCount}个片段 · ${fileName(latest.source)}`
-                              : '没有当前版本'}{' '}
-                          </p>
-                          <Details title={`版本记录 · ${group.length}个版本`}>
-                            {group.map((v) => (
-                              <div className="version-row" key={v.versionId}>
-                                <span>
-                                  v{v.versionNumber} · {v.isCurrent ? '当前版本' : '历史版本'} ·{' '}
-                                  {v.chunkCount}片段
-                                </span>
-                                <Button variant="ghost" onClick={() => openSource(v.source)}>
+
+                          <div className="document-actions">
+                            {latest && (
+                              <>
+                                <Button
+                                  disabled={!!task.busy}
+                                  onClick={() => openSource(latest.source)}
+                                >
                                   查看原文
                                 </Button>
-                              </div>
-                            ))}
-                          </Details>
-                        </div>
-                        <div className="document-actions">
-                          {latest && (
-                            <>
-                              <Button
-                                disabled={!!task.busy}
-                                onClick={() => openSource(latest.source)}
-                              >
-                                查看原文
-                              </Button>
-                              {latest.isActive && (
-                                <Button disabled={!!task.busy} onClick={() => startUpload(latest)}>
-                                  更新规范
+                                {latest.isActive && (
+                                  <Button
+                                    disabled={!!task.busy}
+                                    onClick={() => startUpload(latest)}
+                                  >
+                                    更新规范
+                                  </Button>
+                                )}
+                                <Button
+                                  variant="ghost"
+                                  disabled={!!task.busy}
+                                  onClick={() => changeStatus(latest)}
+                                >
+                                  {latest.isActive ? '停用' : '恢复'}
                                 </Button>
-                              )}
-                              <Button
-                                variant="ghost"
-                                disabled={!!task.busy}
-                                onClick={() => changeStatus(latest)}
-                              >
-                                {latest.isActive ? '停用' : '恢复'}
-                              </Button>
-                            </>
-                          )}
-                        </div>
-                      </article>
+                              </>
+                            )}
+                          </div>
+                        </article>
+                      </InkRiseItem>
                     );
                   })}
                 </div>
               )}
             </Panel>
-            <p className="footnote">停用规范不再参与检索，历史版本与引用保留。</p>
+            <p className="footnote">停用规范不再参与在线检索，已有历史版本与原文引用永久保留。</p>
           </>
         ) : (
           <>
@@ -375,14 +407,14 @@ export default function KnowledgePage({ active, intent }) {
               current={plan?.indexed ? 3 : preview ? 1 : 0}
             />
             <div className="workspace-grid">
-              <aside className="space-y-5">
-                <Panel title="上传文档">
+              <aside className="desk-aside">
+                <Panel variant="sheet" title="上传与分块">
                   <form onSubmit={previewDocument}>
                     <fieldset disabled={!!task.busy}>
                       <label className="file-drop">
                         <Icon name="upload" />
-                        <strong>{file?.name || '选择规范文件'}</strong>
-                        <span>Markdown / TXT · 最大2 MiB</span>
+                        <strong>{file?.name || '点击选择规范文档'}</strong>
+                        <span>UTF-8 Markdown / TXT · 最大 2 MiB</span>
                         <input
                           aria-label="选择规范文件"
                           type="file"
@@ -396,6 +428,7 @@ export default function KnowledgePage({ active, intent }) {
                           }}
                         />
                       </label>
+
                       <Field label="发布方式">
                         <Select
                           value={targetId}
@@ -414,8 +447,9 @@ export default function KnowledgePage({ active, intent }) {
                             ))}
                         </Select>
                       </Field>
-                      <Details title="分块设置">
-                        <div className="grid grid-cols-2 gap-3">
+
+                      <Details title="分块参数设置">
+                        <div className="grid grid-cols-2 gap-3 pt-1">
                           <Field label="块长度（字符）">
                             <input
                               type="number"
@@ -441,10 +475,11 @@ export default function KnowledgePage({ active, intent }) {
                             />
                           </Field>
                         </div>
-                        <p className="muted">重叠不超过块长度的一半。</p>
+                        <p className="muted">重叠长度不超过块长度的一半。</p>
                       </Details>
+
                       <Button
-                        className="w-full mt-5"
+                        className="mt-5 w-full"
                         variant="primary"
                         type="submit"
                         disabled={!file && !preview}
@@ -455,43 +490,46 @@ export default function KnowledgePage({ active, intent }) {
                       </Button>
                     </fieldset>
                   </form>
-                </Panel>
-                <Panel
-                  title="上传草稿"
-                  action={
-                    <Button
-                      variant="ghost"
-                      onClick={drafts.reload}
-                      disabled={drafts.loading || !!task.busy}
-                      aria-label="刷新草稿"
-                    >
-                      <Icon name="refresh" />
-                    </Button>
-                  }
-                >
-                  <Field label="打开已上传文档">
-                    <Select
-                      value={preview?.uploadId || ''}
-                      disabled={!!task.busy}
-                      onValueChange={(value) => openDraft(value)}
-                    >
-                      <SelectOption value="">选择上传草稿</SelectOption>
-                      {drafts.data?.drafts.map((d) => (
-                        <SelectOption key={d.uploadId} value={d.uploadId}>
-                          {d.fileName}
-                        </SelectOption>
-                      ))}
-                    </Select>
-                  </Field>
-                  <p className="footnote">{drafts.data?.total ?? 0}份草稿</p>
-                  {drafts.error && <Notice tone="danger">{drafts.error}</Notice>}
+
+                  <div className="mt-6 border-t border-line/75 pt-5">
+                    <div className="mb-2 flex items-center justify-between gap-2">
+                      <span className="text-xs font-semibold text-secondary">
+                        已保存草稿（{drafts.data?.total ?? 0}）
+                      </span>
+                      <Button
+                        variant="ghost"
+                        className="min-h-7 px-2 py-0.5 text-xs"
+                        onClick={drafts.reload}
+                        disabled={drafts.loading || !!task.busy}
+                        aria-label="刷新草稿"
+                      >
+                        <Icon name="refresh" className="size-3.5" />
+                      </Button>
+                    </div>
+                    <Field label="打开已上传文档">
+                      <Select
+                        value={preview?.uploadId || ''}
+                        disabled={!!task.busy}
+                        onValueChange={(value) => openDraft(value)}
+                      >
+                        <SelectOption value="">选择上传草稿</SelectOption>
+                        {drafts.data?.drafts.map((d) => (
+                          <SelectOption key={d.uploadId} value={d.uploadId}>
+                            {d.fileName}
+                          </SelectOption>
+                        ))}
+                      </Select>
+                    </Field>
+                    {drafts.error && <Notice tone="danger">{drafts.error}</Notice>}
+                  </div>
                 </Panel>
               </aside>
-              <div className="min-w-0 space-y-5">
+
+              <div className="min-w-0 space-y-7">
                 {!preview ? (
-                  <Panel>
-                    <Empty icon="upload" title="检查文档，再发布入库">
-                      上传规范后，在这里检查内容并发布。
+                  <Panel variant="bare">
+                    <Empty icon="upload" title="展卷核对后发布入库">
+                      选择规范文档后，可在此逐行核对原文、清洗结果与检索片段，再发布为生效规范。
                     </Empty>
                   </Panel>
                 ) : (
@@ -504,9 +542,9 @@ export default function KnowledgePage({ active, intent }) {
                         </Badge>
                       }
                     >
-                      <div className="flex flex-wrap items-center gap-3 mb-4">
-                        <span className="muted">
-                          {preview.originalChars}字 · {preview.chunkCount}个片段
+                      <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                        <span className="font-mono text-xs text-muted">
+                          全文 {preview.originalChars} 字 · 切分 {preview.chunkCount} 个片段
                         </span>
                         <Button
                           variant="ghost"
@@ -515,6 +553,7 @@ export default function KnowledgePage({ active, intent }) {
                           导出预览
                         </Button>
                       </div>
+
                       <AnimatedTabs
                         label="文档预览视图"
                         value={view}
@@ -528,14 +567,15 @@ export default function KnowledgePage({ active, intent }) {
                           { id: 'cleaned', label: '整理结果' },
                         ]}
                       />
-                      <ContentTransition value={view} className="preview-scroll">
+
+                      <ContentTransition value={`${view}-${page}`} className="preview-scroll">
                         {rows.slice(page * perPage, (page + 1) * perPage).map((item, index) =>
                           view === 'chunks' ? (
-                            <article className="evidence" key={item.chunk_id}>
-                              <div className="flex justify-between gap-3">
+                            <article className="evidence px-4" key={item.chunk_id}>
+                              <div className="flex items-baseline justify-between gap-3">
                                 <h3>{item.heading_path?.at(-1) || '正文'}</h3>
                                 <small>
-                                  {item.start_line}–{item.end_line}行
+                                  第 {item.start_line}–{item.end_line} 行
                                 </small>
                               </div>
                               <pre>{item.text}</pre>
@@ -552,6 +592,7 @@ export default function KnowledgePage({ active, intent }) {
                           ),
                         )}
                       </ContentTransition>
+
                       <div className="pagination">
                         <Button disabled={page === 0} onClick={() => setPage((p) => p - 1)}>
                           上一页
@@ -567,8 +608,9 @@ export default function KnowledgePage({ active, intent }) {
                         </Button>
                       </div>
                     </Panel>
-                    <Panel title="发布规范">
-                      {planError && (
+
+                    <Panel variant="sheet" title="发布规范">
+                      <PresenceReveal show={!!planError}>
                         <Notice tone="danger">
                           {planError}
                           <Button
@@ -579,74 +621,76 @@ export default function KnowledgePage({ active, intent }) {
                             刷新发布状态
                           </Button>
                         </Notice>
-                      )}
-                      {changed && (
-                        <Notice tone="warning">分块参数已修改，请重新预览后发布。</Notice>
-                      )}
+                      </PresenceReveal>
+                      <PresenceReveal show={!!changed}>
+                        <Notice tone="warning">分块参数已修改，请重新预览后再发布。</Notice>
+                      </PresenceReveal>
                       {plan && (
                         <>
-                          <p className="mb-3">
+                          <p className="mb-3 text-sm text-body">
                             {plan.indexed
                               ? plan.isActive === false
-                                ? '已保存为历史版本。'
-                                : '已发布，可用于问答与评审。'
+                                ? '该版本已保存为历史记录。'
+                                : '规范已落印发布，可用于知识问答与需求评审。'
                               : plan.status === 'processing'
-                                ? '正在处理文档…'
-                                : '检查文档内容后即可发布。'}
+                                ? '正在向量化并写入知识库…'
+                                : '核对上方原文与分块无误后即可发布生效。'}
                           </p>
                           {plan.executionAvailable === false && plan.executionBlockedReason && (
                             <Notice tone="warning">{plan.executionBlockedReason}</Notice>
                           )}
-                          <Details title="处理详情">
-                            <p className="text-xs text-muted">
-                              {plan.completedChunks}/{plan.chunkCount}个片段已处理；剩余最多
-                              {plan.remainingRequests}次文档向量化。
-                            </p>
-                            {plan.isFirstDocument && (
-                              <>
-                                <p>
-                                  模型：{plan.requestedModel} · {plan.dimensions}维
-                                </p>
-                                <p>实际版本：{plan.actualModel || '首次处理后确定'}</p>
-                                <p className="break-all">服务地址：{plan.baseUrl}</p>
-                                <p>向量化指令：{plan.instructions}</p>
-                              </>
-                            )}
-                            <p>不调用生成或重排，失败不自动重试。</p>
+                          <Details title="向量化进度与参数详情">
+                            <div className="space-y-1 font-mono text-xs text-muted">
+                              <p>
+                                已完成 {plan.completedChunks}/{plan.chunkCount} 个片段 · 剩余最多{' '}
+                                {plan.remainingRequests} 次向量化请求
+                              </p>
+                              {plan.isFirstDocument && (
+                                <>
+                                  <p>
+                                    模型：{plan.requestedModel} · {plan.dimensions}维
+                                  </p>
+                                  <p>实际版本：{plan.actualModel || '首次处理后确定'}</p>
+                                  <p className="break-all">服务地址：{plan.baseUrl}</p>
+                                  <p>向量化指令：{plan.instructions}</p>
+                                </>
+                              )}
+                              <p>建库过程不调用生成或重排模型，失败不自动重试。</p>
+                            </div>
                           </Details>
                           {plan.lastError && <Notice tone="danger">{plan.lastError}</Notice>}
                           {plan.requestCountUncertain && (
                             <Notice tone="warning">
-                              上次发布中断，已完成内容保留。继续发布仅处理剩余内容。
+                              上次发布中断，已完成缓存保留；继续发布仅处理剩余片段。
                             </Notice>
                           )}
-                          <Button
-                            variant="primary"
-                            disabled={
-                              !!task.busy ||
-                              plan.executionAvailable === false ||
-                              plan.indexed ||
-                              plan.status === 'processing' ||
-                              changed ||
-                              !!(targetId && !target)
-                            }
-                            onClick={() => (target ? setConfirm(true) : ingest())}
-                          >
-                            {plan.executionAvailable === false
-                              ? '暂不可发布'
-                              : plan.indexed
-                                ? '已发布'
-                                : plan.status === 'processing'
-                                  ? '正在发布…'
-                                  : targetId
-                                    ? '发布新版本'
-                                    : '发布规范'}
-                          </Button>
-                          {plan.indexed && plan.isActive !== false && (
-                            <Button className="ml-3" onClick={() => navigate('qa')}>
-                              前往知识问答
+                          <div className="mt-4 flex flex-wrap gap-3">
+                            <Button
+                              variant="primary"
+                              disabled={
+                                !!task.busy ||
+                                plan.executionAvailable === false ||
+                                plan.indexed ||
+                                plan.status === 'processing' ||
+                                changed ||
+                                !!(targetId && !target)
+                              }
+                              onClick={() => (target ? setConfirm(true) : ingest())}
+                            >
+                              {plan.executionAvailable === false
+                                ? '暂不可发布'
+                                : plan.indexed
+                                  ? '已发布'
+                                  : plan.status === 'processing'
+                                    ? '正在发布…'
+                                    : targetId
+                                      ? '发布新版本'
+                                      : '发布规范'}
                             </Button>
-                          )}
+                            {plan.indexed && plan.isActive !== false && (
+                              <Button onClick={() => navigate('qa')}>前往知识问答</Button>
+                            )}
+                          </div>
                         </>
                       )}
                       {lastRun && <RunDetails data={lastRun} />}
@@ -658,21 +702,25 @@ export default function KnowledgePage({ active, intent }) {
           </>
         )}
       </ContentTransition>
+
       <Confirm
         open={confirm}
         onOpenChange={setConfirm}
         title="发布新版本？"
-        description="发布后将使用新版本作为问答与评审依据，旧版本保留。"
+        description="完整建库后将切换为当前生效依据，原有旧版本保留供追溯。"
         disabled={!!task.busy || changed || !plan || plan.executionAvailable === false}
-        label="发布新版本"
+        label="确认发布新版本"
         onConfirm={ingest}
       >
-        <p>{preview?.fileName}</p>
-        <p className="mt-3">将更新 {target?.title} 的当前版本。</p>
+        <p className="font-medium text-ink">{preview?.fileName}</p>
+        <p className="mt-2 text-secondary">将替换《{target?.title}》的当前生效版本。</p>
         {target && (
-          <Notice>
-            更新《{target.title}》v{target.versionNumber}。完整发布后切换生效版本，旧版保留。
-          </Notice>
+          <div className="mt-4">
+            <Notice>
+              当前生效版本为 v{target.versionNumber}
+              。新版本完整入库后才切换指针，失败不影响现行版本。
+            </Notice>
+          </div>
         )}
       </Confirm>
     </div>

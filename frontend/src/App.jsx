@@ -11,7 +11,7 @@ import ToolsPage from './features/tools/ToolsPage.jsx';
 import KnowledgeGuide from './components/KnowledgeGuide.jsx';
 import WorkflowGuide from './components/WorkflowGuide.jsx';
 import InkBackdrop from './components/InkBackdrop.jsx';
-import { WorkspaceView } from './lib/motion.jsx';
+import { PresenceReveal, WorkspaceView } from './lib/motion.jsx';
 import AnimatedTabs from './components/AnimatedTabs.jsx';
 
 const routes = [
@@ -20,6 +20,7 @@ const routes = [
   { id: 'knowledge', label: '规范管理', icon: 'file', description: '文档、版本与生效状态' },
   { id: 'tools', label: '效果评估', icon: 'lab', description: '检索与回答质量' },
 ];
+
 const readRoute = () =>
   routes.some((r) => r.id === location.hash.slice(1)) ? location.hash.slice(1) : 'qa';
 const loadStatus = knowledgeApi.status;
@@ -39,10 +40,12 @@ export default function App() {
     task = useExclusiveTask();
   const [knowledgeIntent, setKnowledgeIntent] = useState(null);
   const [helpStep, setHelpStep] = useState(0);
+
   const openGuide = useCallback((step = 0) => {
     setHelpStep(step);
     setHelp(true);
   }, []);
+
   const knowledgeReady = status.data?.ready && !status.error && setup.data?.ready && !setup.error;
   const connectionLabel = setup.error
     ? '状态检查失败'
@@ -53,13 +56,16 @@ export default function App() {
         all_disabled: '规范全部停用',
         attention: '知识库待检查',
       }[setup.data?.state] || (status.loading || setup.loading ? '正在连接知识库' : '知识库未就绪');
+
   const [source, setSource] = useState({ source: null }),
     sourceSequence = useRef(0),
     sourceController = useRef(null);
+
   const reloadKnowledge = useCallback(
     () => Promise.allSettled([status.reload(), catalog.reload(), setup.reload()]),
     [status.reload, catalog.reload, setup.reload],
   );
+
   const navigate = useCallback((id, intent = null) => {
     if (!routes.some((r) => r.id === id)) return;
     setPage(id);
@@ -68,6 +74,7 @@ export default function App() {
     if (id === 'knowledge' && intent) setKnowledgeIntent({ tab: intent, key: Date.now() });
     window.scrollTo({ top: 0 });
   }, []);
+
   useEffect(() => {
     const change = () => {
       setPage(readRoute());
@@ -76,9 +83,11 @@ export default function App() {
     window.addEventListener('hashchange', change);
     return () => window.removeEventListener('hashchange', change);
   }, []);
+
   useEffect(() => {
     document.title = `${routes.find((r) => r.id === page)?.label} · ${APP_NAME}`;
   }, [page]);
+
   const openSource = useCallback(async (path, range = null) => {
     const sequence = ++sourceSequence.current;
     sourceController.current?.abort();
@@ -93,16 +102,20 @@ export default function App() {
         setSource({ source: path, range, error: error.message });
     }
   }, []);
+
   useEffect(() => () => sourceController.current?.abort(), []);
+
   const closeSource = () => {
     sourceSequence.current++;
     sourceController.current?.abort();
     setSource({ source: null });
   };
+
   function openQuestion(value) {
     setSeed({ ...value, key: Date.now() });
     navigate('qa');
   }
+
   function navigation() {
     return (
       <AnimatedTabs
@@ -115,6 +128,11 @@ export default function App() {
       />
     );
   }
+
+  const statusText = knowledgeReady
+    ? `${status.data.documentCount}份生效 · ${status.data.chunkCount}片段`
+    : connectionLabel;
+
   return (
     <WorkbenchContext.Provider
       value={{ status, catalog, setup, task, reloadKnowledge, openSource, navigate, openGuide }}
@@ -123,87 +141,87 @@ export default function App() {
         跳到主要内容
       </a>
       <InkBackdrop />
-      <div className="app-shell relative">
+      <div className="app-shell">
         <header className="site-masthead">
-          <a className="brand" href="#qa" onClick={() => navigate('qa')}>
-            <span className="brand-mark" aria-hidden="true">
-              知
-            </span>
-            <span className="brand-wordmark">
-              <strong>{APP_NAME}</strong>
-              <small>{APP_TAGLINE}</small>
-            </span>
-          </a>
-          <div className="desktop-navigation hidden lg:block">{navigation()}</div>
-          <div className="masthead-actions">
-            <Button variant="ghost" className="hidden sm:inline-flex" onClick={() => openGuide()}>
-              <Icon name="help" />
-              操作指南
-            </Button>
-            <Button
-              variant="ghost"
-              className="lg:hidden"
-              onClick={() => setMenu(true)}
-              aria-label="打开导航"
-            >
-              <Icon name="menu" />
-            </Button>
-          </div>
-        </header>
-        <div className="main-shell">
-          <header className="app-header">
-            <div className="flex items-center gap-3">
-              <span className="breadcrumb">
-                工作空间 <span>/</span> <strong>{routes.find((r) => r.id === page).label}</strong>
+          <div className="masthead-inner">
+            <a className="brand" href="#qa" onClick={() => navigate('qa')}>
+              <span className="seal-mark brand-seal" aria-hidden="true">
+                知
               </span>
-            </div>
-            <div className="header-actions">
-              <span className="header-status">
-                <i className={knowledgeReady ? 'status-dot' : 'status-dot offline'} />
-                {knowledgeReady ? `${status.data.documentCount}份规范生效` : connectionLabel}
+              <span className="brand-wordmark">
+                <strong>{APP_NAME}</strong>
+                <small>{APP_TAGLINE}</small>
               </span>
+            </a>
+
+            <div className="desktop-navigation hidden lg:block">{navigation()}</div>
+
+            <div className="masthead-actions">
+              <div className="kb-readout" aria-live="polite">
+                <i className={knowledgeReady ? 'status-dot ready' : 'status-dot offline'} />
+                <span>{statusText}</span>
+                <span className="workspace-mode-tag">· {cloudWorkspace ? '云端' : '本机'}</span>
+                <Button
+                  variant="ghost"
+                  className="min-h-8 px-1.5 py-1"
+                  onClick={reloadKnowledge}
+                  disabled={status.loading || catalog.loading || setup.loading || !!task.busy}
+                  aria-label="刷新知识库状态"
+                >
+                  <Icon name="refresh" className="size-3.5" />
+                </Button>
+              </div>
+              <Button variant="ghost" className="hidden sm:inline-flex" onClick={() => openGuide()}>
+                <Icon name="help" />
+                操作指南
+              </Button>
               <Button
                 variant="ghost"
-                onClick={reloadKnowledge}
-                disabled={status.loading || catalog.loading || setup.loading || !!task.busy}
-                aria-label="刷新知识库状态"
+                className="lg:hidden"
+                onClick={() => setMenu(true)}
+                aria-label="打开导航"
               >
-                <Icon name="refresh" />
+                <Icon name="menu" />
               </Button>
-              <span className="local-badge hidden sm:inline-flex">
-                {cloudWorkspace ? '云端空间' : '本地空间'}
-              </span>
             </div>
-          </header>
+          </div>
+        </header>
+
+        <div className="main-shell">
           <main id="main-content" className="main-content" tabIndex="-1">
             <KnowledgeGuide />
-            {task.busy && (
-              <div className="busy-bar" role="status">
+            <PresenceReveal show={!!task.busy}>
+              <div className="busy-bar mt-6" role="status">
                 <span className="loading-dot" />
-                {task.busy}…
+                <span>{task.busy}…</span>
               </div>
-            )}
-            {task.error && (
-              <Notice tone="danger">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <strong>操作未完成</strong>
-                    <p>{task.error.message}</p>
-                    {task.error.detail && (
-                      <Details title="错误详情">
-                        {task.error.detail.stage ? `阶段：${task.error.detail.stage} · ` : ''}
-                        Embedding {task.error.detail.modelRequests ?? '未知'}次 · 生成{' '}
-                        {task.error.detail.generationRequests ?? '未知'}次 · 重排{' '}
-                        {task.error.detail.rerankRequests ?? '未知'}次。未自动重试。
-                      </Details>
-                    )}
-                  </div>
-                  <Button variant="ghost" aria-label="关闭错误提示" onClick={task.clearError}>
-                    <Icon name="close" />
-                  </Button>
+            </PresenceReveal>
+            <PresenceReveal show={!!task.error}>
+              {task.error && (
+                <div className="mt-6">
+                  <Notice tone="danger">
+                    <div className="flex items-start justify-between gap-4">
+                      <div>
+                        <strong>操作未完成</strong>
+                        <p className="mt-1">{task.error.message}</p>
+                        {task.error.detail && (
+                          <Details title="错误详情">
+                            {task.error.detail.stage ? `阶段：${task.error.detail.stage} · ` : ''}
+                            Embedding {task.error.detail.modelRequests ?? '未知'}次 · 生成{' '}
+                            {task.error.detail.generationRequests ?? '未知'}次 · 重排{' '}
+                            {task.error.detail.rerankRequests ?? '未知'}次。未自动重试。
+                          </Details>
+                        )}
+                      </div>
+                      <Button variant="ghost" aria-label="关闭错误提示" onClick={task.clearError}>
+                        <Icon name="close" />
+                      </Button>
+                    </div>
+                  </Notice>
                 </div>
-              </Notice>
-            )}
+              )}
+            </PresenceReveal>
+
             <div className="workspace-stage relative min-w-0">
               <WorkspaceView active={page === 'qa'}>
                 <QuestionPage
@@ -226,13 +244,23 @@ export default function App() {
                 />
               </WorkspaceView>
             </div>
+
             <footer className="app-footer">
-              <span>{APP_NAME}</span>
-              <span>规范依据 · 版本可溯 · 人工核对</span>
+              <span className="flex items-center gap-2.5">
+                <span className="seal-mark size-5 text-[11px] leading-none" aria-hidden="true">
+                  知
+                </span>
+                <strong className="font-bold text-ink">{APP_NAME}</strong>
+                <span className="font-mono text-xs text-muted">
+                  · {cloudWorkspace ? '云端空间' : '本地空间'}
+                </span>
+              </span>
+              <span>规范为据 · 行号可溯 · 审慎落印</span>
             </footer>
           </main>
         </div>
       </div>
+
       <Modal
         open={menu}
         onOpenChange={setMenu}
@@ -241,6 +269,23 @@ export default function App() {
         className="navigation-modal"
       >
         {navigation()}
+        <div className="border-t border-line px-5 py-3.5 font-mono text-xs text-secondary">
+          <div className="flex items-center justify-between gap-2">
+            <span className="flex items-center gap-2">
+              <i className={knowledgeReady ? 'status-dot ready' : 'status-dot offline'} />
+              {statusText}
+            </span>
+            <Button
+              variant="ghost"
+              className="min-h-8 px-2 py-1"
+              onClick={reloadKnowledge}
+              disabled={status.loading || catalog.loading || setup.loading || !!task.busy}
+              aria-label="刷新知识库状态"
+            >
+              <Icon name="refresh" className="size-3.5" />
+            </Button>
+          </div>
+        </div>
         <div className="navigation-help">
           <Button
             variant="ghost"

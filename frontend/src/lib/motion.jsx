@@ -8,13 +8,17 @@ import {
   useState,
   useSyncExternalStore,
 } from 'react';
-import { MotionConfig, motion, useAnimationControls } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion, useAnimationControls } from 'motion/react';
 
+// Exact curves from project review-animations/STANDARDS.md
 export const easeOut = [0.23, 1, 0.32, 1];
 export const drawerEase = [0.32, 0.72, 0, 1];
 export const easeInOut = [0.77, 0, 0.175, 1];
+export const tabSpring = { type: 'spring', stiffness: 500, damping: 38, mass: 0.75 };
+
 const InteractionContext = createContext({ input: 'keyboard', reduced: false });
 const reducedQuery = '(prefers-reduced-motion: reduce)';
+
 function subscribeReducedMotion(notify) {
   const media = window.matchMedia(reducedQuery);
   media.addEventListener('change', notify);
@@ -22,6 +26,42 @@ function subscribeReducedMotion(notify) {
 }
 const readReducedMotion = () => window.matchMedia(reducedQuery).matches;
 const serverReducedMotion = () => false;
+
+// Spawn a GPU-composited wet-ink drop ("按下 = 一滴墨 · 260ms 晕开") that completes even on quick taps.
+function spawnInkDrop(target, clientX, clientY) {
+  if (!target?.animate || typeof document === 'undefined') return;
+  const rect = target.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+
+  const x = clientX - rect.left;
+  const y = clientY - rect.top;
+  const maxDim = Math.min(130, Math.max(rect.width, rect.height) * 0.85);
+  const darkSurface =
+    target.classList.contains('btn-primary') || target.classList.contains('btn-page');
+
+  const drop = document.createElement('span');
+  drop.className = darkSurface ? 'ink-drop ink-drop-light' : 'ink-drop';
+  drop.setAttribute('aria-hidden', 'true');
+  drop.style.left = `${x}px`;
+  drop.style.top = `${y}px`;
+  drop.style.width = `${maxDim}px`;
+  drop.style.height = `${maxDim * 0.86}px`;
+  target.appendChild(drop);
+
+  const anim = drop.animate(
+    [
+      {
+        transform: 'translate(-50%, -50%) scale(0.22) rotate(-6deg)',
+        opacity: darkSurface ? 0.26 : 0.2,
+      },
+      { transform: 'translate(-50%, -50%) scale(1.45) rotate(4deg)', opacity: 0 },
+    ],
+    { duration: 260, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' },
+  );
+  const cleanup = () => drop.remove();
+  anim.onfinish = cleanup;
+  anim.oncancel = cleanup;
+}
 
 export function MotionProvider({ children }) {
   const [input, setInput] = useState('keyboard');
@@ -31,6 +71,9 @@ export function MotionProvider({ children }) {
     readReducedMotion,
     serverReducedMotion,
   );
+  const reducedRef = useRef(reduced);
+  reducedRef.current = reduced;
+
   useEffect(() => {
     const previous = document.documentElement.dataset.input;
     document.documentElement.dataset.input = 'keyboard';
@@ -41,13 +84,15 @@ export function MotionProvider({ children }) {
     const pointer = (event) => {
       if (!event.isPrimary || event.button !== 0) return;
       lastPress.current = { x: event.clientX, y: event.clientY };
-      const button = event.target.closest?.('.btn, .animated-tabs > button');
-      if (button && !button.disabled) {
-        const bounds = button.getBoundingClientRect();
-        button.style.setProperty('--drop-x', `${event.clientX - bounds.left}px`);
-        button.style.setProperty('--drop-y', `${event.clientY - bounds.top}px`);
-      }
       update('pointer');
+      if (!reducedRef.current) {
+        const pressable = event.target.closest?.(
+          '.btn, .animated-tabs > button, .citation, .case-item',
+        );
+        if (pressable && !pressable.disabled) {
+          spawnInkDrop(pressable, event.clientX, event.clientY);
+        }
+      }
     };
     const keyboard = () => update('keyboard');
     window.addEventListener('pointerdown', pointer, true);
@@ -59,11 +104,12 @@ export function MotionProvider({ children }) {
       else delete document.documentElement.dataset.input;
     };
   }, []);
+
   return (
     <InteractionContext.Provider value={{ input, reduced, lastPress }}>
       <MotionConfig
         reducedMotion={reduced ? 'always' : 'never'}
-        transition={{ duration: 0.16, ease: easeOut }}
+        transition={{ duration: 0.18, ease: easeOut }}
       >
         <div data-input={input} className="motion-root">
           {children}
@@ -84,13 +130,14 @@ export function useInteractionMotion() {
   };
 }
 
-// Keep form DOM mounted; hide it only after exit, but remove interaction immediately.
+// Keep workspace DOM mounted; hide it only after exit, removing interaction immediately.
 function usePersistentMotion(open, axis, enterOffset, exitOffset, enterDuration) {
   const { movement, duration, keyboard } = useInteractionMotion();
   const controls = useAnimationControls();
   const [present, setPresent] = useState(open);
   const previous = useRef(null);
   const sequence = useRef(0);
+
   useLayoutEffect(() => {
     const target = { opacity: open ? 1 : 0, [axis]: open || !movement ? 0 : exitOffset };
     if (previous.current === null || keyboard) {
@@ -120,7 +167,7 @@ function usePersistentMotion(open, axis, enterOffset, exitOffset, enterDuration)
       .start({
         ...target,
         transition: {
-          duration: duration(open ? enterDuration : 0.12),
+          duration: duration(open ? enterDuration : 0.14),
           ease: easeOut,
         },
       })
@@ -128,6 +175,7 @@ function usePersistentMotion(open, axis, enterOffset, exitOffset, enterDuration)
         if (id === sequence.current && !open) setPresent(false);
       });
   }, [open, axis, movement, keyboard, enterOffset, exitOffset, enterDuration, controls, present]);
+
   useEffect(
     () => () => {
       sequence.current++;
@@ -135,71 +183,126 @@ function usePersistentMotion(open, axis, enterOffset, exitOffset, enterDuration)
     },
     [controls],
   );
-  return { controls, present, motionDuration: duration(open ? enterDuration : 0.12) };
+  return { controls, present, motionDuration: duration(open ? enterDuration : 0.14) };
 }
 
+// Smooth scroll-unfurl disclosure ("展卷 / 收卷") using CSS Grid 0fr <-> 1fr so sibling layout never snaps.
 export const PersistentReveal = forwardRef(function PersistentReveal(
-  { open, children, className = '', ...props },
+  { open, children, className = '', hidden: _radixHidden, ...props },
   ref,
 ) {
-  const { controls, present, motionDuration } = usePersistentMotion(open, 'y', -6, -4, 0.2);
+  const { duration } = useInteractionMotion();
+  const motionDuration = duration(open ? 0.22 : 0.16);
   return (
-    <motion.div
+    <div
       {...props}
       ref={ref}
-      hidden={!open && !present}
       inert={!open}
       aria-hidden={!open || undefined}
-      initial={false}
-      animate={controls}
-      className={className}
+      data-open={open ? 'true' : 'false'}
       data-motion-duration={motionDuration}
+      className="smooth-collapse"
+    >
+      <div className="smooth-collapse-inner">
+        <div className={`smooth-collapse-content ${className}`}>{children}</div>
+      </div>
+    </div>
+  );
+});
+
+// Smooth show/hide wrapper for conditional fields, notices, and banners so they never pop in/out abruptly.
+export function PresenceReveal({ show, children, className = '' }) {
+  const { movement, duration } = useInteractionMotion();
+  return (
+    <AnimatePresence initial={false}>
+      {show && (
+        <motion.div
+          initial={{ opacity: 0, height: 0, y: movement ? -4 : 0 }}
+          animate={{
+            opacity: 1,
+            height: 'auto',
+            y: 0,
+            transition: {
+              height: { duration: duration(0.2), ease: easeOut },
+              opacity: { duration: duration(0.18), ease: easeOut },
+              y: { duration: duration(0.2), ease: easeOut },
+            },
+          }}
+          exit={{
+            opacity: 0,
+            height: 0,
+            y: movement ? -3 : 0,
+            transition: {
+              height: { duration: duration(0.15), ease: easeOut },
+              opacity: { duration: duration(0.12), ease: easeOut },
+              y: { duration: duration(0.15), ease: easeOut },
+            },
+          }}
+          className={`overflow-hidden ${className}`}
+        >
+          {children}
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}
+
+// Staggered item entrance ("遮罩升起 · 35ms stagger") for newly arrived answers, evidence, and units.
+export function InkRiseItem({ index = 0, children, className = '' }) {
+  const { movement, duration } = useInteractionMotion();
+  const delay = movement ? Math.min(index, 4) * 0.04 : 0;
+  return (
+    <motion.div
+      initial={movement ? { opacity: 0, y: 8 } : false}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: duration(0.22), delay, ease: easeOut }}
+      className={className}
     >
       {children}
     </motion.div>
   );
-});
+}
 
-// Reveal from the last press without remounting the form or clipping the resting page.
-function useInkReveal(value, visible = true) {
+// Interruptible sub-300ms WAAPI paper-folio transition with subtle blur bridge (never leaves residual transform/filter).
+function useFolioTransition(value, visible = true) {
   const element = useRef(null);
   const previous = useRef(value);
-  const { input, reduced, lastPress } = useContext(InteractionContext);
+  const { input, reduced } = useContext(InteractionContext);
+
   useLayoutEffect(() => {
     const changed = previous.current !== value;
     previous.current = value;
-    if (!changed || !visible || input !== 'pointer' || reduced || !lastPress?.current) return;
+    if (!changed || !visible || input === 'keyboard') return;
     const node = element.current;
-    if (!node?.animate || !window.CSS?.registerProperty) return;
-    const { left, top, width, height } = node.getBoundingClientRect();
-    const x = Math.max(0, Math.min(width, lastPress.current.x - left));
-    const y = Math.max(0, Math.min(height, lastPress.current.y - top));
-    const maskImage = `radial-gradient(ellipse farthest-corner at ${x}px ${y}px, black var(--ink-front), rgb(0 0 0 / 34%) calc(var(--ink-front) + 32%))`;
-    const wash = node.animate(
-      [
-        { maskImage, '--ink-front': '0%' },
-        { maskImage, '--ink-front': '102%' },
-      ],
-      { duration: 360, easing: 'cubic-bezier(.2,.65,.3,1)' },
-    );
-    return () => wash.cancel();
-  }, [value, visible, input, reduced, lastPress]);
+    if (!node?.animate) return;
+
+    const keyframes = reduced
+      ? [{ opacity: 0.45 }, { opacity: 1 }]
+      : [
+          { opacity: 0.16, transform: 'translateY(6px)', filter: 'blur(1.5px)' },
+          { opacity: 1, transform: 'translateY(0)', filter: 'blur(0px)' },
+        ];
+    const anim = node.animate(keyframes, {
+      duration: reduced ? 100 : 210,
+      easing: 'cubic-bezier(0.23, 1, 0.32, 1)',
+    });
+    return () => anim.cancel();
+  }, [value, visible, input, reduced]);
+
   return element;
 }
 
 // The outgoing view leaves the flow; the active workspace alone determines page height.
 export function WorkspaceView({ active, children }) {
-  const { controls, present, motionDuration } = usePersistentMotion(active, 'y', 0, 0, 0.28);
-  const reveal = useInkReveal(active, active);
+  const { controls, present, motionDuration } = usePersistentMotion(active, 'y', 8, -4, 0.22);
   return (
     <motion.div
-      ref={reveal}
       hidden={!active && !present}
       inert={!active}
       aria-hidden={!active || undefined}
       initial={false}
       animate={controls}
-      className={`workspace-view ${active ? 'relative z-10' : 'absolute inset-x-0 top-0 z-0'}`}
+      className={`workspace-view ${active ? 'relative z-10' : 'absolute inset-x-0 top-0 z-0 pointer-events-none'}`}
       data-motion-duration={motionDuration}
     >
       {children}
@@ -208,9 +311,9 @@ export function WorkspaceView({ active, children }) {
 }
 
 export function ContentTransition({ value, children, className = '' }) {
-  const reveal = useInkReveal(value);
+  const ref = useFolioTransition(value);
   return (
-    <div ref={reveal} className={className}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

@@ -4,7 +4,12 @@ import { assessmentSummary, download, reviewMatches, unitPriority } from '../../
 import { reviewApi } from '../../lib/services.js';
 import { useResource } from '../../lib/hooks.js';
 import { useWorkbench } from '../../lib/context.js';
-import { ContentTransition, useInteractionMotion } from '../../lib/motion.jsx';
+import {
+  ContentTransition,
+  InkRiseItem,
+  PresenceReveal,
+  useInteractionMotion,
+} from '../../lib/motion.jsx';
 import { reviewAction, reviewStage } from './reviewFlow.js';
 import ReviewUnitResult from './ReviewUnitResult.jsx';
 import {
@@ -25,6 +30,7 @@ import {
 
 const initialInput = { text: '', mode: 'vector', topK: 3, candidateK: 10 };
 const listHistory = reviewApi.list;
+
 export default function ReviewPage({ active }) {
   const { task, openSource } = useWorkbench();
   const history = useResource(listHistory, active);
@@ -43,6 +49,7 @@ export default function ReviewPage({ active }) {
   const stageHeading = useRef(null);
   const { movement } = useInteractionMotion();
   const loadSequence = useRef(0);
+
   const matches = reviewMatches(record, input),
     busy = !!task.busy || loading;
   const completed = record?.assessment?.status === 'completed',
@@ -55,6 +62,7 @@ export default function ReviewPage({ active }) {
     !!savedHuman &&
     savedHuman.verdict === verdict &&
     (savedHuman.notes || '') === notes;
+
   const action = reviewAction({
     step: viewStep,
     record,
@@ -63,10 +71,12 @@ export default function ReviewPage({ active }) {
     humanSaved,
     hasVerdict: !!verdict,
   });
+
   function showStep(value) {
     setViewStep(value);
     setFocusTick((previous) => previous + 1);
   }
+
   useEffect(() => {
     if (!active || !focusTick) return;
     stageHeading.current?.focus({ preventScroll: true });
@@ -74,7 +84,6 @@ export default function ReviewPage({ active }) {
       block: 'start',
       behavior: movement ? 'smooth' : 'instant',
     });
-    // Changing input modality alone must never steal focus from a field.
   }, [active, viewStep, focusTick]);
 
   function applyRecord(next, restore = false) {
@@ -98,6 +107,7 @@ export default function ReviewPage({ active }) {
       /* Persistence is optional. */
     }
   }
+
   useEffect(() => {
     let identifier;
     try {
@@ -114,7 +124,7 @@ export default function ReviewPage({ active }) {
       .then((next) => {
         if (id === loadSequence.current) {
           applyRecord(next, true);
-          setMessage('已打开上次评审。');
+          setMessage('已恢复上次评审记录。');
         }
       })
       .catch((error) => {
@@ -138,6 +148,7 @@ export default function ReviewPage({ active }) {
     setViewStep(0);
     setMessage('');
   }
+
   async function preview() {
     loadSequence.current++;
     setPlanCurrent(false);
@@ -155,6 +166,7 @@ export default function ReviewPage({ active }) {
       await history.reload();
     });
   }
+
   async function replay(identifier = selected) {
     if (!identifier) return;
     await task.run('正在回看评审记录', async () => {
@@ -168,12 +180,12 @@ export default function ReviewPage({ active }) {
       }
     });
   }
+
   async function retrieve() {
     if (!matches || record?.run || recoveryNeeded || busy) return;
     await task.run('正在查找规范', async () => {
       let requestStarted = false;
       try {
-        // Saved drafts are refreshed before execution; preview itself remains model-free.
         const plan = planCurrent
           ? record.plan
           : await reviewApi.preview({
@@ -202,6 +214,7 @@ export default function ReviewPage({ active }) {
       }
     });
   }
+
   async function generateAssessment() {
     if (
       !matches ||
@@ -215,7 +228,6 @@ export default function ReviewPage({ active }) {
     await task.run('正在生成评审', async () => {
       let requestStarted = false;
       try {
-        // Scope is refreshed only after the user explicitly chooses Generate.
         const next = await reviewApi.prepare(id);
         applyRecord(next);
         if (next.assessment) {
@@ -241,6 +253,7 @@ export default function ReviewPage({ active }) {
       }
     });
   }
+
   async function saveHuman(event) {
     event.preventDefault();
     if (!completed || !verdict) return;
@@ -252,10 +265,11 @@ export default function ReviewPage({ active }) {
           notes,
         }),
       );
-      setMessage('核对意见已保存。');
+      setMessage('核对意见已落印保存。');
       await history.reload();
     });
   }
+
   function newReview() {
     loadSequence.current++;
     setInput(initialInput);
@@ -273,6 +287,7 @@ export default function ReviewPage({ active }) {
       /* Keep working without storage. */
     }
   }
+
   function proceed() {
     if (busy) return;
     if (action.id === 'preview') return preview();
@@ -283,26 +298,29 @@ export default function ReviewPage({ active }) {
     if (action.id === 'edit') return showStep(0);
     if (action.id === 'new') return newReview();
   }
+
   const titles = ['填写待评审需求', '检查需求单元', '核对规范证据', '核对评审结论'];
   const descriptions = [
-    '粘贴完整需求，用空行分隔不同事项。',
-    '确认每个单元保留了完整条件，再检索对应规范。',
-    '核对适用规范后，生成评审结论。',
-    '结果已自动保存，可按需填写核对意见。',
+    '粘贴待审需求全文，以空行自然划分不同事项。',
+    '确认切分出的每个需求单元语义完整，再检索适用规范。',
+    '审视命中的规范依据后生成结构化评审意见。',
+    '评审结论已自动保存，可对照需求原文与规范批注补充人工核对。',
   ];
+
   return (
     <div className="page-stack">
       <PageHeading
-        number="02"
-        english="REQUIREMENT REVIEW"
+        kicker="审阅与批注"
+        meta={history.data?.total ? `已存 ${history.data.total} 份记录` : '逐单元对照现行规范'}
         title="需求评审"
-        description="对照现行规范，检查问题与待确认事项。"
+        description="将待审需求拆解为可追溯单元，对照生效规范输出冲突、缺失条件与修改建议。"
       >
         <PageAction disabled={busy} onClick={newReview}>
           <Icon name="plus" />
           新建评审
         </PageAction>
       </PageHeading>
+
       <Steps
         labels={['填写需求', '检查单元', '规范证据', '核对结论']}
         current={viewStep}
@@ -310,31 +328,38 @@ export default function ReviewPage({ active }) {
         onSelect={showStep}
         disabled={busy}
       />
-      <div className="flex flex-wrap items-start justify-between gap-3">
+
+      <div className="flex flex-wrap items-baseline justify-between gap-3">
         <div>
           <h2
             ref={stageHeading}
             tabIndex={-1}
-            className="scroll-mt-24 text-lg font-bold outline-none"
+            className="scroll-mt-24 text-[21px] font-bold outline-none"
           >
             {titles[viewStep]}
           </h2>
-          <p className="mt-2 text-sm text-muted">{descriptions[viewStep]}</p>
+          <p className="mt-1.5 text-sm text-secondary">{descriptions[viewStep]}</p>
         </div>
         <Badge tone={!stale && humanSaved ? 'confirmed' : 'neutral'}>
-          {!stale && humanSaved ? '人工核对已保存' : '第' + (viewStep + 1) + '步，共4步'}
+          {!stale && humanSaved ? '人工核对已保存' : `0${viewStep + 1} / 04`}
         </Badge>
       </div>
-      {loading && <Notice>正在恢复已保存记录…</Notice>}
-      {stale && <Notice tone="warning">需求已修改，请重新检查。</Notice>}
-      {message && (
+
+      <PresenceReveal show={loading}>
+        <Notice>正在恢复已保存记录…</Notice>
+      </PresenceReveal>
+      <PresenceReveal show={stale}>
+        <Notice tone="warning">需求内容或设置已修改，请重新检查需求单元。</Notice>
+      </PresenceReveal>
+      <PresenceReveal show={!!message}>
         <p className="status-line" role="status">
           {message}
         </p>
-      )}
-      <ContentTransition value={viewStep} className="min-w-0 space-y-5">
+      </PresenceReveal>
+
+      <ContentTransition value={viewStep} className="min-w-0 space-y-7">
         {viewStep === 0 && (
-          <Panel title="待评审需求" action={<Badge>最多6000字符</Badge>}>
+          <Panel variant="sheet" title="待评审需求书稿" action={<Badge>最多 6000 字符</Badge>}>
             <form
               id="review-input-form"
               onSubmit={(event) => {
@@ -346,17 +371,17 @@ export default function ReviewPage({ active }) {
                 <Field label="需求原文">
                   <textarea
                     aria-label="需求原文"
-                    rows="12"
+                    rows="11"
                     maxLength="6000"
                     required
                     value={input.text}
                     onChange={(e) => edit('text', e.target.value)}
-                    placeholder="粘贴待评审需求，用空行分隔段落。"
+                    placeholder="粘贴待评审需求内容，用空行分隔不同业务事项（支持最多 5 个需求单元）。"
                   />
                 </Field>
                 <div className="input-count">{input.text.length} / 6000</div>
-                <Details title="检索设置">
-                  <div className="space-y-3">
+                <Details title="检索参数设置">
+                  <div className="grid gap-4 pt-1 sm:grid-cols-2">
                     <Field label="检索方式">
                       <Select value={input.mode} onValueChange={(value) => edit('mode', value)}>
                         <SelectOption value="vector">语义检索</SelectOption>
@@ -372,7 +397,9 @@ export default function ReviewPage({ active }) {
                         <SelectOption value="5">5条</SelectOption>
                       </Select>
                     </Field>
-                    {input.mode === 'hybrid' && (
+                  </div>
+                  <PresenceReveal show={input.mode === 'hybrid'}>
+                    <div className="pt-1 sm:w-1/2 sm:pr-2">
                       <Field label="每路候选数">
                         <Select
                           value={input.candidateK}
@@ -382,14 +409,15 @@ export default function ReviewPage({ active }) {
                           <SelectOption value="20">20条</SelectOption>
                         </Select>
                       </Field>
-                    )}
-                    <p className="muted">支持最多5个需求单元。</p>
-                  </div>
+                    </div>
+                  </PresenceReveal>
+                  <p className="muted mt-1">单次评审最多拆分为 5 个独立需求单元。</p>
                 </Details>
               </fieldset>
             </form>
           </Panel>
         )}
+
         {(viewStep === 1 || viewStep === 2) && record && (
           <Panel
             title={viewStep === 1 ? '本次检查单元' : '已检索的规范证据'}
@@ -399,22 +427,31 @@ export default function ReviewPage({ active }) {
               const retrieved = record.run?.units.find((item) => item.unit.unitId === unit.unitId);
               const hits = retrieved?.retrieval?.hits || [];
               return viewStep === 1 ? (
-                <article className="evidence" key={unit.unitId}>
-                  <div className="mb-3 flex flex-wrap items-center gap-3">
-                    <Badge>单元 {index + 1}</Badge>
-                    <span className="text-xs text-muted">
-                      需求第{unit.startLine}–{unit.endLine}行
-                    </span>
-                  </div>
-                  <pre>{unit.text}</pre>
-                </article>
+                <InkRiseItem key={unit.unitId} index={index} className="evidence">
+                  <article>
+                    <div className="mb-2.5 flex flex-wrap items-center gap-3">
+                      <span className="font-mono text-xs font-medium text-cinnabar">
+                        {String(index + 1).padStart(2, '0')}
+                      </span>
+                      <strong className="text-sm font-bold text-ink">单元 {index + 1}</strong>
+                      <span className="font-mono text-xs text-muted">
+                        需求第 {unit.startLine}–{unit.endLine} 行
+                      </span>
+                    </div>
+                    <blockquote className="border-l-2 border-ink/30 bg-surface/55 py-2.5 pr-4 pl-4 text-[15px] leading-[1.85] whitespace-pre-wrap text-body">
+                      {unit.text}
+                    </blockquote>
+                  </article>
+                </InkRiseItem>
               ) : (
                 <Details
                   key={unit.unitId}
-                  title={'单元 ' + (index + 1) + ' · ' + hits.length + '条规范证据'}
+                  title={`单元 ${index + 1} · 命中 ${hits.length} 条规范证据`}
                   open={index === 0}
                 >
-                  <blockquote className="mb-4 whitespace-pre-wrap text-sm">{unit.text}</blockquote>
+                  <blockquote className="mb-4 border-l-2 border-ink bg-surface/75 p-3.5 text-sm leading-7 whitespace-pre-wrap text-body">
+                    {unit.text}
+                  </blockquote>
                   {hits.length ? (
                     hits.map((hit, i) => (
                       <article key={hit.datasetId + hit.chunkId + i} className="evidence">
@@ -438,12 +475,13 @@ export default function ReviewPage({ active }) {
             )}
           </Panel>
         )}
+
         {viewStep === 3 && record && (
           <>
             {record.assessmentPlan && (
-              <div id="review-result">
+              <div id="review-result" className="space-y-8">
                 <Panel
-                  title="评审结论"
+                  title="评审结论总览"
                   action={
                     <Button
                       variant="ghost"
@@ -457,7 +495,7 @@ export default function ReviewPage({ active }) {
                     className={`assessment-summary notice-${summary.tone}`}
                     data-testid="assessment-summary"
                   >
-                    <div className="flex items-center gap-2 mb-3">
+                    <div className="mb-2.5 flex items-center gap-2">
                       <Badge tone={summary.tone}>{completed ? '评审结果' : '当前进度'}</Badge>
                     </div>
                     <h2>{summary.title}</h2>
@@ -479,25 +517,25 @@ export default function ReviewPage({ active }) {
                       </div>
                     )}
                   </div>
+
                   {completed && (
-                    <div className="mt-6 space-y-6">
+                    <div className="mt-8 space-y-8">
                       {[...record.assessment.result.units]
                         .sort((a, b) => unitPriority(a) - unitPriority(b))
-                        .map((unit) => (
-                          <ReviewUnitResult
-                            key={unit.unit.unitId}
-                            unit={unit}
-                            openSource={openSource}
-                          />
+                        .map((unit, idx) => (
+                          <InkRiseItem key={unit.unit.unitId} index={idx}>
+                            <ReviewUnitResult unit={unit} openSource={openSource} />
+                          </InkRiseItem>
                         ))}
                     </div>
                   )}
+
                   <Details
-                    title={'本次选用的规范原文（' + record.assessmentPlan.evidence.length + '条）'}
+                    title={`本次选用的规范原文（${record.assessmentPlan.evidence.length} 条）`}
                   >
-                    <p className="muted">
-                      {record.assessmentPlan.promptVersion} ·{' '}
-                      {record.assessmentPlan.evidence.length}条证据
+                    <p className="muted mb-2 font-mono">
+                      {record.assessmentPlan.promptVersion} · 共{' '}
+                      {record.assessmentPlan.evidence.length} 条证据
                     </p>
                     {record.assessmentPlan.evidence.map((entry) => (
                       <article className="evidence" key={entry.id}>
@@ -512,10 +550,17 @@ export default function ReviewPage({ active }) {
 
             {completed && (
               <Panel
+                variant="sheet"
                 title="人工核对（可选）"
                 action={
                   <Badge
-                    tone={record.humanReviews?.at(-1)?.verdict === 'pass' ? 'success' : 'neutral'}
+                    tone={
+                      record.humanReviews?.at(-1)?.verdict === 'pass'
+                        ? 'confirmed'
+                        : record.humanReviews?.at(-1)?.verdict === 'improve'
+                          ? 'warning'
+                          : 'neutral'
+                    }
                   >
                     {record.humanReviews?.at(-1)?.verdict === 'pass'
                       ? '评审正确'
@@ -525,9 +570,11 @@ export default function ReviewPage({ active }) {
                   </Badge>
                 }
               >
-                <p className="muted mb-4">核对判断、引用与建议。评审正确不代表需求本身符合规范。</p>
+                <p className="muted mb-4">
+                  核对模型判断、引用出处与修改建议是否准确。注：“评审正确”不代表需求本身已符合规范。
+                </p>
                 <form id="review-human-form" onSubmit={saveHuman}>
-                  <fieldset disabled={busy}>
+                  <fieldset disabled={busy} className="grid gap-4 sm:grid-cols-2">
                     <Field label="核对结论">
                       <Select
                         aria-label="人工核对结论"
@@ -555,36 +602,35 @@ export default function ReviewPage({ active }) {
           </>
         )}
       </ContentTransition>
+
       {record && (viewStep === 1 || viewStep === 2) && (
-        <Details title="执行详情">
-          <p className="text-xs text-muted">
-            {record.plan.units.length}个需求单元，每单元最多{record.plan.topK}
-            条规范证据。
+        <Details title="执行范围与预算详情">
+          <p className="font-mono text-xs text-muted">
+            {record.plan.units.length} 个需求单元 · 每单元最多 {record.plan.topK} 条规范证据
           </p>
-          <p className="text-xs text-muted">
-            查找规范最多{record.plan.maxModelRequests}次Embedding；生成评审最多
-            {record.assessmentPlan?.maxGenerationRequests ?? 1}
-            次生成，不使用重排。
+          <p className="mt-1 font-mono text-xs text-muted">
+            查找规范最多 {record.plan.maxModelRequests} 次 Embedding；生成评审最多{' '}
+            {record.assessmentPlan?.maxGenerationRequests ?? 1} 次生成，不使用重排。
           </p>
         </Details>
       )}
-      <div
-        className="sticky bottom-0 z-20 -mx-1 flex flex-col gap-4 rounded-paper border border-line border-t-ink/60 bg-canvas/95 p-4 backdrop-blur-sm sm:flex-row sm:items-center sm:justify-between"
-        aria-label="当前步骤操作"
-      >
-        <div className="flex items-center gap-4">
+
+      <div className="review-action-bar" aria-label="当前步骤操作">
+        <div className="flex flex-wrap items-center gap-3">
           {viewStep > 0 && (
             <Button disabled={busy} onClick={() => showStep(viewStep - 1)}>
               上一步
             </Button>
           )}
-          <p className="text-xs text-muted" role="status">
-            {action.hint}
-          </p>
+          {action.hint && (
+            <p className="text-xs text-secondary" role="status">
+              {action.hint}
+            </p>
+          )}
         </div>
         <Button
           variant="primary"
-          className="w-full sm:w-auto sm:min-w-52"
+          className="w-full sm:w-auto sm:min-w-48"
           form={
             action.id === 'save'
               ? 'review-human-form'
@@ -603,9 +649,11 @@ export default function ReviewPage({ active }) {
           {action.label}
         </Button>
       </div>
-      <Details title="查看评审历史">
+
+      <Details title="查阅已保存的评审历史">
         <Panel
-          title="评审历史"
+          variant="quiet"
+          title="评审历史记录"
           action={
             <Button
               variant="ghost"
@@ -617,50 +665,53 @@ export default function ReviewPage({ active }) {
             </Button>
           }
         >
-          <Field label="选择保存记录">
-            <Select
-              aria-label="选择评审历史"
-              value={selected}
-              disabled={busy || history.loading}
-              onValueChange={(value) => setSelected(value)}
-            >
-              <SelectOption value="">选择评审记录</SelectOption>
-              {history.data?.records.map((item) => (
-                <SelectOption value={item.planId} key={item.planId}>
-                  {item.humanVerdict === 'pass'
-                    ? '已核对'
-                    : item.humanVerdict === 'improve'
-                      ? '需改进'
-                      : '未核对'}{' '}
-                  · {item.requirementPreview}
-                </SelectOption>
-              ))}
-            </Select>
-          </Field>
-          <div className="flex gap-2 mt-3">
-            <Button disabled={!selected || busy} onClick={() => replay(selected)}>
-              打开记录
-            </Button>
-            <Button
-              variant="ghost"
-              disabled={!record || busy}
-              onClick={() => replay(record.plan.planId)}
-            >
-              回看当前
-            </Button>
+          <div className="grid gap-3 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+            <Field label="选择保存记录">
+              <Select
+                aria-label="选择评审历史"
+                value={selected}
+                disabled={busy || history.loading}
+                onValueChange={(value) => setSelected(value)}
+              >
+                <SelectOption value="">选择评审记录</SelectOption>
+                {history.data?.records.map((item) => (
+                  <SelectOption value={item.planId} key={item.planId}>
+                    {item.humanVerdict === 'pass'
+                      ? '已核对'
+                      : item.humanVerdict === 'improve'
+                        ? '需改进'
+                        : '未核对'}{' '}
+                    · {item.requirementPreview}
+                  </SelectOption>
+                ))}
+              </Select>
+            </Field>
+            <div className="mb-4 flex gap-2">
+              <Button disabled={!selected || busy} onClick={() => replay(selected)}>
+                打开记录
+              </Button>
+              <Button
+                variant="ghost"
+                disabled={!record || busy}
+                onClick={() => replay(record.plan.planId)}
+              >
+                回看当前
+              </Button>
+            </div>
           </div>
-          <p className="footnote">
-            {history.data?.total ?? 0}条记录
-            {history.data?.truncated ? ' · 最近50条' : ''}
+          <p className="footnote font-mono">
+            共 {history.data?.total ?? 0} 条记录
+            {history.data?.truncated ? ' · 展示最近 50 条' : ''}
           </p>
           {history.data?.unreadableCount > 0 && (
             <Notice tone="warning">
-              {history.data.unreadableCount}条历史记录暂不可读，原文件已保留。
+              {history.data.unreadableCount} 条历史记录暂不可读，原文件已保留。
             </Notice>
           )}
           {history.error && <Notice tone="danger">刷新失败，已有列表保留。{history.error}</Notice>}
         </Panel>
       </Details>
+
       {record && (
         <RunDetails
           data={{

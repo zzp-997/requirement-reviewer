@@ -1,0 +1,105 @@
+{
+  "date": "2026-11-24",
+  "stage": "F08.3",
+  "status": "production_deployed_readonly_verified_manual_acceptance_pending",
+  "branch": "master",
+  "releaseCommit": "5a756e48ed96a3b5f984275e1cc9c9d7433150db",
+  "mergeCommit": "ff65f6e",
+  "deploymentId": "dpl_B2pcqoaADeoALRWC7iXiphYzoKQX",
+  "readyState": "READY",
+  "environment": "production",
+  "url": "https://requirement-reviewer-lilac.vercel.app",
+  "branches": {
+    "oldMaster": "badcbb01293d6d141b993439bb646a1f09c28511",
+    "gptStyle": "badcbb01293d6d141b993439bb646a1f09c28511",
+    "dev": "e29f683066cbd331e19fdb24fb67268c749cf371",
+    "style": "f9a6c3bda964414881991d56fcec8ea4bfdf92ed",
+    "createdBeforeStyleMerge": true,
+    "devApplicationMatchesOldMaster": true,
+    "productionApplicationMatchesTestedStyle": true,
+    "remotes": [
+      "origin",
+      "github"
+    ]
+  },
+  "releasePolicy": {
+    "previewBranch": "dev",
+    "productionBranch": "master",
+    "invalidBranchRejectedBeforeMutation": true
+  },
+  "checks": {
+    "frontendFormatAndBuild": "reused_previous_pass_source_unchanged",
+    "releaseSyntax": "passed",
+    "isolatedBranchEnvironmentCases": 6,
+    "actualInvalidEnvironmentGuards": "passed",
+    "productionAliasAndCommit": "passed",
+    "http": [
+      {
+        "route": "/",
+        "status": 200,
+        "bytes": 767
+      },
+      {
+        "route": "/api/rag/health",
+        "status": 200,
+        "bytes": 95
+      },
+      {
+        "route": "/api/rag/setup",
+        "status": 200,
+        "bytes": 213
+      },
+      {
+        "route": "/api/rag/status",
+        "status": 200,
+        "bytes": 2625
+      },
+      {
+        "route": "/api/rag/documents",
+        "status": 200,
+        "bytes": 8966
+      },
+      {
+        "route": "/ink-scroll-header.png",
+        "status": 200,
+        "bytes": 126232
+      },
+      {
+        "route": "/ink-brush-ring.png",
+        "status": 200,
+        "bytes": 19984
+      },
+      {
+        "route": "/assets/index-CXhCgKNh.js",
+        "status": 200,
+        "bytes": 590286
+      },
+      {
+        "route": "/assets/index-BLVlCyqI.css",
+        "status": 200,
+        "bytes": 98539
+      }
+    ],
+    "cloudReady": true,
+    "cloudStorage": "postgres",
+    "cloudDocumentCount": 6,
+    "cloudChunkCount": 44,
+    "newArtworkHashesMatch": true,
+    "localEnvUnchanged": true,
+    "temporaryAutomationBypassRevoked": true,
+    "existingBypassesUnchanged": true,
+    "ssoProtectionRetained": true,
+    "previousTestAliasUnchanged": true
+  },
+  "modelRequests": 0,
+  "businessApiWrites": 0,
+  "screenshots": 0,
+  "limitations": [
+    "生产环境视觉与业务人工验收待用户完成",
+    "沿用已测试 style 的应用源码，生产重新执行云端构建",
+    "Preview 与 Production 仍共享已有 Neon 资源",
+    "原 JS 大包构建提示未处理",
+    "随后回执提交仅修改文档，线上源码对应 releaseCommit"
+  ],
+  "nextStep": "用户登录生产地址试用；后续功能先合 dev 测试，再经授权合 master 发生产"
+}

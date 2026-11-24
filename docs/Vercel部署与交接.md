@@ -1,13 +1,15 @@
 # Vercel部署与交接
 
-更新：2026-11-24，plan-v1.65 / F08.2。`style` 分支提交 `16723a5` 已发布到 [固定测试工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app)，部署 READY、页面/资源及只读 API 检查通过，保留 Vercel 登录保护，未合并 master 或发布生产。详见[本轮回执](style-preview-release-20261124.json)。当前为受Vercel账户保护的云端试用版，模型Secret已配置，选定的本机规范/旧版/向量已迁移；问答、评审和人工历史未迁移。数据迁移历史见[迁移报告](knowledge-transfer-verification.json)和[迁移/恢复说明](规范与向量云端迁移.md)；此前[凭证部署](vercel-credentials-verification.json)及[首次空库部署](vercel-preview-verification.json)为历史记录。
+分支名称更新（2026-11-24）：`style` 已在本地和双远程更名为 `agy-style`，功能分支的发布配置同步使用新名；下文既有提交和部署记录中的 `style` 为历史名称，保留原值。后续 `dev` 发测试、`master` 发生产。
+
+更新：2026-11-24，plan-v1.66 / F08.3。`style` 已合入 `master`，提交 `5a756e4` 已发布至[生产工作台](https://requirement-reviewer-lilac.vercel.app)，READY、target=production，正式域名、分支和提交已核验，9 项认证 GET 检查通过，保留 Vercel 登录保护。见[生产回执](production-release-20261124.json)。[固定测试工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app)继续保留此前的 style Preview，历史见[测试回执](style-preview-release-20261124.json)。后续仅 dev 发测试、master 发生产；gpt-style 保留此次合并前旧 master。模型Secret已配置，选定的本机规范/旧版/向量已迁移；问答、评审和人工历史未迁移。数据迁移历史见[迁移报告](knowledge-transfer-verification.json)和[迁移/恢复说明](规范与向量云端迁移.md)。
 
 ## 资源与访问
 
 - 团队：`zzp-997s-projects`；新建项目：`requirement-reviewer`，未修改已有其他站点。
 - [项目控制台](https://vercel.com/zzp-997s-projects/requirement-reviewer)。Neon资源`neon-champagne-village`已由用户创建并关联Preview/Production，区域iad1。
 - Vercel前后端共同部署：Vite静态前端、FastAPI后端；同源`/api/rag/*`、`/docs`和`/openapi.json`路由到后端。服务使用[Vercel Services](https://vercel.com/docs/services)（Beta），配置见[vercel.json](../vercel.json)。
-- 当前使用staging目标创建试用部署，访问仍需本团队Vercel登录；没有关闭Deployment Protection，也不在文档保存临时分享或绕过链接。
+- 当前已有 Production 正式部署及 Preview 测试部署，访问仍需本团队 Vercel 登录；没有关闭 Deployment Protection，也不在文档保存临时分享或绕过链接。
 - 首次部署从本机提交源码。目前项目已连接 GitHub，日常发布见下方一键命令。
 
 ## 存储与运行
