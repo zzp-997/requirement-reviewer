@@ -1,6 +1,6 @@
 # Vercel部署与交接
 
-更新：2026-11-13，plan-v1.54 / D01.2。当前为受Vercel账户保护的云端试用版，模型Secret已配置，选定的本机规范/旧版/向量已迁移；问答、评审和人工历史未迁移。[固定工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app)指向不含迁移包的READY部署。最新见[迁移报告](knowledge-transfer-verification.json)和[迁移/恢复说明](规范与向量云端迁移.md)；此前[凭证部署](vercel-credentials-verification.json)及[首次空库部署](vercel-preview-verification.json)为历史记录。
+更新：2026-11-24，plan-v1.65 / F08.2。`style` 分支提交 `16723a5` 已发布到 [固定测试工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app)，部署 READY、页面/资源及只读 API 检查通过，保留 Vercel 登录保护，未合并 master 或发布生产。详见[本轮回执](style-preview-release-20261124.json)。当前为受Vercel账户保护的云端试用版，模型Secret已配置，选定的本机规范/旧版/向量已迁移；问答、评审和人工历史未迁移。数据迁移历史见[迁移报告](knowledge-transfer-verification.json)和[迁移/恢复说明](规范与向量云端迁移.md)；此前[凭证部署](vercel-credentials-verification.json)及[首次空库部署](vercel-preview-verification.json)为历史记录。
 
 ## 资源与访问
 

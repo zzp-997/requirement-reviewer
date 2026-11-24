@@ -1,0 +1,91 @@
+{
+  "date": "2026-11-24",
+  "stage": "F08.2",
+  "status": "deployed_readonly_verified_manual_acceptance_pending",
+  "branch": "style",
+  "releaseCommit": "16723a546923ff313953ae330ec40709fc04aab0",
+  "deploymentId": "dpl_28JSu2b1KipQjA2TvfURn11dKFqq",
+  "readyState": "READY",
+  "environment": "preview",
+  "url": "https://requirement-reviewer-zzp-997s-projects.vercel.app",
+  "deploymentUrl": "https://requirement-reviewer-o9gj3v5v4-zzp-997s-projects.vercel.app",
+  "remotes": [
+    "origin",
+    "github"
+  ],
+  "masterCommitUnchanged": "badcbb01293d6d141b993439bb646a1f09c28511",
+  "checks": {
+    "frontendFormat": "passed",
+    "frontendProductionBuild": "passed_with_existing_chunk_size_warning",
+    "releaseSyntax": "passed",
+    "styleProductionGuard": "passed",
+    "aliasDeploymentAndCommit": "passed",
+    "cloudStorage": "postgres",
+    "cloudReady": true,
+    "cloudDocumentCount": 6,
+    "cloudChunkCount": 44,
+    "http": [
+      {
+        "route": "/",
+        "status": 200,
+        "bytes": 767
+      },
+      {
+        "route": "/api/rag/health",
+        "status": 200,
+        "bytes": 95
+      },
+      {
+        "route": "/api/rag/setup",
+        "status": 200,
+        "bytes": 213
+      },
+      {
+        "route": "/api/rag/status",
+        "status": 200,
+        "bytes": 2625
+      },
+      {
+        "route": "/api/rag/documents",
+        "status": 200,
+        "bytes": 8966
+      },
+      {
+        "route": "/ink-scroll-header.png",
+        "status": 200,
+        "bytes": 126232
+      },
+      {
+        "route": "/ink-brush-ring.png",
+        "status": 200,
+        "bytes": 19984
+      },
+      {
+        "route": "/assets/index-CXhCgKNh.js",
+        "status": 200,
+        "bytes": 590286
+      },
+      {
+        "route": "/assets/index-BLVlCyqI.css",
+        "status": 200,
+        "bytes": 98539
+      }
+    ],
+    "newArtworkHashesMatch": true,
+    "localEnvUnchanged": true,
+    "temporaryAutomationBypassRevoked": true,
+    "existingBypassesUnchanged": true,
+    "ssoProtectionRetained": true,
+    "anonymousAccessStatus": 302
+  },
+  "modelRequests": 0,
+  "businessApiWrites": 0,
+  "screenshots": 0,
+  "limitations": [
+    "人工视觉与业务验收待用户完成",
+    "JS 单包超过 500kB 的既有提示仍保留",
+    "Preview 与 Production 沿用已有共享 Neon 资源",
+    "回执为后续纯文档提交，部署应用源码对应 releaseCommit"
+  ],
+  "nextStep": "用户登录固定测试地址，确认 style 新版视觉与交互"
+}
