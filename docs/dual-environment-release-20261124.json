@@ -1,0 +1,144 @@
+{
+  "date": "2026-11-24",
+  "stage": "M02.2",
+  "status": "both_environments_deployed_readonly_verified",
+  "readmeCommit": "c3a0c76",
+  "releaseCommit": "675b425f56cb737c2f56aaea2af05c79d19fa04a",
+  "releases": [
+    {
+      "environment": "preview",
+      "branch": "dev",
+      "commit": "675b425f56cb737c2f56aaea2af05c79d19fa04a",
+      "deploymentId": "dpl_4PLFTAXsjkqYGtwuAKeKA8X6vfN6",
+      "readyState": "READY",
+      "url": "https://requirement-reviewer-zzp-997s-projects.vercel.app",
+      "httpChecks": [
+        {
+          "route": "/",
+          "status": 200,
+          "bytes": 767
+        },
+        {
+          "route": "/api/rag/health",
+          "status": 200,
+          "bytes": 95
+        },
+        {
+          "route": "/api/rag/setup",
+          "status": 200,
+          "bytes": 213
+        },
+        {
+          "route": "/api/rag/status",
+          "status": 200,
+          "bytes": 2625
+        },
+        {
+          "route": "/api/rag/documents",
+          "status": 200,
+          "bytes": 8966
+        },
+        {
+          "route": "/ink-scroll-header.png",
+          "status": 200,
+          "bytes": 126232
+        },
+        {
+          "route": "/ink-brush-ring.png",
+          "status": 200,
+          "bytes": 19984
+        },
+        {
+          "route": "/assets/index-CXhCgKNh.js",
+          "status": 200,
+          "bytes": 590286
+        },
+        {
+          "route": "/assets/index-BLVlCyqI.css",
+          "status": 200,
+          "bytes": 98539
+        }
+      ],
+      "cloudReady": true,
+      "storage": "postgres",
+      "documentCount": 6,
+      "chunkCount": 44
+    },
+    {
+      "environment": "production",
+      "branch": "master",
+      "commit": "675b425f56cb737c2f56aaea2af05c79d19fa04a",
+      "deploymentId": "dpl_ZsFNJeb3iaptAWK4upEJxZGtui5V",
+      "readyState": "READY",
+      "url": "https://requirement-reviewer-lilac.vercel.app",
+      "httpChecks": [
+        {
+          "route": "/",
+          "status": 200,
+          "bytes": 767
+        },
+        {
+          "route": "/api/rag/health",
+          "status": 200,
+          "bytes": 95
+        },
+        {
+          "route": "/api/rag/setup",
+          "status": 200,
+          "bytes": 213
+        },
+        {
+          "route": "/api/rag/status",
+          "status": 200,
+          "bytes": 2625
+        },
+        {
+          "route": "/api/rag/documents",
+          "status": 200,
+          "bytes": 8966
+        },
+        {
+          "route": "/ink-scroll-header.png",
+          "status": 200,
+          "bytes": 126232
+        },
+        {
+          "route": "/ink-brush-ring.png",
+          "status": 200,
+          "bytes": 19984
+        },
+        {
+          "route": "/assets/index-CXhCgKNh.js",
+          "status": 200,
+          "bytes": 590286
+        },
+        {
+          "route": "/assets/index-BLVlCyqI.css",
+          "status": 200,
+          "bytes": 98539
+        }
+      ],
+      "cloudReady": true,
+      "storage": "postgres",
+      "documentCount": 6,
+      "chunkCount": 44
+    }
+  ],
+  "matchingFrontendAssetsAcrossEnvironments": true,
+  "temporaryAutomationCredentialRevoked": true,
+  "existingCredentialsAndSsoUnchanged": true,
+  "localEnvUnchanged": true,
+  "gptStyleAndAgyStyleUnchanged": true,
+  "modelRequests": 0,
+  "businessApiWrites": 0,
+  "screenshots": 0,
+  "notes": [
+    "dev synchronized to current master before Preview to avoid older UI deployment",
+    "Production uses the same commit validated in Preview",
+    "Follow-up receipt commit changes only documentation and does not trigger redeployment",
+    "README diagram source checked; remote Mermaid visual acceptance not asserted",
+    "Preview and Production still share the configured Neon resource",
+    "Application source unchanged from previously verified production; no redundant local build run"
+  ],
+  "nextStep": "用户在两个固定地址试用；后续保持 dev 测试、master 生产流程"
+}

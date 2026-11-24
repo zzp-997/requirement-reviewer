@@ -1,5 +1,7 @@
 # Vercel部署与交接
 
+最新发布（2026-11-24，plan-v1.70 / M02.2）：README 标准化及流程图已提交，当前 dev 测试和 master 生产均发布提交 `675b425`，两个固定地址 READY、共 18 项认证 GET 检查通过，保留登录保护。测试环境已从历史 style Preview 更新为 dev；验收回执见[双环境发布记录](dual-environment-release-20261124.json)。下文 F08.3 等部署 ID 与提交属于历史过程。
+
 分支名称更新（2026-11-24）：`style` 已在本地和双远程更名为 `agy-style`，功能分支的发布配置同步使用新名；下文既有提交和部署记录中的 `style` 为历史名称，保留原值。后续 `dev` 发测试、`master` 发生产。
 
 更新：2026-11-24，plan-v1.66 / F08.3。`style` 已合入 `master`，提交 `5a756e4` 已发布至[生产工作台](https://requirement-reviewer-lilac.vercel.app)，READY、target=production，正式域名、分支和提交已核验，9 项认证 GET 检查通过，保留 Vercel 登录保护。见[生产回执](production-release-20261124.json)。[固定测试工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app)继续保留此前的 style Preview，历史见[测试回执](style-preview-release-20261124.json)。后续仅 dev 发测试、master 发生产；gpt-style 保留此次合并前旧 master。模型Secret已配置，选定的本机规范/旧版/向量已迁移；问答、评审和人工历史未迁移。数据迁移历史见[迁移报告](knowledge-transfer-verification.json)和[迁移/恢复说明](规范与向量云端迁移.md)。
