@@ -31,14 +31,14 @@ npm run dev
 
 ## 发布到 Vercel
 
-测试发布使用当前分支（包括 `style`），正式发布仅允许 `master`。两条命令都会提交本地改动，依次将当前分支推送 Gitee 和 GitHub，再部署该提交。发布分支需在 `vercel.json` 中关闭 Git 自动部署，避免重复构建。
+`dev` 为开发与测试分支，`master` 为生产分支；发布脚本会拦截分支与环境不匹配的操作。两条命令都会提交本地改动，依次将当前分支推送 Gitee 和 GitHub，再部署该提交。Git 自动部署保持关闭，由命令明确选择环境。
 
 | 环境 | 一键发布 | 访问地址 |
 | --- | --- | --- |
-| 测试（Preview） | `npm run release:preview` | [测试工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app) |
-| 生产（Production） | `npm run release:prod` | [生产工作台](https://requirement-reviewer-lilac.vercel.app)（首次正式发布后可用） |
+| 测试（Preview，`dev`） | `npm run release:preview` | [测试工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app) |
+| 生产（Production，`master`） | `npm run release:prod` | [生产工作台](https://requirement-reviewer-lilac.vercel.app) |
 
-可用 `npm run release:preview -- "调整问答页布局"` 指定提交说明。已有暂存内容时只提交暂存区，否则脚本自动收集应用代码、文档和项目配置。测试通过后，工作区没有新改动时，执行 `npm run release:prod` 会用生产配置发布同一提交。旧命令 `npm run release` 对应测试环境。[首次登录与发布说明](docs/Vercel部署与交接.md#一键提交与发布)
+功能分支先合入 `dev`，运行 `npm run release:preview -- "调整问答页布局"`；测试完成后，经用户授权将 `dev` 合入 `master`，运行 `npm run release:prod`。已有暂存内容时只提交暂存区，否则脚本自动收集应用代码、文档和项目配置。旧命令 `npm run release` 对应 `dev` 测试环境。`gpt-style` 保留此次合并前的旧 `master`，作为样式版本快照。[首次登录与发布说明](docs/Vercel部署与交接.md#一键提交与发布)
 
 ## 使用工作台
 

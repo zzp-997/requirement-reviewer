@@ -32,16 +32,16 @@
 
 ## 一键提交与发布
 
-在项目根目录运行；测试发布使用当前分支（包括 `style`），正式发布仅允许 `master`。提交说明可省略。`style` 的测试发布不会合并或推送 `master`。
+在项目根目录运行；测试发布仅允许 `dev`，正式发布仅允许 `master`。提交说明可省略。按 2026-11-24 最新约定，功能分支先合入 `dev` 测试，再经用户授权合入 `master` 生产；此前允许 `style` 直接测试是本轮早期历史流程。`gpt-style` 保留此次合并前的旧 `master` 快照。
 
 | 环境 | 一键提交、推送和部署 | 访问地址 |
 | --- | --- | --- |
-| Preview（测试） | `npm run release:preview -- "更新知衡界面"` | [测试工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app) |
-| Production（生产） | `npm run release:prod -- "发布正式版"` | [生产工作台](https://requirement-reviewer-lilac.vercel.app)（首次正式发布后可用） |
+| Preview（测试，`dev`） | `npm run release:preview -- "更新知衡界面"` | [测试工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app) |
+| Production（生产，`master`） | `npm run release:prod -- "发布正式版"` | [生产工作台](https://requirement-reviewer-lilac.vercel.app) |
 
-旧命令 `npm run release` 继续发布到 Preview。测试通过且没有新改动时，直接运行 `npm run release:prod` 会把同一提交用 Production 环境配置重新构建。
+旧命令 `npm run release` 仅在 `dev` 发布到 Preview。测试完成后，经用户授权将 `dev` 合入 `master`，再运行 `npm run release:prod` 使用 Production 环境配置构建。
 
-两个命令都先提交并将当前分支推送至 Gitee 和 GitHub。已有暂存内容时只提交暂存区，否则自动收集应用源码、项目配置和文档。测试发布在 READY 后绑定测试地址；正式发布由 Vercel 分配生产域名，并在项目概述的「生产部署」中展示。脚本核验对应域名上的部署 ID、环境和提交号，并将来源分支记录为 releaseBranch 元数据。GitHub 已连接项目，`vercel.json` 关闭 `master` 与 `style` 推送触发的自动部署，由上述命令选择目标环境；其他分支需显式加入禁用配置后再使用一键发布。首次使用先执行 `npx --yes vercel@66.0.0 login`。
+两个命令都先提交并将对应分支推送至 Gitee 和 GitHub。已有暂存内容时只提交暂存区，否则自动收集应用源码、项目配置和文档。测试发布在 READY 后绑定测试地址；正式发布由 Vercel 分配生产域名，并在项目概述的「生产部署」中展示。脚本核验对应域名上的部署 ID、环境和提交号，并将来源分支记录为 releaseBranch 元数据。GitHub 已连接项目，发布配置关闭 `master`、`dev`、`style` 与 `gpt-style` 的 Git 自动部署，由命令明确选择环境。首次使用先执行 `npx --yes vercel@66.0.0 login`。
 
 ## 单独准备部署源码
 

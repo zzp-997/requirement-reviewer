@@ -44,7 +44,8 @@ async function release() {
     : deployment.target == null || deployment.target === 'preview';
   const branch = git('branch', '--show-current');
   if (!branch) throw Error('请先切换到待发布分支，不支持 detached HEAD。');
-  if (production && branch !== 'master') throw Error('正式发布只能在 master 分支运行；当前分支可使用 release:preview。');
+  const expectedBranch = production ? 'master' : 'dev';
+  if (branch !== expectedBranch) throw Error(`${production ? '正式' : '测试'}发布只能在 ${expectedBranch} 分支运行。`);
   if (!git('diff', '--cached', '--name-only')) {
     // Auto-stage application code and documentation. Local data stays outside this path list.
     run('git', ['add', '-A', '--', 'backend', 'sql', 'frontend', 'scripts', 'docs',
