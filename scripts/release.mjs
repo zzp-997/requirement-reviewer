@@ -6,10 +6,12 @@ import { fileURLToPath } from 'node:url';
 import { setTimeout as delay } from 'node:timers/promises';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
-const project = 'requirement-reviewer';
 const projectId = 'prj_6zwfs4WO9paiNNACs7BjeJA5OC71';
 const teamId = 'team_Rv2WOBGGpqzLdqbYgJsZB9D1';
-const host = 'requirement-reviewer-zzp-997s-projects.vercel.app';
+const hosts = {
+  preview: 'requirement-reviewer-zzp-997s-projects.vercel.app',
+  production: 'requirement-reviewer-lilac.vercel.app',
+};
 
 function run(program, args, capture = false) {
   return execFileSync(program, args, {
@@ -33,7 +35,17 @@ function api(endpoint) {
 }
 
 async function release() {
-  if (git('branch', '--show-current') !== 'master') throw Error('请在 master 分支运行发布。');
+  const [environment, ...message] = process.argv.slice(2);
+  if (!Object.hasOwn(hosts, environment)) throw Error('请选择 release:preview 或 release:prod。');
+  const production = environment === 'production';
+  const host = hosts[environment];
+  const matchesEnvironment = deployment => production
+    ? deployment.target === 'production'
+    : deployment.target == null || deployment.target === 'preview';
+  const branch = git('branch', '--show-current');
+  if (!branch) throw Error('请先切换到待发布分支，不支持 detached HEAD。');
+  const expectedBranch = production ? 'master' : 'dev';
+  if (branch !== expectedBranch) throw Error(`${production ? '正式' : '测试'}发布只能在 ${expectedBranch} 分支运行。`);
   if (!git('diff', '--cached', '--name-only')) {
     // Auto-stage application code and documentation. Local data stays outside this path list.
     run('git', ['add', '-A', '--', 'backend', 'sql', 'frontend', 'scripts', 'docs',
@@ -41,17 +53,22 @@ async function release() {
       'vercel.json', '.vercelignore', '.gitignore', '.python-version']);
   }
   if (git('diff', '--cached', '--name-only')) {
-    run('git', ['commit', '-m', process.argv.slice(2).join(' ').trim() || 'chore: 更新知衡应用']);
+    run('git', ['commit', '-m', message.join(' ').trim() || 'chore: 更新知衡应用']);
   }
   const commit = git('rev-parse', 'HEAD');
+  if (JSON.parse(git('show', commit + ':vercel.json')).git?.deploymentEnabled?.[branch] !== false) {
+    throw Error('请关闭当前分支的 Git 自动部署并提交配置，以便通过命令选择环境。');
+  }
   for (const remote of ['origin', 'github']) {
-    run('git', ['push', remote, commit + ':refs/heads/master']);
+    run('git', ['push', remote, commit + ':refs/heads/' + branch]);
   }
 
   const endpoint = '/v13/deployments/';
-  const current = api(endpoint + host);
-  if (current.projectId !== projectId) throw Error('固定域名未指向预期项目。');
-  if (current.readyState === 'READY' && current.meta?.releaseCommit === commit) {
+  // A first production release has no live production hostname to resolve.
+  const productionTarget = production ? api('/v9/projects/' + projectId).targets?.production : null;
+  const current = !production || productionTarget?.readyState === 'READY' ? api(endpoint + host) : null;
+  if (current && current.projectId !== projectId) throw Error('固定域名未指向预期项目。');
+  if (current?.readyState === 'READY' && matchesEnvironment(current) && current.meta?.releaseCommit === commit) {
     console.log('该提交已上线：https://' + host);
     return;
   }
@@ -74,16 +91,16 @@ async function release() {
     }
     process.env.VERCEL_ORG_ID = teamId;
     process.env.VERCEL_PROJECT_ID = projectId;
-    // The CLI streams source files and waits for the protected preview to finish building.
-    const result = JSON.parse(vercel('deploy', '--cwd', source, '--environment', 'preview', '--yes', '--format', 'json',
-      '--scope', 'zzp-997s-projects', '--meta', 'releaseCommit=' + commit));
+    // Production assigns its configured domains. Preview uses a separate stable alias.
+    const result = JSON.parse(vercel('deploy', '--cwd', source, ...(production ? ['--prod'] : ['--environment', 'preview']), '--yes', '--format', 'json',
+      '--scope', 'zzp-997s-projects', '--meta', 'releaseCommit=' + commit, '--meta', 'releaseBranch=' + branch));
     const created = result.deployment ?? result;
     const deployment = api(endpoint + created.id);
     if (deployment.projectId !== projectId || deployment.readyState !== 'READY' ||
-        deployment.meta?.releaseCommit !== commit) throw Error('新部署的状态或提交号不匹配。');
+        !matchesEnvironment(deployment) || deployment.meta?.releaseCommit !== commit) throw Error('新部署的状态或提交号不匹配。');
     id = deployment.id;
     console.log('部署已就绪：' + id);
-    vercel('alias', 'set', deployment.url, host, '--scope', 'zzp-997s-projects');
+    if (!production) vercel('alias', 'set', deployment.url, host, '--scope', 'zzp-997s-projects');
   } finally {
     try {
       fs.rmSync(temp, { recursive: true, force: true, maxRetries: 6, retryDelay: 200 });
@@ -92,8 +109,13 @@ async function release() {
     }
   }
   for (let attempt = 0; attempt < 12; attempt++) {
-    const stable = api(endpoint + host);
-    if (stable.id === id && stable.meta?.releaseCommit === commit) {
+    let stable;
+    try {
+      stable = api(endpoint + host);
+    } catch (error) {
+      if (attempt === 11) throw error;
+    }
+    if (stable?.id === id && stable.readyState === 'READY' && matchesEnvironment(stable) && stable.meta?.releaseCommit === commit) {
       console.log('发布完成：https://' + host);
       return;
     }

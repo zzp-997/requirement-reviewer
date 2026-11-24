@@ -1,6 +1,6 @@
 # Vercel部署与交接
 
-更新：2026-11-13，plan-v1.54 / D01.2。当前为受Vercel账户保护的云端试用版，模型Secret已配置，选定的本机规范/旧版/向量已迁移；问答、评审和人工历史未迁移。[固定工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app)指向不含迁移包的READY部署。最新见[迁移报告](knowledge-transfer-verification.json)和[迁移/恢复说明](规范与向量云端迁移.md)；此前[凭证部署](vercel-credentials-verification.json)及[首次空库部署](vercel-preview-verification.json)为历史记录。
+更新：2026-11-24，plan-v1.65 / F08.2。`style` 分支提交 `16723a5` 已发布到 [固定测试工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app)，部署 READY、页面/资源及只读 API 检查通过，保留 Vercel 登录保护，未合并 master 或发布生产。详见[本轮回执](style-preview-release-20261124.json)。当前为受Vercel账户保护的云端试用版，模型Secret已配置，选定的本机规范/旧版/向量已迁移；问答、评审和人工历史未迁移。数据迁移历史见[迁移报告](knowledge-transfer-verification.json)和[迁移/恢复说明](规范与向量云端迁移.md)；此前[凭证部署](vercel-credentials-verification.json)及[首次空库部署](vercel-preview-verification.json)为历史记录。
 
 ## 资源与访问
 
@@ -8,7 +8,7 @@
 - [项目控制台](https://vercel.com/zzp-997s-projects/requirement-reviewer)。Neon资源`neon-champagne-village`已由用户创建并关联Preview/Production，区域iad1。
 - Vercel前后端共同部署：Vite静态前端、FastAPI后端；同源`/api/rag/*`、`/docs`和`/openapi.json`路由到后端。服务使用[Vercel Services](https://vercel.com/docs/services)（Beta），配置见[vercel.json](../vercel.json)。
 - 当前使用staging目标创建试用部署，访问仍需本团队Vercel登录；没有关闭Deployment Protection，也不在文档保存临时分享或绕过链接。
-- 此次从本机代码直接部署，无需先上传GitHub。仓库尚未初始化Git、没有Git自动部署；后续可接私有仓库，GitHub Actions不是Vercel部署的必要条件。
+- 首次部署从本机提交源码。目前项目已连接 GitHub，日常发布见下方一键命令。
 
 ## 存储与运行
 
@@ -32,13 +32,16 @@
 
 ## 一键提交与发布
 
-在 `master` 分支的项目根目录运行一条命令，即可提交本地代码，依次推送 Gitee 和 GitHub，并更新[受保护的 Vercel 工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app)。
+在项目根目录运行；测试发布仅允许 `dev`，正式发布仅允许 `master`。提交说明可省略。按 2026-11-24 最新约定，功能分支先合入 `dev` 测试，再经用户授权合入 `master` 生产；此前允许 `style` 直接测试是本轮早期历史流程。`gpt-style` 保留此次合并前的旧 `master` 快照。
 
-```powershell
-npm run release -- "feat: 更新知衡界面"
-```
+| 环境 | 一键提交、推送和部署 | 访问地址 |
+| --- | --- | --- |
+| Preview（测试，`dev`） | `npm run release:preview -- "更新知衡界面"` | [测试工作台](https://requirement-reviewer-zzp-997s-projects.vercel.app) |
+| Production（生产，`master`） | `npm run release:prod -- "发布正式版"` | [生产工作台](https://requirement-reviewer-lilac.vercel.app) |
 
-已有暂存内容时只提交暂存区。暂存区为空时自动收集应用源码、项目配置和文档。提交说明可省略。脚本从推送的提交导出部署源码，由 Vercel CLI 分文件上传并构建受保护的 Preview 部署，构建就绪后切换并核对原有固定域名。中途失败可用同一命令重试，工作区无新改动时复用原提交。首次在新机器上使用，先执行 `npx --yes vercel@66.0.0 login` 并完成官方登录。
+旧命令 `npm run release` 仅在 `dev` 发布到 Preview。测试完成后，经用户授权将 `dev` 合入 `master`，再运行 `npm run release:prod` 使用 Production 环境配置构建。
+
+两个命令都先提交并将对应分支推送至 Gitee 和 GitHub。已有暂存内容时只提交暂存区，否则自动收集应用源码、项目配置和文档。测试发布在 READY 后绑定测试地址；正式发布由 Vercel 分配生产域名，并在项目概述的「生产部署」中展示。脚本核验对应域名上的部署 ID、环境和提交号，并将来源分支记录为 releaseBranch 元数据。GitHub 已连接项目，发布配置关闭 `master`、`dev`、`style` 与 `gpt-style` 的 Git 自动部署，由命令明确选择环境。首次使用先执行 `npx --yes vercel@66.0.0 login`。
 
 ## 单独准备部署源码
 
